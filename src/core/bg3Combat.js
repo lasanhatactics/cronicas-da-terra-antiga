@@ -1268,12 +1268,18 @@
   const VALID_LINEAGE_IDS = new Set(['human', 'dwarf', 'forged', 'orckin', 'beastkin', 'ghoulkin', 'elf', 'woodfolk', 'aetherborn']);
   const VALID_CLASS_IDS = new Set(['warrior', 'scout', 'ritualist', 'battle_engineer', 'sparkbearer', 'warlord', 'fleshweaver', 'oracle', 'stalker']);
 
+  // v3 issue #13 (2026-12-06): a missing rc_<race>_<class> file used to show
+  // a broken image with no fallback. The fallback is the same race as a
+  // Warrior — every race has Warrior portrait + standee art in both formats,
+  // so a missing combo can never render broken again.
   function getHeroVisualPaths(lineageId, classId) {
     const lId = VALID_LINEAGE_IDS.has(lineageId) ? lineageId : 'human';
     const cId = VALID_CLASS_IDS.has(classId) ? classId : 'warrior';
     return {
       portrait: `assets/portraits/rc_${lId}_${cId}.jpg`,
-      standee: `assets/standees/rc_${lId}_${cId}.png`
+      standee: `assets/standees/rc_${lId}_${cId}.png`,
+      portraitFallback: `assets/portraits/rc_${lId}_warrior.jpg`,
+      standeeFallback: `assets/standees/rc_${lId}_warrior.png`
     };
   }
 
@@ -1655,6 +1661,8 @@
       mechanicId: cls.mechanicId || null,
       portrait: visuals.portrait,
       standee: visuals.standee,
+      portraitFallback: visuals.portraitFallback,
+      standeeFallback: visuals.standeeFallback,
       prof,
       stats,
       maxHp,
@@ -1815,6 +1823,8 @@
       subtitle: `${lineage.name} • ${cls.name} Lv ${heroData.level}`,
       portrait: visuals.portrait,
       standee: visuals.standee,
+      portraitFallback: visuals.portraitFallback,
+      standeeFallback: visuals.standeeFallback,
       equipment: { ...(heroData.equipment || {}) },
       color: cls.color,
       ringColor: lineage.color,

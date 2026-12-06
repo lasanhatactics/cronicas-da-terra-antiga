@@ -221,8 +221,22 @@
       if (!src) return null;
       if (this.imageCache.has(src)) return this.imageCache.get(src);
       const img = new Image();
+      // v3 issue #13: remember broken sources so draw sites can fall back.
+      img.onerror = () => { (this._brokenImages = this._brokenImages || new Set()).add(src); };
       img.src = src;
       this.imageCache.set(src, img);
+      return img;
+    }
+
+    // v3 issue #13: primary image if it loaded (or is still loading),
+    // otherwise the unit's fallback image (same race as Warrior).
+    _getUnitImage(unit, kind) {
+      const primary = kind === 'standee' ? unit.standee : unit.portrait;
+      const fallback = kind === 'standee' ? unit.standeeFallback : unit.portraitFallback;
+      const broken = this._brokenImages && this._brokenImages.has(primary);
+      const img = this._getImage(primary);
+      if (broken && fallback) return this._getImage(fallback);
+      if (img && img.complete && img.naturalWidth === 0 && fallback) return this._getImage(fallback);
       return img;
     }
 
@@ -1060,7 +1074,7 @@
       ctx.lineTo(x + discRx * 0.55, y);
       ctx.stroke();
 
-      const standeeImg = this._getImage(unit.standee);
+      const standeeImg = this._getUnitImage(unit, 'standee');
       const figW = this.hexSize * 1.68 * scale;
       const figH = this.hexSize * 1.78 * scale;
       const sway = Math.sin(this.animTime * 2.4 + unit.q) * 1.2;
@@ -1134,7 +1148,7 @@
       ctx.fillStyle = '#0f172a';
       ctx.fillRect(x - tokenRadius, y - tokenRadius, tokenRadius * 2, tokenRadius * 2);
 
-      const img = this._getImage(unit.portrait);
+      const img = this._getUnitImage(unit, 'portrait');
       if (img && img.complete && img.naturalWidth > 0) {
         ctx.drawImage(img, x - tokenRadius, y - tokenRadius, tokenRadius * 2, tokenRadius * 2);
       }

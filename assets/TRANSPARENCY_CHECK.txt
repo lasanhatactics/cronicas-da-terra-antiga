@@ -149,3 +149,20 @@ rune icons: 24/24 present
 class ability icons: 9/9 present
 
 OVERALL: ALL CHECKS PASSED
+
+--- 2026-12-06: 12 NEW standees (issue #13 missing race/class art) ---
+Generated for the 12 previously-missing race x class combos; black background keyed out by flood-fill from borders + 1px feather, same method as above.
+standees/rc_human_sparkbearer.png                      mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=0.80 PASS
+standees/rc_dwarf_battle_engineer.png                  mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=0.71 PASS
+standees/rc_dwarf_sparkbearer.png                      mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=0.88 PASS
+standees/rc_forged_battle_engineer.png                 mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=0.68 PASS
+standees/rc_orckin_fleshweaver.png                     mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=0.93 PASS
+standees/rc_beastkin_warlord.png                       mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=0.84 PASS
+standees/rc_beastkin_fleshweaver.png                   mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=0.65 PASS
+standees/rc_ghoulkin_warlord.png                       mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=0.63 PASS
+standees/rc_elf_stalker.png                            mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=0.59 PASS
+standees/rc_woodfolk_oracle.png                        mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=0.78 PASS
+standees/rc_aetherborn_oracle.png                      mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=0.76 PASS
+standees/rc_aetherborn_stalker.png                     mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=0.78 PASS
+
+OVERALL: ALL CHECKS PASSED (133/133 standees)
