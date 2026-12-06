@@ -92,6 +92,8 @@
         <a href="MANUAL.md" target="_blank" rel="noopener" class="btn" title="Open the Mechanics Manual">📖 Manual</a>
         <button id="btn-toggle-sfx-party" class="btn" title="Toggle sound effects">🔊 Sound: On</button>
         <button id="btn-toggle-music-party" class="btn" title="Toggle music">🎵 Music: On</button>
+        <label class="vol-control" title="Music volume">🎵 <input id="vol-music-party" class="vol-slider" type="range" min="0" max="100" step="1" value="100" aria-label="Music volume"></label>
+        <label class="vol-control" title="Sound effects volume">🔊 <input id="vol-sfx-party" class="vol-slider" type="range" min="0" max="100" step="1" value="100" aria-label="Sound effects volume"></label>
         <button id="btn-toggle-unit-style-party" class="btn" title="Toggle the visual style of units on the board"></button>
         <button id="btn-toggle-sandbox" class="btn" title="Unlock all options">🔓 Unlock All</button>
       </div>
@@ -118,6 +120,8 @@
       <div style="display:flex;gap:8px;align-items:center">
         <button id="btn-toggle-sfx-arena" class="btn" style="font-size:0.76rem;padding:6px 11px">🔊 Sound</button>
         <button id="btn-toggle-music-arena" class="btn" style="font-size:0.76rem;padding:6px 11px" title="Toggle music">🎵 Music</button>
+        <label class="vol-control vol-control-sm" title="Music volume">🎵 <input id="vol-music-arena" class="vol-slider" type="range" min="0" max="100" step="1" value="100" aria-label="Music volume"></label>
+        <label class="vol-control vol-control-sm" title="Sound effects volume">🔊 <input id="vol-sfx-arena" class="vol-slider" type="range" min="0" max="100" step="1" value="100" aria-label="Sound effects volume"></label>
         <button id="btn-toggle-unit-style-arena" class="btn" style="font-size:0.76rem;padding:6px 11px"></button>
         <button id="btn-retreat-run" class="btn" style="font-size:0.76rem;padding:6px 11px">Retreat</button>
       </div>

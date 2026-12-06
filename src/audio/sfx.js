@@ -18,6 +18,18 @@
 //   lead). Mute via the 🎵 Music button (setMusicEnabled/toggleMusic);
 //   SFX mute is separate (setEnabled). Victory/defeat stingers are short
 //   MP3 excerpts (same CC-BY tracks) with the synthesized fanfare as fallback.
+// - VOLUME (2026-12-06): two user sliders (Music, SFX), 0-100, persisted by
+//   the UI. Music volume scales every music source live (MP3 element, synth
+//   fallback gain, stingers). SFX volume scales a dedicated Foley bus
+//   (sfxGain) so it never touches the music. Per-track base volumes are
+//   measured, not guessed: ffmpeg volumedetect mean dB — menu -18.4 dB,
+//   combat -9.4 dB, victory stinger -13.0 dB, defeat stinger -17.2 dB. The
+//   combat track is 9 dB hotter than the menu track, so at the same element
+//   volume it sounds ~2.8x louder. Menu at 0.4 is the reference Renato
+//   likes; combat at 0.14 matches it (0.4 * 10^(-9/20) = 0.142). The
+//   stingers are one-shots but just as hot: victory excerpt mean -13.0 dB
+//   -> base 0.21 (0.4 * 10^(-5.4/20)), defeat excerpt mean -17.2 dB ->
+//   base 0.35 (0.4 * 10^(-1.2/20)). Mute is separate from volume: muting
 // - ROBUSTNESS: every audio call is guarded — if AudioContext is unavailable
 //   (or the browser blocks autoplay), _init() returns null, all play methods
 //   no-op, and the game keeps working silently.
@@ -48,6 +60,12 @@
       this.musicTrack = null;
       this.musicTimer = null;
       this.musicGain = null;
+      // v3 volume sliders (2026-12-06): user level 0..1, default 100%.
+      // musicVolume scales every music source live; sfxVolume scales the
+      // dedicated Foley bus (sfxGain) created in _init().
+      this.musicVolume = 1.0;
+      this.sfxVolume = 1.0;
+      this.sfxGain = null;       // dedicated gain node for SFX only
       this._musicStep = 0;
       this._musicNextTime = 0;
       this._fileMusic = null;        // HTMLAudio element for the current track
@@ -66,13 +84,19 @@
         this.masterGain.gain.value = 0.72;
         this.masterGain.connect(this.ctx.destination);
 
+        // Dedicated SFX bus: the volume slider scales this node live, so
+        // SFX never touch the music (the synth musicGain stays on masterGain).
+        this.sfxGain = this.ctx.createGain();
+        this.sfxGain.gain.value = this.sfxVolume;
+        this.sfxGain.connect(this.masterGain);
+
         // Acoustic reverb of a Stone Arena (short reflections + diffuse stereo tail)
         this.reverbNode = this.ctx.createConvolver();
         this.reverbNode.buffer = this._buildStoneArenaImpulse(1.25);
         this.reverbGain = this.ctx.createGain();
         this.reverbGain.gain.value = 0.26;
         this.reverbNode.connect(this.reverbGain);
-        this.reverbGain.connect(this.masterGain);
+        this.reverbGain.connect(this.sfxGain);
 
         this._prebakeAllFoleyBuffers();
       }
@@ -126,7 +150,7 @@
       const dry = ctx.createGain();
       dry.gain.value = gainScale;
       src.connect(dry);
-      dry.connect(this.masterGain);
+      dry.connect(this.sfxGain || this.masterGain);
 
       if (reverbSend > 0.01 && this.reverbNode) {
         const wet = ctx.createGain();
@@ -693,11 +717,13 @@
     // One-shot stinger from an MP3 file; returns true if the file started
     // playing, false if there is no Audio support or the file failed (the
     // caller then plays the synthesized fallback instead).
-    _playFileStinger(src, volume) {
+    // `baseVolume` is the element volume at slider 100% (measured against
+    // the menu reference); the Music slider scales it live.
+    _playFileStinger(src, baseVolume) {
       try {
         if (typeof Audio === 'undefined' || !this.enabled) return false;
         const a = new Audio(src);
-        a.volume = volume == null ? 0.5 : volume;
+        a.volume = (baseVolume == null ? 0.5 : baseVolume) * this.musicVolume;
         const p = a.play();
         if (p && p.catch) p.catch(() => { /* autoplay blocked: stay silent */ });
         return true;
@@ -705,16 +731,18 @@
     }
 
     playVictoryFanfare() {
-      // Licensed stinger first (20s excerpt of "Strength of the Titans");
+      // Licensed stinger first (20s excerpt of "Strength of the Titans",
+      // base 0.21 — measured 5.4 dB hotter than the menu reference);
       // the synthesized fanfare is the fallback if the file cannot play.
-      if (!this._playFileStinger('assets/audio/stinger_victory.mp3', 0.5)) {
+      if (!this._playFileStinger('assets/audio/stinger_victory.mp3', 0.21)) {
         this._playBuffer('victory', 0.0, 0.95, 0.55);
       }
     }
 
     playDefeatStinger() {
-      // Licensed stinger (20s excerpt of "Hero Down"); silent fallback.
-      this._playFileStinger('assets/audio/stinger_defeat.mp3', 0.5);
+      // Licensed stinger (20s excerpt of "Hero Down", base 0.35 —
+      // measured 1.2 dB hotter than the menu reference); silent fallback.
+      this._playFileStinger('assets/audio/stinger_defeat.mp3', 0.35);
     }
 
     // ---------------- v3 MUSIC (synthesized WebAudio loop) ----------------
@@ -729,6 +757,55 @@
       else if (this.musicTrack) this._startMusicLoop(this.musicTrack);
       return this.musicEnabled;
     }
+
+    // ---------------- v3 VOLUME SLIDERS (2026-12-06) ----------------
+    // Music volume (0..1, default 1 = slider 100%) scales every music
+    // source LIVE: the playing MP3 element, the synth-loop musicGain, and
+    // stingers (base * slider). SFX volume scales the Foley bus (sfxGain)
+    // live. Mute (musicEnabled / enabled) is separate from volume: muting
+    // stops the music and remembers the slider level; slider at 0 is
+    // silent but keeps the track "on".
+    _clamp01(v) {
+      v = Number(v);
+      if (!isFinite(v)) return 1;
+      return Math.max(0, Math.min(1, v));
+    }
+
+    // Per-track MP3 base volume (element volume at slider 100%). Menu is
+    // the reference Renato likes (0.4); combat is measured 9 dB hotter,
+    // so 0.14 matches it. Stinger bases live at the call sites.
+    _fileMusicBaseVolume(track) {
+      return track === 'combat' ? 0.14 : 0.4;
+    }
+
+    _applyMusicVolume() {
+      if (this._fileMusic) {
+        try { this._fileMusic.volume = this._fileMusicBaseVolume(this.musicTrack) * this.musicVolume; } catch (_) {}
+      }
+      if (this.musicGain) {
+        try { this.musicGain.gain.value = 0.16 * this.musicVolume; } catch (_) {}
+      }
+    }
+
+    setMusicVolume(v) {
+      v = this._clamp01(v);
+      this.musicVolume = v;
+      this._applyMusicVolume();
+      return this.musicVolume;
+    }
+
+    getMusicVolume() { return this.musicVolume; }
+
+    setSfxVolume(v) {
+      v = this._clamp01(v);
+      this.sfxVolume = v;
+      if (this.sfxGain) {
+        try { this.sfxGain.gain.value = v; } catch (_) {}
+      }
+      return this.sfxVolume;
+    }
+
+    getSfxVolume() { return this.sfxVolume; }
 
     startMenuMusic() { this._startMusicLoop('menu'); }
     startCombatMusic() { this._startMusicLoop('combat'); }
@@ -759,7 +836,7 @@
         if (this._fileMusic) { try { this._fileMusic.pause(); } catch (_) {} }
         const a = new Audio(this._musicFileFor(track));
         a.loop = true;
-        a.volume = 0.4;
+        a.volume = this._fileMusicBaseVolume(track) * this.musicVolume;
         a.onerror = () => {
           // File missing/corrupt: remember it and fall back to the synth
           // loop so the game never goes silent.
@@ -849,9 +926,9 @@
       try {
         if (!this.musicGain) {
           this.musicGain = ctx.createGain();
-          this.musicGain.gain.value = 0.16;
           this.musicGain.connect(this.masterGain);
         }
+        this.musicGain.gain.value = 0.16 * this.musicVolume;
       } catch (_) { return; }
       this.musicTrack = track;
       this._musicStep = 0;

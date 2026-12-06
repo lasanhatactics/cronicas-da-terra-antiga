@@ -386,3 +386,13 @@ Probe (`~/workspace/balance_probe.js`): fresh party at arena level, 8 encounter 
 | **Full 10-arena runs (8 seeds)** | **8/8 reach arena 10** | **4/8 reach arena 10** (reached 6:1, 7:2, 8:1, 10:4) | **0/8** (die at arenas 1–2 mostly) |
 
 Reading: at average dice (0.5) the driver wins everything, everywhere — early arenas with the whole party standing, the final boss by a thread (34 rounds, 1 hero left). At high dice (0.75) every arena standalone is 7–8/8, and the final-review harness run (C7, one fixed encounter stream) completes 10/10; with varied encounters, full runs complete 4/8 — all four losses are Undead waves/survive at arenas 7–9 (Deathless-revive attrition, see §12c rounds 8–9 and §7). At max dice (1.0, every die maxed — every enemy hit a crit-strength max roll) the game is not winnable by the naive driver; that level is an extreme stress case, not a tuning target — a human there would still have reactions, positioning, and tree abilities the driver never uses.
+
+## 13. Music volume fix + volume sliders (2026-12-06)
+
+Renato: the battle music was WAY too loud; then corrected — the menu music is PERFECT (do not touch), EVERY other music track is absurdly loud. Cause: all MP3s played at fixed volumes (tracks 0.4, stingers 0.5) despite very different mastering levels.
+
+Measured loudness (ffmpeg `volumedetect`, mean dB): menu "Darkness is Coming" -18.4 dB, combat "Volatile Reaction" -9.4 dB, victory stinger -13.0 dB, defeat stinger -17.2 dB. New base volumes (element volume at slider 100%), all matched to the menu's perceived loudness: menu 0.4 (UNCHANGED), combat 0.14 (0.4 * 10^(-9/20)), victory stinger 0.21 (0.4 * 10^(-5.4/20)), defeat stinger 0.35 (0.4 * 10^(-1.2/20)).
+
+Volume sliders: Music + SFX, 0–100, next to the 🎵 Music toggle on the party screen (`vol-music-party` / `vol-sfx-party`) and the arena screen (`vol-music-arena` / `vol-sfx-arena`). They apply LIVE (playing track, synth fallback gain, stingers, Foley bus), persist in localStorage via `App.meta` (`musicVolume` / `sfxVolume`), and stay in sync across both screens. Mute is separate from volume: the 🎵 toggle stops/starts the music and remembers the slider level; slider at 0 is silent but keeps the track "on". SFX route through a dedicated `sfxGain` bus so the SFX slider never touches the music.
+
+Tests: volume smoke test `/tmp/volume_test.js` 22/22 (file volumes per track, live slider, clamping, stinger scaling, mute preserves level, SFX bus routing + live gain, synth fallback gain). Regression: audit engine 145/145, UI harness 28/28, redesign 331/331, final review 40/40, choice UI 52/52, malediction 8/8, magnetized slam 15/15. Honest limit unchanged: no live browser playthrough — Renato judges the new levels by ear.

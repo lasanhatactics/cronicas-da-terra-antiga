@@ -26,6 +26,8 @@
     meta: {
       bestArenaBg3: 0,
       sfxEnabled: true,
+      musicVolume: 1,
+      sfxVolume: 1,
       unitStyle: 'standee'
     },
     partyDraftBg3: [],
@@ -42,6 +44,17 @@
     },
     renderer: null
   };
+
+  // v3 issue #13 (2026-12-06): any <img data-fallback="..."> that fails to load
+  // swaps to its fallback once instead of showing a broken image. The
+  // capture-phase listener catches img errors (they do not bubble).
+  document.addEventListener('error', (e) => {
+    const t = e.target;
+    if (t && t.tagName === 'IMG' && t.dataset && t.dataset.fallback && !t.dataset.fallbackUsed) {
+      t.dataset.fallbackUsed = '1';
+      t.src = t.dataset.fallback;
+    }
+  }, true);
 
   function getEngine() {
     return BG3Combat;
@@ -70,12 +83,20 @@
     }
   }
 
+  function clamp01(v) {
+    v = Number(v);
+    if (!isFinite(v)) return 1;
+    return Math.max(0, Math.min(1, v));
+  }
+
   function loadMeta() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed.sfxEnabled !== undefined) App.meta.sfxEnabled = parsed.sfxEnabled;
+        if (parsed.musicVolume !== undefined) App.meta.musicVolume = clamp01(parsed.musicVolume);
+        if (parsed.sfxVolume !== undefined) App.meta.sfxVolume = clamp01(parsed.sfxVolume);
         if (parsed.unitStyle) App.meta.unitStyle = parsed.unitStyle;
       }
       const rawBg = localStorage.getItem(STORAGE_KEY_BG3);
@@ -467,6 +488,44 @@
     if (b2) b2.textContent = label;
   }
 
+  // Volume sliders (2026-12-06): one pair on the party screen, one on the
+  // arena screen; both pairs stay in sync. Moving a slider applies live
+  // (no restart), persists via saveMeta (localStorage), and never touches
+  // the mute toggles — mute stops the music and remembers the slider level.
+  function updateVolumeSliders() {
+    const mv = String(Math.round(clamp01(App.meta.musicVolume ?? 1) * 100));
+    const sv = String(Math.round(clamp01(App.meta.sfxVolume ?? 1) * 100));
+    for (const id of ['vol-music-party', 'vol-music-arena']) {
+      const el = document.getElementById(id);
+      if (el) el.value = mv;
+    }
+    for (const id of ['vol-sfx-party', 'vol-sfx-arena']) {
+      const el = document.getElementById(id);
+      if (el) el.value = sv;
+    }
+  }
+
+  function onMusicVolumeInput(e) {
+    const v = clamp01((Number(e.target.value) || 0) / 100);
+    App.meta.musicVolume = v;
+    if (SFX && SFX.setMusicVolume) SFX.setMusicVolume(v);
+    saveMeta();
+    updateVolumeSliders();
+  }
+
+  function onSfxVolumeInput(e) {
+    const v = clamp01((Number(e.target.value) || 0) / 100);
+    App.meta.sfxVolume = v;
+    if (SFX && SFX.setSfxVolume) SFX.setSfxVolume(v);
+    saveMeta();
+    updateVolumeSliders();
+  }
+
+  function onSfxVolumeChange() {
+    // Let the player hear the level they just picked.
+    if (App.meta.sfxEnabled !== false && SFX) SFX.playUiClick();
+  }
+
   function toggleMusic() {
     App.meta.musicEnabled = !(App.meta.musicEnabled !== false);
     if (SFX && SFX.setMusicEnabled) SFX.setMusicEnabled(App.meta.musicEnabled);
@@ -711,9 +770,11 @@
         <div class="hero-builder-card ornate-window ornate-corners">
           <div class="builder-portrait-row">
             <img class="builder-portrait" src="${visuals.portrait}" alt="${lineage.name} ${cls.name}"
+              data-fallback="${visuals.portraitFallback}"
               data-tip-title="${lineage.name} • ${cls.name}"
               data-tip-body="Exclusive art for this Race + Class combination!">
             <img src="${visuals.standee}" alt="Standee ${lineage.name} ${cls.name}"
+              data-fallback="${visuals.standeeFallback}"
               style="width:52px;height:58px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,0.85))"
               data-tip-title="2D Standee in Combat"
               data-tip-body="Exclusive tactical piece of ${lineage.name} (${cls.name}) on the board!">
@@ -974,7 +1035,7 @@
           data-tip-title="${escapeAttr(u.name)} (${escapeAttr(u.subtitle)})"
           data-tip-body="Initiative: ${u.initiative} • HP: ${u.hp}/${u.maxHp} • ${isGW2() ? `Armor: ${Combat.getEffectiveDefense(u)}%` : `AC: ${Combat.getEffectiveDefense(u)}`}">
           <div class="turn-portrait-wrap">
-            <img src="${u.portrait}" alt="${u.name}">
+            <img src="${u.portrait}" alt="${u.name}" data-fallback="${u.portraitFallback || 'assets/portraits/rc_human_warrior.jpg'}">
             <span class="turn-step-badge">${entry.isCurrent ? 'NOW' : `${entry.orderNum}`}</span>
           </div>
           <div>
@@ -1108,7 +1169,7 @@
 
       el.innerHTML = `
         <div class="unit-card-header">
-          <img src="${unit.portrait}" alt="${unit.name}" style="border-color:${unit.team === 'heroes' ? '#2dd4bf' : 'var(--crimson)'}">
+          <img src="${unit.portrait}" alt="${unit.name}" data-fallback="${unit.portraitFallback || 'assets/portraits/rc_human_warrior.jpg'}" style="border-color:${unit.team === 'heroes' ? '#2dd4bf' : 'var(--crimson)'}">
           <div style="flex:1;min-width:0">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:4px">
               <strong style="font-size:0.96rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${unit.name}</strong>
@@ -1190,7 +1251,7 @@
 
       el.innerHTML = `
         <div class="unit-card-header">
-          <img src="${unit.portrait}" alt="${unit.name}" style="border-color:${unit.isSummon ? '#4ade80' : unit.team === 'heroes' ? 'var(--cyan)' : 'var(--crimson)'}">
+          <img src="${unit.portrait}" alt="${unit.name}" data-fallback="${unit.portraitFallback || 'assets/portraits/rc_human_warrior.jpg'}" style="border-color:${unit.isSummon ? '#4ade80' : unit.team === 'heroes' ? 'var(--cyan)' : 'var(--crimson)'}">
           <div style="flex:1;min-width:0">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:4px">
               <strong style="font-size:0.96rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${unit.name}</strong>
@@ -1266,7 +1327,7 @@
     const cdRed = Math.floor(Math.max(0, unit.stats.mente) / 2);
     el.innerHTML = `
       <div class="unit-card-header">
-        <img src="${unit.portrait}" alt="${unit.name}" style="border-color:${unit.team === 'heroes' ? 'var(--cyan)' : 'var(--crimson)'}">
+        <img src="${unit.portrait}" alt="${unit.name}" data-fallback="${unit.portraitFallback || 'assets/portraits/rc_human_warrior.jpg'}" style="border-color:${unit.team === 'heroes' ? 'var(--cyan)' : 'var(--crimson)'}">
         <div style="flex:1;min-width:0">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:4px">
             <strong style="font-size:0.96rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${unit.name}</strong>
@@ -2547,6 +2608,17 @@
     if (musicBtnParty) musicBtnParty.addEventListener('click', toggleMusic);
     const musicBtnArena = document.getElementById('btn-toggle-music-arena');
     if (musicBtnArena) musicBtnArena.addEventListener('click', toggleMusic);
+    for (const id of ['vol-music-party', 'vol-music-arena']) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', onMusicVolumeInput);
+    }
+    for (const id of ['vol-sfx-party', 'vol-sfx-arena']) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', onSfxVolumeInput);
+        el.addEventListener('change', onSfxVolumeChange);
+      }
+    }
 
     // Attribute point-buy was removed in v2: modifiers are fixed per race + class.
 
@@ -2911,10 +2983,13 @@
 
     bindDOMEvents();
     if (SFX) {
+      if (SFX.setMusicVolume) SFX.setMusicVolume(App.meta.musicVolume ?? 1);
+      if (SFX.setSfxVolume) SFX.setSfxVolume(App.meta.sfxVolume ?? 1);
       if (SFX.startMenuMusic) SFX.startMenuMusic();
       if (SFX.setMusicEnabled) SFX.setMusicEnabled(App.meta.musicEnabled !== false);
       updateMusicButtons();
     }
+    updateVolumeSliders();
     // v3: engine asks the UI for reaction decisions through this handler.
     if (BG3Combat.setReactionPromptHandler) {
       BG3Combat.setReactionPromptHandler((unit, reaction, ctx) => showReactionPrompt({

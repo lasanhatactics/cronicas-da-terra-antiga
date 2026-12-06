@@ -1563,3 +1563,8 @@ button, input, select {
 .loadout-box select { width:100%; margin-top:4px; background:#1e293b; color:#f8fafc; border:1px solid rgba(56,189,248,0.4); border-radius:6px; padding:5px 6px; font-size:0.76rem; }
 .slot-locked { font-size:0.7rem; color:#fbbf24; margin-top:4px; }
 #reaction-modal.active { display:flex; }
+
+/* ==================== v3: Volume sliders (2026-12-06) ==================== */
+.vol-control { display:inline-flex; align-items:center; gap:4px; font-size:0.8rem; white-space:nowrap; }
+.vol-control .vol-slider { width:84px; accent-color:var(--gold-bright); cursor:pointer; }
+.vol-control-sm .vol-slider { width:64px; }
