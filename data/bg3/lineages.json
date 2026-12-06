@@ -1,0 +1,1154 @@
+[
+  {
+    "id": "human",
+    "factionId": "order",
+    "name": "Human",
+    "tagline": "The Order • +3 HP, +1 Attack & +2 Initiative • Will & Fear Save Advantage • -50% Shadow • Healing Device (rally at 0 HP) • Field Dressing Protocol (▲).",
+    "portrait": "assets/portraits/rc_human_battle_engineer.jpg",
+    "color": "#38bdf8",
+    "speed": 5,
+    "sightRange": 10,
+    "bonusHp": 3,
+    "attackMod": 1,
+    "damageMod": 0,
+    "dcMod": 0,
+    "acMod": 0,
+    "initBonus": 2,
+    "saveAdvantages": [
+      "will"
+    ],
+    "condAdvantages": [
+      "frightened"
+    ],
+    "resistTypes": [
+      "shadow"
+    ],
+    "passive": {
+      "id": "human_imperial_discipline",
+      "name": "Imperial Discipline (+1 Attack • +2 Init • Will Adv.)",
+      "description": "Disciplined innovators of the Order: +3 Max HP, +1 to all Attack Rolls, +2 Initiative, Advantage (2d20↑) on Will/Fear saves, and -50% Shadow damage.",
+      "effect": {
+        "type": "stat_modifiers",
+        "bonusHp": 3,
+        "attackMod": 1,
+        "initBonus": 2,
+        "saveAdvantages": [
+          "will"
+        ],
+        "condAdvantages": [
+          "frightened"
+        ],
+        "resistTypes": [
+          "shadow"
+        ]
+      }
+    },
+    "reactions": [],
+    "abilities": [
+      {
+        "id": "racial_human_second_wind",
+        "name": "Field Dressing Protocol (▲ Shield & Cleanse)",
+        "costType": "bonus",
+        "chargesPerArena": 1,
+        "targetType": "self",
+        "effect": {
+          "type": "indomitable_ward"
+        },
+        "vfxStyle": "buff_gold",
+        "description": "Racial Skill (▲ Bonus • 1×/Battle): Gains +(6 + Level) Temp Shield and cleanses Bleeding, Poisoned, Slowed, Sundered, and Fear!",
+        "starterAbility": true
+      },
+      {
+        "id": "racial_human_tactical_uplink",
+        "name": "Tactical Uplink (▲ Bless & +4 Shield)",
+        "costType": "bonus",
+        "starterAbility": false,
+        "minLevel": 4,
+        "cooldown": 2,
+        "range": 6,
+        "targetType": "ally_or_self",
+        "applyBuff": {
+          "id": "blessed",
+          "duration": 2
+        },
+        "vfxStyle": "buff_gold",
+        "description": "Lv 4 Race Skill (▲ • CD 2 turns • Range 6): Beams targeting data to an ally — they gain +1d4 Blessed Attack & Save rolls for 2 turns and +4 Temp Shield!",
+        "effect": {
+          "type": "grant_shield",
+          "shieldFlat": 4
+        }
+      },
+      {
+        "id": "racial_human_suppressing_fire",
+        "name": "Suppressing Fire Protocol (● Slow & Pin)",
+        "costType": "action",
+        "starterAbility": false,
+        "minLevel": 6,
+        "cooldown": 3,
+        "range": 6,
+        "targetType": "enemy",
+        "defenseSave": "reflex",
+        "damageDice": "2d6",
+        "damageType": "piercing",
+        "halfOnSave": true,
+        "applyCondition": {
+          "id": "slowed",
+          "duration": 1
+        },
+        "vfxStyle": "arrow_shot",
+        "description": "Lv 6 Race Skill (● • CD 3 turns • Range 6): Lays down disciplined covering fire (2d6 piercing, half on Reflex save; failure Slows the target and pins their movement for 1 turn)!"
+      },
+      {
+        "id": "racial_human_rally_beacon",
+        "name": "Rally Beacon (▲ Heal & Cleanse)",
+        "costType": "bonus",
+        "starterAbility": false,
+        "minLevel": 8,
+        "chargesPerArena": 1,
+        "range": 5,
+        "targetType": "ally_or_self",
+        "effect": {
+          "type": "heal",
+          "healDice": "2d4",
+          "addSpellMod": true,
+          "cleanseOneCondition": true
+        },
+        "vfxStyle": "heal_water",
+        "description": "Lv 8 Race Skill (▲ • 1×/Battle • Range 5): Plants a pulsing Order beacon that restores 2d4+Power HP to an ally and cleanses one condition from them!"
+      }
+    ],
+    "mechanic": {
+      "id": "human_second_wind_protocol",
+      "name": "Healing Device",
+      "description": "Once per arena, when you drop to 0 HP you rally instead: regain (6 + Level) HP, cleanse every condition on yourself, and each adjacent ally gains +4 Temp Shield. It fires before other refuse-death effects (such as Abyssal Pact). Order field-medicine, not luck.",
+      "hook": "on_drop_to_zero"
+    },
+    "slotUnlock": {
+      "raceSlot2Level": 4,
+      "classSlot3Level": 6
+    }
+  },
+  {
+    "id": "dwarf",
+    "factionId": "order",
+    "name": "Dwarf",
+    "tagline": "The Order • +5 HP, +1 Damage, DR 1 & Knockback/Prone Immune • Fortitude Save Advantage • -50% Poison & Fire • Stoneform (ignore forced move & first Prone) • Blasting Powder Charge (●).",
+    "portrait": "assets/portraits/rc_dwarf_deepdelver.jpg",
+    "color": "#d97706",
+    "speed": 5,
+    "sightRange": 10,
+    "bonusHp": 5,
+    "naturalDR": 1,
+    "knockbackImmune": true,
+    "attackMod": 0,
+    "damageMod": 1,
+    "dcMod": 0,
+    "acMod": 0,
+    "initBonus": 0,
+    "saveAdvantages": [
+      "fortitude"
+    ],
+    "condAdvantages": [
+      "poisoned"
+    ],
+    "resistTypes": [
+      "poison",
+      "fire"
+    ],
+    "passive": {
+      "id": "dwarf_deepstone_blood",
+      "name": "Deep-Stone Constitution (DR 1 • Unmovable • Fortitude Adv.)",
+      "description": "+5 Max HP, +1 Damage, flat DR 1 against all hits, Immune to Knockback/Prone, Advantage (2d20↑) on Fortitude saves, and -50% Poison & Fire damage.",
+      "effect": {
+        "type": "stat_modifiers",
+        "bonusHp": 5,
+        "damageMod": 1,
+        "damageReduction": 1,
+        "knockbackImmune": true,
+        "proneImmune": true,
+        "saveAdvantages": [
+          "fortitude"
+        ],
+        "condAdvantages": [
+          "poisoned"
+        ],
+        "resistTypes": [
+          "poison",
+          "fire"
+        ]
+      }
+    },
+    "reactions": [],
+    "abilities": [
+      {
+        "id": "racial_dwarf_shrapnel",
+        "name": "Blasting Powder Charge (● Sunder)",
+        "costType": "action",
+        "cooldown": 3,
+        "range": 4,
+        "targetType": "enemy",
+        "defenseSave": "reflex",
+        "damageDice": "2d8",
+        "damageType": "piercing",
+        "halfOnSave": true,
+        "applyCondition": {
+          "id": "sundered",
+          "duration": 2
+        },
+        "vfxStyle": "smash",
+        "description": "Racial Skill (● Action • CD 3 turns • Range 4): Hurls a compact iron-shrapnel charge at an enemy (2d8 piercing, half on Reflex save; failure inflicts -2 AC Sundered)!",
+        "starterAbility": true
+      },
+      {
+        "id": "racial_dwarf_seismic_stomp",
+        "name": "Seismic Stomp (● Burst 1 • Prone)",
+        "costType": "action",
+        "starterAbility": false,
+        "minLevel": 4,
+        "cooldown": 3,
+        "range": 1,
+        "targetType": "enemy",
+        "aoeRadius": 1,
+        "aoeType": "burst",
+        "defenseSave": "fortitude",
+        "damageDice": "2d6",
+        "damageType": "bludgeoning",
+        "halfOnSave": true,
+        "applyCondition": {
+          "id": "prone",
+          "duration": 1
+        },
+        "vfxStyle": "smash",
+        "description": "Lv 4 Race Skill (● • CD 3 turns • Burst 1): Slams the ground so hard the stone cracks (2d6 bludgeoning in a 1-hex burst, half on Fortitude save; failure knocks enemies Prone)!"
+      },
+      {
+        "id": "racial_dwarf_iron_wall",
+        "name": "Iron Wall Stance (▲ +8 Shield & +2 AC)",
+        "costType": "bonus",
+        "starterAbility": false,
+        "minLevel": 6,
+        "cooldown": 3,
+        "targetType": "self",
+        "applyBuff": {
+          "id": "shield_of_faith",
+          "duration": 2
+        },
+        "vfxStyle": "buff_gold",
+        "description": "Lv 6 Race Skill (▲ • CD 3 turns): Plants your feet like a fortress wall — gain +8 Temp Shield and +2 AC for 2 turns!",
+        "effect": {
+          "type": "grant_shield",
+          "shieldFlat": 8
+        }
+      },
+      {
+        "id": "racial_dwarf_blast_furnace",
+        "name": "Blast-Furnace Jet (● Fire & Sunder)",
+        "costType": "action",
+        "starterAbility": false,
+        "minLevel": 8,
+        "cooldown": 3,
+        "range": 4,
+        "targetType": "enemy",
+        "defenseSave": "reflex",
+        "damageDice": "2d8",
+        "damageType": "fire",
+        "halfOnSave": true,
+        "onFailCondition": {
+          "id": "sundered",
+          "duration": 2
+        },
+        "vfxStyle": "smash",
+        "description": "Lv 8 Race Skill (● • CD 3 turns • Range 4): Vents a jet of furnace flame (2d8 fire, half on Reflex save; failure melts armor for -2 AC Sundered)!"
+      }
+    ],
+    "mechanic": {
+      "id": "dwarf_stoneform",
+      "name": "Stoneform",
+      "description": "Your stance is bedrock: ignore the first forced movement (push or pull) against you each round, and ignore the first Prone you would suffer each arena. Order engineering made flesh.",
+      "hook": "on_forced_move"
+    },
+    "slotUnlock": {
+      "raceSlot2Level": 4,
+      "classSlot3Level": 6
+    }
+  },
+  {
+    "id": "forged",
+    "factionId": "order",
+    "name": "Forged",
+    "tagline": "The Order • +4 HP, +1 AC & +1 Save DC • Immune to Bleed/Poison • Fortitude Save Advantage • -50% Cold & Poison • Overclock Core (extra action, then Slowed) • Memory of the Ore (▲).",
+    "portrait": "assets/portraits/rc_forged_sparkbearer.jpg",
+    "color": "#94a3b8",
+    "speed": 5,
+    "sightRange": 10,
+    "bonusHp": 4,
+    "acMod": 1,
+    "attackMod": 0,
+    "damageMod": 0,
+    "dcMod": 1,
+    "initBonus": 0,
+    "condImmunities": [
+      "bleeding",
+      "poisoned"
+    ],
+    "saveAdvantages": [
+      "fortitude"
+    ],
+    "resistTypes": [
+      "cold",
+      "poison"
+    ],
+    "passive": {
+      "id": "forged_ore_chassis",
+      "name": "Awakened Ore Chassis (+1 AC • Bleed & Poison Immune)",
+      "description": "Sentient anomalous-metal body: +4 Max HP, +1 Natural AC, +1 Save DC, completely Immune to Bleeding & Poisoned, Advantage on Fortitude saves, and -50% Cold damage.",
+      "effect": {
+        "type": "stat_modifiers",
+        "bonusHp": 4,
+        "acMod": 1,
+        "dcMod": 1,
+        "condImmunities": [
+          "bleeding",
+          "poisoned"
+        ],
+        "saveAdvantages": [
+          "fortitude"
+        ],
+        "resistTypes": [
+          "cold",
+          "poison"
+        ]
+      }
+    },
+    "reactions": [],
+    "abilities": [
+      {
+        "id": "racial_forged_ore_memory",
+        "name": "Memory of the Ore (▲ Shield & +1d8 Strike)",
+        "costType": "bonus",
+        "cooldown": 3,
+        "targetType": "self",
+        "effect": {
+          "type": "forged_overcharge"
+        },
+        "vfxStyle": "buff_gold",
+        "description": "Racial Skill (▲ Bonus • CD 3 turns): Awakens ancient echoes inside your metal frame, gaining +(5 + Level) Temp Shield and empowering your next hit with +1d8 damage!",
+        "starterAbility": true
+      },
+      {
+        "id": "racial_forged_magnetized_slam",
+        "name": "Magnetized Slam (● Knockback & Prone)",
+        "costType": "action",
+        "starterAbility": false,
+        "minLevel": 4,
+        "cooldown": 2,
+        "range": 1,
+        "targetType": "enemy",
+        "damageDice": "2d6",
+        "damageType": "arcane",
+        "pushTarget": 1,
+        "saveStat": "fortitude",
+        "onFailCondition": {
+          "id": "prone",
+          "duration": 1
+        },
+        "vfxStyle": "smash",
+        "description": "Lv 4 Race Skill (● • CD 2 turns): Your fist becomes a lodestone — strike for 2d6 arcane damage, hurling the enemy 1 hex back and knocking it Prone on a failed Fortitude save!"
+      },
+      {
+        "id": "racial_forged_repair_swarm",
+        "name": "Repair Nanite Swarm (▲ Heal 2d6)",
+        "costType": "bonus",
+        "starterAbility": false,
+        "minLevel": 6,
+        "cooldown": 3,
+        "range": 4,
+        "targetType": "ally_or_self",
+        "effect": {
+          "type": "heal",
+          "healDice": "2d6",
+          "addSpellMod": true
+        },
+        "vfxStyle": "heal_water",
+        "description": "Lv 6 Race Skill (▲ • CD 3 turns • Range 4): Releases a cloud of repair nanites that knit flesh or metal for 2d6+Power HP!"
+      },
+      {
+        "id": "racial_forged_overclock_burst",
+        "name": "Overclock Burst (▲ Haste)",
+        "costType": "bonus",
+        "starterAbility": false,
+        "minLevel": 8,
+        "cooldown": 3,
+        "targetType": "self",
+        "applyBuff": {
+          "id": "hasted",
+          "duration": 2
+        },
+        "vfxStyle": "buff_gold",
+        "description": "Lv 8 Race Skill (▲ • CD 3 turns): Floods your frame with raw current — gain Haste (+1 Extra Attack & +2 AC) for 2 turns!"
+      }
+    ],
+    "mechanic": {
+      "id": "forged_overclock",
+      "name": "Overclock Core",
+      "description": "Once per arena, at the start of your turn you may Overclock: gain an extra bonus action this turn and +1d6 damage on all attacks until end of turn. Afterwards your core overheats and you are Slowed for 1 turn.",
+      "hook": "on_turn_start_choice"
+    },
+    "slotUnlock": {
+      "raceSlot2Level": 4,
+      "classSlot3Level": 6
+    }
+  },
+  {
+    "id": "orckin",
+    "factionId": "impure",
+    "name": "Orckin",
+    "tagline": "The Impure • +5 HP, +1 Damage & Refuses 1st Death (6+Lv HP) • Fortitude Save Advantage • -50% Poison • Crater Adaptation (adapt to new damage types) • Intimidating Roar (▲).",
+    "portrait": "assets/portraits/rc_orckin_warlord.jpg",
+    "color": "#ef4444",
+    "speed": 5,
+    "sightRange": 10,
+    "bonusHp": 5,
+    "attackMod": 0,
+    "damageMod": 1,
+    "dcMod": 0,
+    "acMod": 0,
+    "undyingOnce": true,
+    "saveAdvantages": [
+      "fortitude"
+    ],
+    "resistTypes": [
+      "poison"
+    ],
+    "passive": {
+      "id": "orckin_relentless_blood",
+      "name": "Crater-Hardened Blood (Undying 1×/Battle • +1 Damage)",
+      "description": "+5 Max HP, +1 Damage on all attacks, Advantage on Fortitude saves, -50% Poison damage, and 1×/Battle refuses falling to 0 HP, staying upright with (6 + Level) HP!",
+      "effect": {
+        "type": "stat_modifiers",
+        "bonusHp": 5,
+        "damageMod": 1,
+        "saveAdvantages": [
+          "fortitude"
+        ],
+        "resistTypes": [
+          "poison"
+        ],
+        "undyingOnce": true,
+        "undyingHealFlat": 6,
+        "undyingHealPerLevel": 1
+      }
+    },
+    "reactions": [],
+    "abilities": [
+      {
+        "id": "racial_orckin_roar",
+        "name": "Intimidating Roar (▲ Expose & Fear)",
+        "costType": "bonus",
+        "cooldown": 3,
+        "range": 5,
+        "targetType": "enemy",
+        "defenseSave": "will",
+        "applyCondition": {
+          "id": "illuminated",
+          "duration": 2
+        },
+        "secondaryApplyCondition": {
+          "id": "frightened",
+          "duration": 1
+        },
+        "vfxStyle": "aoe_void",
+        "description": "Racial Skill (▲ Bonus • CD 3 turns • Range 5): Snarls at an enemy (Will save: failure marks them Exposed—granting Advantage to allies—and Frightened for 1t)!",
+        "starterAbility": true
+      },
+      {
+        "id": "racial_orckin_blood_frenzy",
+        "name": "Blood Frenzy (▲ Rage & +1d6)",
+        "costType": "bonus",
+        "starterAbility": false,
+        "minLevel": 4,
+        "cooldown": 3,
+        "targetType": "self",
+        "applyBuff": {
+          "id": "raging",
+          "duration": 2
+        },
+        "vfxStyle": "buff_gold",
+        "description": "Lv 4 Race Skill (▲ • CD 3 turns): Surrender to the crater-rage — enter a Raging state for 2 turns, dealing +1d6 damage on every attack!"
+      },
+      {
+        "id": "racial_orckin_crater_charge",
+        "name": "Crater Charge (● Leap & Knockback)",
+        "costType": "action",
+        "starterAbility": false,
+        "minLevel": 6,
+        "cooldown": 2,
+        "range": 3,
+        "targetType": "enemy",
+        "damageDice": "2d6",
+        "damageType": "bludgeoning",
+        "pushTarget": 1,
+        "saveStat": "fortitude",
+        "onFailCondition": {
+          "id": "prone",
+          "duration": 1
+        },
+        "vfxStyle": "smash",
+        "description": "Lv 6 Race Skill (● • CD 2 turns • Range 3): Hurls your whole body at the enemy (2d6 bludgeoning, shoves them 1 hex back and knocks them Prone on Fortitude fail)!"
+      },
+      {
+        "id": "racial_orckin_adaptive_hide",
+        "name": "Adaptive Hide (▲ +6 Shield & Resist)",
+        "costType": "bonus",
+        "starterAbility": false,
+        "minLevel": 8,
+        "cooldown": 3,
+        "targetType": "self",
+        "effect": {
+          "type": "adaptive_hide",
+          "shieldFlat": 6
+        },
+        "vfxStyle": "buff_gold",
+        "description": "Lv 8 Race Skill (▲ • CD 3 turns): Your skin thickens against the last thing that hurt you — gain +6 Temp Shield, and the next damage type that hits you this round is resisted (-50%)!"
+      }
+    ],
+    "mechanic": {
+      "id": "orckin_crater_adaptation",
+      "name": "Crater Adaptation",
+      "description": "Your flesh learns from every wound: the first time each arena you take a damage type you have not yet taken this arena, you adapt to it and take -50% damage from that type for the rest of the arena.",
+      "hook": "on_damaged"
+    },
+    "slotUnlock": {
+      "raceSlot2Level": 4,
+      "classSlot3Level": 6
+    }
+  },
+  {
+    "id": "beastkin",
+    "factionId": "impure",
+    "name": "Beastkin",
+    "tagline": "The Impure • 6 Hex Speed, +2 HP/Turn Regen & 19–20 Crit • Reflex Save Advantage • -50% Cold • Primal Metamorphosis (choose an adaptation each turn) • Predator's Instinct (▲).",
+    "portrait": "assets/portraits/rc_beastkin_druid.jpg",
+    "color": "#f97316",
+    "speed": 6,
+    "sightRange": 11,
+    "bonusHp": 3,
+    "regenPerTurn": 2,
+    "racialCrit19": true,
+    "attackMod": 0,
+    "damageMod": 0,
+    "dcMod": 0,
+    "acMod": 0,
+    "saveAdvantages": [
+      "reflex"
+    ],
+    "resistTypes": [
+      "cold"
+    ],
+    "passive": {
+      "id": "beastkin_feral_adaptation",
+      "name": "Feral Regeneration & Claws (6 Mov • +2 HP/t • Crit 19–20)",
+      "description": "6 hex base Movement, regenerates +2 HP at the start of every turn, 19–20 Critical Threat range on all attacks, Advantage on Reflex saves, and -50% Cold damage.",
+      "effect": {
+        "type": "stat_modifiers",
+        "bonusHp": 3,
+        "speed": 6,
+        "regenPerTurn": 2,
+        "critThreshold": 19,
+        "saveAdvantages": [
+          "reflex"
+        ],
+        "resistTypes": [
+          "cold"
+        ]
+      }
+    },
+    "reactions": [],
+    "abilities": [
+      {
+        "id": "racial_beastkin_pounce",
+        "name": "Predator's Instinct (▲ +1d8 & Knockback)",
+        "costType": "bonus",
+        "cooldown": 3,
+        "targetType": "self",
+        "applyBuff": {
+          "id": "arcane_overload",
+          "duration": 2
+        },
+        "vfxStyle": "buff_gold",
+        "description": "Racial Skill (▲ Bonus • CD 3 turns): Awakens apex instincts—your next hit deals +1d8 bonus damage and knocks the target 1 hex back!",
+        "starterAbility": true
+      },
+      {
+        "id": "racial_beastkin_feral_leap",
+        "name": "Feral Leap (▲ 4-Hex Pounce)",
+        "costType": "bonus",
+        "starterAbility": false,
+        "minLevel": 4,
+        "cooldown": 2,
+        "range": 4,
+        "targetType": "empty",
+        "effect": {
+          "type": "teleport",
+          "nextAttackBonusDice": "1d4"
+        },
+        "vfxStyle": "teleport",
+        "description": "Lv 4 Race Skill (▲ • CD 2 turns • Range 4): Bounds up to 4 hexes over obstacles and enemies without provoking Opportunity Attacks — and your next attack this turn deals +1d4 damage!"
+      },
+      {
+        "id": "racial_beastkin_pack_howl",
+        "name": "Pack Howl (▲ Bless Allies)",
+        "costType": "bonus",
+        "starterAbility": false,
+        "minLevel": 6,
+        "cooldown": 2,
+        "range": 5,
+        "targetType": "ally_or_self",
+        "applyBuff": {
+          "id": "blessed",
+          "duration": 2
+        },
+        "vfxStyle": "buff_gold",
+        "description": "Lv 6 Race Skill (▲ • CD 2 turns • Range 5): Looses a rallying howl — every ally within 5 hexes gains +1d4 Blessed Attack & Save rolls for 2 turns!"
+      },
+      {
+        "id": "racial_beastkin_rending_maul",
+        "name": "Rending Maul (● Bleed & Rend)",
+        "costType": "action",
+        "starterAbility": false,
+        "minLevel": 8,
+        "cooldown": 2,
+        "targetType": "enemy",
+        "usesWeapon": true,
+        "bonusDamageDice": "1d8",
+        "saveStat": "fortitude",
+        "onFailCondition": {
+          "id": "bleeding",
+          "duration": 2
+        },
+        "vfxStyle": "slash_bleed",
+        "description": "Lv 8 Race Skill (● • CD 2 turns): Tears into the foe with grown claws (Weapon + 1d8) and rips the wound open — Bleeding for 2 turns on Fortitude fail!"
+      }
+    ],
+    "mechanic": {
+      "id": "beastkin_primal_metamorphosis",
+      "name": "Primal Metamorphosis",
+      "description": "At the start of each of your turns choose one adaptation — Swift (+2 Movement), Thick Hide (+1 AC), or Rending Claws (+1d4 damage). It lasts until your next turn, and you cannot choose the same adaptation two turns in a row.",
+      "hook": "on_turn_start_choice"
+    },
+    "slotUnlock": {
+      "raceSlot2Level": 4,
+      "classSlot3Level": 6
+    }
+  },
+  {
+    "id": "ghoulkin",
+    "factionId": "impure",
+    "name": "Ghoulkin",
+    "tagline": "The Impure • +1 Damage, Heal on Kill & Leech vs Afflicted • Fortitude Save Advantage • -50% Shadow & Poison • Adaptive Feast (+1 AC/damage/regen per kill, max 3) • Devour Vitality (▲).",
+    "portrait": "assets/portraits/rc_ghoulkin_fleshweaver.jpg",
+    "color": "#a855f7",
+    "speed": 5,
+    "sightRange": 11,
+    "bonusHp": 3,
+    "killHealFlat": 5,
+    "leechOnAfflicted": 2,
+    "attackMod": 0,
+    "damageMod": 1,
+    "dcMod": 0,
+    "acMod": 0,
+    "saveAdvantages": [
+      "fortitude"
+    ],
+    "resistTypes": [
+      "shadow",
+      "poison"
+    ],
+    "passive": {
+      "id": "ghoulkin_ravenous_hunger",
+      "name": "Ravenous Metabolism (Kill Feast & Blood Leech)",
+      "description": "+1 Damage, heals +(5 + Level÷2) HP whenever you slay an enemy, drains +2 HP whenever hitting a Bleeding/Poisoned/Hexed foe, Advantage on Fortitude saves, and -50% Shadow & Poison damage.",
+      "effect": {
+        "type": "stat_modifiers",
+        "bonusHp": 3,
+        "damageMod": 1,
+        "killHealFlat": 5,
+        "killHealPerLevel": 0.5,
+        "leechOnAfflicted": 2,
+        "saveAdvantages": [
+          "fortitude"
+        ],
+        "resistTypes": [
+          "shadow",
+          "poison"
+        ]
+      }
+    },
+    "reactions": [],
+    "abilities": [
+      {
+        "id": "racial_ghoulkin_bite",
+        "name": "Devour Vitality (▲ 100% Lifesteal Bite)",
+        "costType": "bonus",
+        "cooldown": 3,
+        "range": 1,
+        "targetType": "enemy",
+        "isSpellAttack": true,
+        "damageDice": "1d8",
+        "addSpellModToDamage": true,
+        "damageType": "piercing",
+        "lifeLeechFull": true,
+        "vfxStyle": "slash_bleed",
+        "description": "Racial Skill (▲ Bonus • CD 3 turns • Melee): Tears into an adjacent enemy for 1d8+Power piercing damage and heals yourself for 100% of the damage dealt!",
+        "starterAbility": true
+      },
+      {
+        "id": "racial_ghoulkin_flesh_mend",
+        "name": "Flesh Mend (▲ Heal & Regrow)",
+        "costType": "bonus",
+        "starterAbility": false,
+        "minLevel": 4,
+        "cooldown": 2,
+        "targetType": "self",
+        "effect": {
+          "type": "heal",
+          "healDice": "2d6",
+          "addSpellMod": true
+        },
+        "vfxStyle": "heal_water",
+        "description": "Lv 4 Race Skill (▲ • CD 2 turns): Knits your own torn flesh back together, restoring 2d6+Power HP!"
+      },
+      {
+        "id": "racial_ghoulkin_paralytic_spit",
+        "name": "Paralytic Spit (● Paralyze)",
+        "costType": "action",
+        "starterAbility": false,
+        "minLevel": 6,
+        "cooldown": 3,
+        "range": 4,
+        "targetType": "enemy",
+        "defenseSave": "fortitude",
+        "damageDice": "1d8",
+        "damageType": "poison",
+        "applyCondition": {
+          "id": "paralyzed",
+          "duration": 1
+        },
+        "vfxStyle": "aoe_void",
+        "description": "Lv 6 Race Skill (● • CD 3 turns • Range 4): Spits a glob of corpse-venom (1d8 poison; Fortitude failure Paralyzes the target for 1 turn)!"
+      },
+      {
+        "id": "racial_ghoulkin_grave_mist",
+        "name": "Grave Mist (▲ Hide & Disengage)",
+        "costType": "bonus",
+        "starterAbility": false,
+        "minLevel": 8,
+        "cooldown": 3,
+        "targetType": "self",
+        "effect": {
+          "type": "grave_mist"
+        },
+        "applyBuff": {
+          "id": "disengaged",
+          "duration": 1
+        },
+        "vfxStyle": "buff_shadow",
+        "description": "Lv 8 Race Skill (▲ • CD 3 turns): Dissolves into cold grave-mist — become Disengaged and Hidden (your next attack rolls with Advantage)!"
+      }
+    ],
+    "mechanic": {
+      "id": "ghoulkin_adaptive_feast",
+      "name": "Adaptive Feast",
+      "description": "When you slay an enemy you devour its strengths: choose +1 AC, +1 damage, or +2 HP per turn regeneration until the end of the arena. You may hold at most 3 such adaptations.",
+      "hook": "on_kill"
+    },
+    "slotUnlock": {
+      "raceSlot2Level": 4,
+      "classSlot3Level": 6
+    }
+  },
+  {
+    "id": "elf",
+    "factionId": "ascended",
+    "name": "Elf",
+    "tagline": "The Ascended • +1 Attack & +1 Save DC • 12 Hex Sight • Will, Paralysis & Fear Save Advantage • -50% Arcane • Aether Field (no Disengage or bonus movement nearby) • Glimmer Step (▲).",
+    "portrait": "assets/portraits/rc_elf_oracle.jpg",
+    "color": "#60a5fa",
+    "speed": 5,
+    "sightRange": 12,
+    "bonusHp": 1,
+    "attackMod": 1,
+    "damageMod": 0,
+    "dcMod": 1,
+    "acMod": 0,
+    "initBonus": 1,
+    "saveAdvantages": [
+      "will"
+    ],
+    "condAdvantages": [
+      "paralyzed",
+      "frightened"
+    ],
+    "resistTypes": [
+      "arcane"
+    ],
+    "passive": {
+      "id": "elf_innate_soulcraft",
+      "name": "Innate Soulcraft (+1 Atk/DC • 12 Sight • Will Adv.)",
+      "description": "+1 Attack, +1 Skill Save DC, 12 hex Vision (pierces smoke & darkness), Advantage on Will & Paralysis saves, and -50% Arcane/Astral damage.",
+      "effect": {
+        "type": "stat_modifiers",
+        "bonusHp": 1,
+        "attackMod": 1,
+        "dcMod": 1,
+        "initBonus": 1,
+        "sightRange": 12,
+        "saveAdvantages": [
+          "will"
+        ],
+        "condAdvantages": [
+          "paralyzed",
+          "frightened"
+        ],
+        "resistTypes": [
+          "arcane"
+        ]
+      }
+    },
+    "reactions": [],
+    "abilities": [
+      {
+        "id": "racial_elf_glimmer_step",
+        "name": "Glimmer Step (▲ 3 Hex Blink)",
+        "costType": "bonus",
+        "cooldown": 3,
+        "range": 3,
+        "targetType": "empty",
+        "effect": {
+          "type": "teleport"
+        },
+        "vfxStyle": "teleport",
+        "description": "Racial Skill (▲ Bonus • CD 3 turns): Innate arcane trick—teleports up to 3 hexes without spending Movement or provoking Opportunity Attacks (↺)!",
+        "starterAbility": true
+      },
+      {
+        "id": "racial_elf_fate_thread",
+        "name": "Fate Thread (▲ Bless & Shield)",
+        "costType": "bonus",
+        "starterAbility": false,
+        "minLevel": 4,
+        "cooldown": 2,
+        "range": 6,
+        "targetType": "ally_or_self",
+        "applyBuff": {
+          "id": "blessed",
+          "duration": 2
+        },
+        "vfxStyle": "buff_gold",
+        "description": "Lv 4 Race Skill (▲ • CD 2 turns • Range 6): Tugs a thread of fate around an ally — +1d4 Blessed Attack & Save rolls for 2 turns and +4 Temp Shield!",
+        "effect": {
+          "type": "grant_shield",
+          "shieldFlat": 4
+        }
+      },
+      {
+        "id": "racial_elf_star_shard",
+        "name": "Star Shard (● Expose)",
+        "costType": "action",
+        "starterAbility": false,
+        "minLevel": 6,
+        "cooldown": 2,
+        "range": 6,
+        "targetType": "enemy",
+        "isSpellAttack": true,
+        "damageDice": "2d6",
+        "addSpellModToDamage": true,
+        "damageType": "arcane",
+        "onHitCondition": {
+          "id": "illuminated",
+          "duration": 2
+        },
+        "vfxStyle": "arcane_bolt",
+        "description": "Lv 6 Race Skill (● • CD 2 turns • Range 6): Hurls a shard of captured starlight (2d6+Power arcane) that marks the target Illuminated — allies gain Advantage against them!"
+      },
+      {
+        "id": "racial_elf_time_slip",
+        "name": "Temporal Echo (▲ Second Move)",
+        "costType": "bonus",
+        "starterAbility": false,
+        "minLevel": 8,
+        "cooldown": 3,
+        "targetType": "self",
+        "effect": {
+          "type": "temporal_echo",
+          "bonusMovement": 3
+        },
+        "vfxStyle": "teleport",
+        "description": "Lv 8 Race Skill (▲ • CD 3 turns): Folds a moment of time — immediately gain +3 Movement this turn and ignore Opportunity Attacks until end of turn!"
+      }
+    ],
+    "mechanic": {
+      "id": "elf_aether_field",
+      "name": "Aether Field",
+      "description": "You bend the battlefield itself: enemies adjacent to you cannot Disengage or use bonus-action movement, and allies within 3 hexes of you ignore difficult terrain.",
+      "hook": "aura"
+    },
+    "slotUnlock": {
+      "raceSlot2Level": 4,
+      "classSlot3Level": 6
+    }
+  },
+  {
+    "id": "woodfolk",
+    "factionId": "ascended",
+    "name": "Woodfolk",
+    "tagline": "The Ascended • +2 HP/Turn Regen, Ignores Difficult Terrain & +2 AC in Brush/Rubble • Reflex Save Advantage • -50% Poison • Sylvan Swap (swap with an ally on move) • Vanish into Foliage (▲).",
+    "portrait": "assets/portraits/rc_woodfolk_stalker.jpg",
+    "color": "#22c55e",
+    "speed": 5,
+    "sightRange": 11,
+    "bonusHp": 2,
+    "regenPerTurn": 2,
+    "ignoreDifficultTerrain": true,
+    "brushCoverAC": 2,
+    "attackMod": 0,
+    "damageMod": 0,
+    "dcMod": 0,
+    "acMod": 0,
+    "saveAdvantages": [
+      "reflex"
+    ],
+    "condAdvantages": [
+      "ensnared"
+    ],
+    "resistTypes": [
+      "poison"
+    ],
+    "passive": {
+      "id": "woodfolk_living_bark",
+      "name": "Living Bark & Sylvan Adaptation (+2 HP/t • Ignores Terrain)",
+      "description": "Regenerates +2 HP every turn, ignores all Difficult Terrain, gains +2 AC while standing in Brush/Rubble, Advantage on Reflex saves, and -50% Poison damage.",
+      "effect": {
+        "type": "stat_modifiers",
+        "bonusHp": 2,
+        "regenPerTurn": 2,
+        "ignoreDifficultTerrain": true,
+        "brushCoverAC": 2,
+        "saveAdvantages": [
+          "reflex"
+        ],
+        "condAdvantages": [
+          "ensnared"
+        ],
+        "resistTypes": [
+          "poison"
+        ]
+      }
+    },
+    "reactions": [],
+    "abilities": [
+      {
+        "id": "racial_woodfolk_vanish",
+        "name": "Vanish into Foliage (▲ Stealth & Disengage)",
+        "costType": "bonus",
+        "cooldown": 3,
+        "targetType": "self",
+        "effect": {
+          "type": "woodfolk_camouflage"
+        },
+        "vfxStyle": "buff_shadow",
+        "description": "Racial Skill (▲ Bonus • CD 3 turns): Blends into the environment even while threatened, becoming Disengaged and Hidden (next attack rolls with Advantage 2d20↑)!",
+        "starterAbility": true
+      },
+      {
+        "id": "racial_woodfolk_thorn_wall",
+        "name": "Thorn Wall (● Burst 1 • Ensnare)",
+        "costType": "action",
+        "starterAbility": false,
+        "minLevel": 4,
+        "cooldown": 3,
+        "range": 4,
+        "targetType": "enemy",
+        "aoeRadius": 1,
+        "aoeType": "burst",
+        "defenseSave": "reflex",
+        "damageDice": "2d6",
+        "damageType": "piercing",
+        "halfOnSave": true,
+        "applyCondition": {
+          "id": "ensnared",
+          "duration": 1
+        },
+        "vfxStyle": "smash",
+        "description": "Lv 4 Race Skill (● • CD 3 turns • Range 4): Erupts a wall of living thorns (2d6 piercing in a 1-hex burst, half on Reflex save; failure Ensnares the target for 1 turn)!"
+      },
+      {
+        "id": "racial_woodfolk_sylvan_mend",
+        "name": "Sylvan Mend (▲ Heal)",
+        "costType": "bonus",
+        "starterAbility": false,
+        "minLevel": 6,
+        "cooldown": 2,
+        "range": 5,
+        "targetType": "ally_or_self",
+        "effect": {
+          "type": "heal",
+          "healDice": "2d6",
+          "addSpellMod": true
+        },
+        "vfxStyle": "heal_water",
+        "description": "Lv 6 Race Skill (▲ • CD 2 turns • Range 5): Calls on the grove to knit wounds — restore 2d6+Power HP to an ally or yourself!"
+      },
+      {
+        "id": "racial_woodfolk_root_swap",
+        "name": "Root Swap (▲ Swap with Ally)",
+        "costType": "bonus",
+        "starterAbility": false,
+        "minLevel": 8,
+        "cooldown": 3,
+        "range": 4,
+        "targetType": "ally_or_self",
+        "effect": {
+          "type": "root_swap"
+        },
+        "vfxStyle": "teleport",
+        "description": "Lv 8 Race Skill (▲ • CD 3 turns • Range 4): The roots answer — instantly swap places with a willing ally within 4 hexes, without provoking Opportunity Attacks!"
+      }
+    ],
+    "mechanic": {
+      "id": "woodfolk_sylvan_swap",
+      "name": "Sylvan Swap",
+      "description": "The grove moves with you: once per turn, when you move, you may swap places with a willing ally within 2 hexes. The swap costs no extra movement.",
+      "hook": "on_move"
+    },
+    "slotUnlock": {
+      "raceSlot2Level": 4,
+      "classSlot3Level": 6
+    }
+  },
+  {
+    "id": "aetherborn",
+    "factionId": "ascended",
+    "name": "Aetherborn",
+    "tagline": "The Ascended • +3 HP, +1 AC & +1 Initiative • Will & Reflex Save Advantage • -50% Radiant & Shadow • Winged Momentum (move 3+ → Advantage & push) • Winged Bound (▲).",
+    "portrait": "assets/portraits/rc_aetherborn_paladin.jpg",
+    "color": "#facc15",
+    "speed": 5,
+    "sightRange": 11,
+    "bonusHp": 3,
+    "acMod": 1,
+    "attackMod": 0,
+    "damageMod": 0,
+    "dcMod": 0,
+    "initBonus": 1,
+    "saveAdvantages": [
+      "will",
+      "reflex"
+    ],
+    "resistTypes": [
+      "radiant",
+      "shadow"
+    ],
+    "passive": {
+      "id": "aetherborn_celestial_grace",
+      "name": "Ascended Wings & Grace (+1 AC • Will & Reflex Adv.)",
+      "description": "+3 Max HP, +1 Natural AC, +1 Initiative, Advantage (2d20↑) on BOTH Will and Reflex saves, and -50% Radiant & Shadow damage.",
+      "effect": {
+        "type": "stat_modifiers",
+        "bonusHp": 3,
+        "acMod": 1,
+        "initBonus": 1,
+        "saveAdvantages": [
+          "will",
+          "reflex"
+        ],
+        "resistTypes": [
+          "radiant",
+          "shadow"
+        ]
+      }
+    },
+    "reactions": [],
+    "abilities": [
+      {
+        "id": "racial_aetherborn_leap",
+        "name": "Winged Bound (▲ 4 Hex Wing-Leap)",
+        "costType": "bonus",
+        "cooldown": 2,
+        "range": 4,
+        "targetType": "empty",
+        "effect": {
+          "type": "teleport"
+        },
+        "vfxStyle": "teleport",
+        "description": "Racial Skill (▲ Bonus • CD 2 turns): Beats feathered wings to bound up to 4 hexes over obstacles, chasms, and enemies without provoking Opportunity Attacks (↺)!",
+        "starterAbility": true
+      },
+      {
+        "id": "racial_aetherborn_radiant_dive",
+        "name": "Radiant Dive (● Leap & Prone)",
+        "costType": "action",
+        "starterAbility": false,
+        "minLevel": 4,
+        "cooldown": 2,
+        "range": 4,
+        "targetType": "enemy",
+        "damageDice": "2d8",
+        "damageType": "radiant",
+        "saveStat": "fortitude",
+        "onFailCondition": {
+          "id": "prone",
+          "duration": 1
+        },
+        "vfxStyle": "smite_gold",
+        "description": "Lv 4 Race Skill (● • CD 2 turns • Range 4): Soars and dives onto the enemy in a burst of light (2d8 radiant; Fortitude failure knocks them Prone)!"
+      },
+      {
+        "id": "racial_aetherborn_halo_ward",
+        "name": "Halo Ward (▲ +6 Shield & Bless)",
+        "costType": "bonus",
+        "starterAbility": false,
+        "minLevel": 6,
+        "cooldown": 2,
+        "range": 5,
+        "targetType": "ally_or_self",
+        "applyBuff": {
+          "id": "blessed",
+          "duration": 2
+        },
+        "vfxStyle": "buff_gold",
+        "description": "Lv 6 Race Skill (▲ • CD 2 turns • Range 5): A ring of halo-light settles on an ally — +6 Temp Shield and +1d4 Blessed Attack & Save rolls for 2 turns!",
+        "effect": {
+          "type": "grant_shield",
+          "shieldFlat": 6
+        }
+      },
+      {
+        "id": "racial_aetherborn_sky_hook",
+        "name": "Sky Hook (▲ Pull Ally to Safety)",
+        "costType": "bonus",
+        "starterAbility": false,
+        "minLevel": 8,
+        "cooldown": 3,
+        "range": 5,
+        "targetType": "ally_or_self",
+        "effect": {
+          "type": "sky_hook",
+          "pullAlly": 3
+        },
+        "vfxStyle": "teleport",
+        "description": "Lv 8 Race Skill (▲ • CD 3 turns • Range 5): Hooks an ally with a thread of sky-light and pulls them 3 hexes toward you, out of danger and without provoking Opportunity Attacks!"
+      }
+    ],
+    "mechanic": {
+      "id": "aetherborn_winged_momentum",
+      "name": "Winged Momentum",
+      "description": "After moving 3 or more hexes in a turn, your next attack gains Advantage and pushes the target 1 hex. You may move over enemies, obstacles and chasms without provoking Opportunity Attacks.",
+      "hook": "on_move_attack"
+    },
+    "slotUnlock": {
+      "raceSlot2Level": 4,
+      "classSlot3Level": 6
+    }
+  }
+]

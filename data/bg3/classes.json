@@ -1,0 +1,3393 @@
+[
+ {
+  "id": "warrior",
+  "name": "Warrior",
+  "factionId": null,
+  "combatRole": "Standard Class • Heavy Armor Melee Vanguard & Sentinel",
+  "tagline": "Standard Class (All Races) • +1 AC, DR 1 & Opportunity Attacks +1d6 and halt movement • Shield Wall aura (adjacent allies +1 AC, no free Disengage) • Shield Bash & Action Surge.",
+  "color": "#94a3b8",
+  "standee": "assets/standees/rc_human_warrior.png",
+  "baseHp": 16,
+  "hpPerLevel": 8,
+  "armorProficiency": "heavy",
+  "agilityAC": 1,
+  "baseAttack": 4,
+  "basePower": 4,
+  "baseDC": 13,
+  "speedBonus": 0,
+  "startingWeapon": "bg_longsword",
+  "startingOffhand": "bg_heavy_shield",
+  "startingArmor": "bg_plate_iron",
+  "mechanicId": "warrior_shield_wall",
+  "saveAdvantages": [
+   "fortitude"
+  ],
+  "resistTypes": [],
+  "passives": [
+   {
+    "level": 1,
+    "name": "Master-at-Arms (+1 AC & Sentinel Opportunity Lock)",
+    "description": "Gains +1 Fighting Style AC, and your Opportunity Attacks (↺) deal +1d6 extra damage and immediately halt enemy Movement to 0!",
+    "effect": {
+     "type": "compound",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "value": 1
+      },
+      {
+       "type": "opportunity_attack_bonus",
+       "bonusDice": "1d6",
+       "haltMovement": true
+      }
+     ]
+    }
+   },
+   {
+    "level": 1,
+    "name": "Veteran Conditioning (DR 1 Physical)",
+    "description": "Seasoned armor discipline reduces all incoming melee and ranged weapon damage by 1!",
+    "effect": {
+     "type": "damage_reduction",
+     "value": 1,
+     "damageKinds": [
+      "melee",
+      "ranged"
+     ]
+    }
+   }
+  ],
+  "reactions": [
+   {
+    "id": "react_warrior_parry",
+    "name": "Tempered Steel Parry (↺ +4 AC)",
+    "cooldown": 2,
+    "trigger": "on_hit_by_attack",
+    "acBonus": 4,
+    "description": "Warrior Reaction (↺ • CD 2 turns): Angles blade and shield to add +4 AC against an incoming strike!",
+    "prompted": true
+   }
+  ],
+  "abilities": [
+   {
+    "id": "war_shield_bash",
+    "name": "Shield Bash Knockdown (● Prone)",
+    "starterAbility": true,
+    "costType": "action",
+    "cooldown": 2,
+    "usesWeapon": true,
+    "bonusDamageDice": "1d6",
+    "saveStat": "fortitude",
+    "onFailCondition": {
+     "id": "prone",
+     "duration": 1
+    },
+    "vfxStyle": "smash",
+    "description": "Starter Active (● • CD 2 turns): Slams into the enemy for Weapon + 1d6 damage and knocks them Prone (melee allies gain Advantage)!"
+   },
+   {
+    "id": "war_sweeping_arc",
+    "name": "Sweeping Steel Arc (● Cleave 2 Foes)",
+    "starterAbility": true,
+    "costType": "action",
+    "usesWeapon": true,
+    "cleaveTargets": 2,
+    "bonusDamageDice": "1d4",
+    "vfxStyle": "slash",
+    "description": "Starter Active (● • CD 2 turns): Wide martial cleave striking up to 2 adjacent enemies for Weapon + 1d4 damage!",
+    "cooldown": 2
+   },
+   {
+    "id": "war_second_wind",
+    "name": "Second Wind (▲ Self-Heal & Brace)",
+    "starterAbility": false,
+    "costType": "bonus",
+    "cooldown": 3,
+    "targetType": "self",
+    "effect": {
+     "type": "second_wind"
+    },
+    "vfxStyle": "heal_water",
+    "description": "Lv 3 Bonus (▲ • CD 3 turns): Draws upon veteran stamina to recover 1d10 + Power + Level HP!",
+    "minLevel": 3
+   },
+   {
+    "id": "war_armor_breaker",
+    "name": "Mordhau Armor-Breaker (● Sunder -2 AC)",
+    "starterAbility": false,
+    "minLevel": 3,
+    "costType": "action",
+    "cooldown": 2,
+    "usesWeapon": true,
+    "attackBonus": 2,
+    "bonusDamageDice": "1d8",
+    "onHitCondition": {
+     "id": "sundered",
+     "duration": 2
+    },
+    "vfxStyle": "smash",
+    "description": "Lv 3 Technique (● • CD 2 turns): High-accuracy pommel/crossguard strike (+2 Attack, Weapon + 1d8) that shatters -2 AC!"
+   },
+   {
+    "id": "war_action_surge",
+    "name": "Action Surge (▲ +1 Full Action ●)",
+    "starterAbility": false,
+    "minLevel": 5,
+    "costType": "bonus",
+    "chargesPerArena": 1,
+    "targetType": "self",
+    "effect": {
+     "type": "action_surge"
+    },
+    "vfxStyle": "buff_gold",
+    "description": "Lv 5 Signature (▲ • 1×/Battle): Pushes beyond mortal limits to immediately gain +1 extra Full Action (●) this turn!"
+   },
+   {
+    "id": "war_champions_blow",
+    "name": "Champion's Decisive Strike (● Crushing Blow)",
+    "starterAbility": false,
+    "minLevel": 7,
+    "costType": "action",
+    "chargesPerArena": 1,
+    "usesWeapon": true,
+    "forceAdvantage": true,
+    "bonusDamageDice": "4d8",
+    "onHitCondition": {
+     "id": "prone",
+     "duration": 1
+    },
+    "vfxStyle": "smash",
+    "description": "Lv 7 Masterpiece (● • 1×/Battle): Strikes with guaranteed Advantage (2d20↑) for Weapon + 4d8 damage and knocks the target Prone!"
+   },
+   {
+    "id": "war_taunt_challenge",
+    "name": "Iron Challenge (▲ Taunt & +6 Shield)",
+    "starterAbility": false,
+    "minLevel": 99,
+    "costType": "bonus",
+    "cooldown": 2,
+    "range": 3,
+    "targetType": "enemy",
+    "applyCondition": {
+     "id": "frightened",
+     "duration": 1
+    },
+    "grantSelfTempHp": 6,
+    "vfxStyle": "buff_gold",
+    "description": "Lv 3 Vanguard (▲ • CD 2 turns • Range 3): Challenges an enemy (imposing Disadvantage on their attacks) while granting yourself +6 Temp Shield!",
+    "treeUnlockOnly": true
+   },
+   {
+    "id": "war_unbreakable_stance",
+    "name": "Fortress Stance (▲ 🧠 +2 AC & +10 Shield)",
+    "starterAbility": false,
+    "minLevel": 99,
+    "costType": "bonus",
+    "cooldown": 3,
+    "isConcentration": true,
+    "targetType": "self",
+    "applyBuff": {
+     "id": "shield_of_faith",
+     "duration": 3
+    },
+    "vfxStyle": "buff_gold",
+    "description": "Lv 5 Defense (▲ • Concentration 🧠 • CD 3 turns): Locks shield & stance for +2 AC and +10 Temp Shield!",
+    "treeUnlockOnly": true,
+    "effect": {
+     "type": "grant_shield",
+     "shieldFlat": 10
+    }
+   }
+  ],
+  "mechanic": {
+   "id": "warrior_shield_wall",
+   "name": "Shield Wall",
+   "description": "You are the line: allies adjacent to you gain +1 AC, and enemies adjacent to you cannot Disengage without provoking an Opportunity Attack from you.",
+   "hook": "aura"
+  },
+  "slotUnlock": {
+   "raceSlot2Level": 4,
+   "classSlot3Level": 6
+  },
+  "talentTree": {
+   "branches": [
+    {
+     "id": "tree_warrior_juggernaut",
+     "name": "Juggernaut",
+     "description": "Unstoppable force: taunt the field, then break it with sheer weapon mastery.",
+     "nodes": [
+      {
+       "id": "tree_warrior_juggernaut_1",
+       "name": "War Cry",
+       "level": 2,
+       "description": "Unlock Iron Challenge: taunt an enemy within 3 hexes (Disadvantage on their attacks) and gain +6 Temp Shield.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "war_taunt_challenge"
+       }
+      },
+      {
+       "id": "tree_warrior_juggernaut_2",
+       "name": "Heavy Blows",
+       "level": 3,
+       "description": "Shield Bash also pushes the target 1 hex back.",
+       "effect": {
+        "type": "ability_upgrade",
+        "abilityId": "war_shield_bash",
+        "pushTarget": 1
+       }
+      },
+      {
+       "id": "tree_warrior_juggernaut_3",
+       "name": "Cleave Mastery",
+       "level": 4,
+       "description": "Sweeping Steel Arc strikes up to 3 adjacent enemies instead of 2.",
+       "effect": {
+        "type": "ability_upgrade",
+        "abilityId": "war_sweeping_arc",
+        "cleaveTargets": 3
+       }
+      },
+      {
+       "id": "tree_warrior_juggernaut_4",
+       "name": "Shatterplate",
+       "level": 5,
+       "description": "Armor-Breaker also inflicts Bleeding for 2 turns on a hit.",
+       "effect": {
+        "type": "ability_upgrade",
+        "abilityId": "war_armor_breaker",
+        "onHitCondition": {
+         "id": "bleeding",
+         "duration": 2
+        }
+       }
+      },
+      {
+       "id": "tree_warrior_juggernaut_5",
+       "name": "Extra Attack",
+       "level": 6,
+       "description": "Your Attack action strikes twice per turn, and you score Critical Hits on 19-20.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "extra_attack_and_crit_19_20"
+       }
+      },
+      {
+       "id": "tree_warrior_juggernaut_6",
+       "name": "Champion's Might",
+       "level": 7,
+       "description": "Champion's Decisive Strike recharges when you drop an enemy to 0 HP.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "champions_blow_recharges_on_kill"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tree_warrior_bulwark",
+     "name": "Bulwark",
+     "description": "Hold the line: shields, armor and refusing to fall.",
+     "nodes": [
+      {
+       "id": "tree_warrior_bulwark_1",
+       "name": "Shield Wall Training",
+       "level": 2,
+       "description": "Allies adjacent to you gain +1 AC while you are conscious.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "allies_adjacent_gain_plus1_ac"
+       }
+      },
+      {
+       "id": "tree_warrior_bulwark_2",
+       "name": "Iron Hide",
+       "level": 3,
+       "description": "The first hit you take each round is reduced by 1 damage.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "first_hit_each_round_reduced_by_1"
+       }
+      },
+      {
+       "id": "tree_warrior_bulwark_3",
+       "name": "Fortress Stance",
+       "level": 4,
+       "description": "Unlock Fortress Stance: +2 AC and +10 Temp Shield while concentrating.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "war_unbreakable_stance"
+       }
+      },
+      {
+       "id": "tree_warrior_bulwark_4",
+       "name": "Unbreakable",
+       "level": 5,
+       "description": "Once per arena, a hit that would drop you to 0 HP leaves you at 1 HP instead.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "once_per_arena_refuse_death_at_1_hp"
+       }
+      },
+      {
+       "id": "tree_warrior_bulwark_5",
+       "name": "Bastion Aura",
+       "level": 6,
+       "description": "Allies within 2 hexes of you gain your Veteran Conditioning damage reduction.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "allies_within_2_gain_your_dr"
+       }
+      },
+      {
+       "id": "tree_warrior_bulwark_6",
+       "name": "Living Fortress",
+       "level": 7,
+       "description": "Whenever an enemy misses you with a melee attack, you may move 1 hex toward them for free.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "on_enemy_melee_miss_free_move_1"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "scout",
+  "name": "Scout",
+  "factionId": null,
+  "combatRole": "Standard Class • Light Armor Melee Skirmisher & Flanker",
+  "tagline": "Standard Class (All Races) • +1 Movement & +1d6 Sneak Attack when flanking, Hidden or with Advantage • Off-hand adds full Power, Crit 19–20 vs Isolated/Bleeding • Slipstream (free 1-hex move after a hit) • Tendon Slash & Vault Behind Guard.",
+  "color": "#10b981",
+  "standee": "assets/standees/rc_human_scout.png",
+  "baseHp": 13,
+  "hpPerLevel": 7,
+  "armorProficiency": "light",
+  "agilityAC": 3,
+  "baseAttack": 4,
+  "basePower": 4,
+  "baseDC": 13,
+  "speedBonus": 1,
+  "startingWeapon": "bg_twin_blades",
+  "startingOffhand": "bg_offhand_dagger",
+  "startingArmor": "bg_leather_armor",
+  "mechanicId": "scout_slipstream",
+  "saveAdvantages": [
+   "reflex"
+  ],
+  "resistTypes": [],
+  "passives": [
+   {
+    "level": 1,
+    "name": "Flanker's Exploit (+1d6 Sneak Attack & +1 Mov)",
+    "description": "Gains +1 Movement Speed and deals +1d6 bonus Sneak Attack damage (+2d6 at Lv 5!) whenever flanking with an ally, Hidden, or rolling with Advantage!",
+    "effect": {
+     "type": "compound",
+     "effects": [
+      {
+       "type": "sneak_attack",
+       "dice": "1d6",
+       "diceAtLevel5": "2d6",
+       "conditions": [
+        "flanking",
+        "hidden",
+        "advantage"
+       ]
+      },
+      {
+       "type": "bonus_movement",
+       "value": 1
+      }
+     ]
+    }
+   },
+   {
+    "level": 1,
+    "name": "Twin-Blade Tempo (Enhanced Off-Hand ▲)",
+    "description": "Adds your full Power modifier to Off-Hand Bonus Attacks (▲) and scores Critical Hits on 19–20 against Isolated or Bleeding foes!",
+    "effect": {
+     "type": "compound",
+     "effects": [
+      {
+       "type": "offhand_full_power"
+      },
+      {
+       "type": "crit_threshold",
+       "value": 19,
+       "conditions": [
+        "isolated",
+        "bleeding"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "reactions": [
+   {
+    "id": "react_scout_roll",
+    "name": "Evasive Tumble (↺ -50% Damage)",
+    "cooldown": 2,
+    "trigger": "on_damaged",
+    "halveDamage": true,
+    "description": "Scout Reaction (↺ • CD 2 turns): Rolls with the blow to cut incoming damage in half!",
+    "prompted": true
+   }
+  ],
+  "abilities": [
+   {
+    "id": "scout_hamstring_cut",
+    "name": "Tendon Slash (● Bleed & Slow)",
+    "starterAbility": true,
+    "costType": "action",
+    "usesWeapon": true,
+    "bonusDamageDice": "1d4",
+    "onHitCondition": {
+     "id": "bleeding",
+     "duration": 2
+    },
+    "saveStat": "reflex",
+    "onFailCondition": {
+     "id": "hamstrung",
+     "duration": 2
+    },
+    "vfxStyle": "slash_bleed",
+    "description": "Starter Active (● • CD 2 turns): Slices tendons for Weapon + 1d4 slashing damage, inflicting Bleeding for 2 turns; Reflex failure also Hamstrings the target (-1 Movement) for 2 turns!",
+    "cooldown": 2
+   },
+   {
+    "id": "scout_flank_dash",
+    "name": "Vault Behind Guard (▲ 3-Hex Step & Advantage)",
+    "starterAbility": true,
+    "costType": "bonus",
+    "cooldown": 2,
+    "range": 3,
+    "targetType": "empty",
+    "effect": {
+     "type": "teleport_and_hide"
+    },
+    "vfxStyle": "teleport",
+    "description": "Starter Bonus (▲ • CD 2 turns • Range 3): Darts up to 3 hexes into a flanking spot without Opportunity Attacks and gains Stealth/Advantage on your next cut!"
+   },
+   {
+    "id": "scout_armor_gap",
+    "name": "Gap-Finder Thrust (● Sunder -2 AC)",
+    "starterAbility": false,
+    "costType": "action",
+    "cooldown": 2,
+    "usesWeapon": true,
+    "attackBonus": 1,
+    "bonusDamageDice": "1d8",
+    "onHitCondition": {
+     "id": "sundered",
+     "duration": 2
+    },
+    "vfxStyle": "slash",
+    "description": "Lv 3 Technique (● • CD 2 turns): Drives a blade between armor plates (+1 Attack, Weapon + 1d8) inflicting -2 AC Sundered!",
+    "minLevel": 3
+   },
+   {
+    "id": "scout_smoke_pellet",
+    "name": "Smoke Pellet Vanish (▲ Stealth & +4 Shield)",
+    "starterAbility": false,
+    "minLevel": 3,
+    "costType": "bonus",
+    "cooldown": 3,
+    "targetType": "self",
+    "effect": {
+     "type": "woodfolk_camouflage",
+     "grantTempHp": 4
+    },
+    "vfxStyle": "buff_shadow",
+    "description": "Lv 3 Trick (▲ • CD 3 turns): Pops a low-magic ash pellet—becoming Disengaged, Hidden (Advantage), and gaining +4 Temp Evasion Shield!"
+   },
+   {
+    "id": "scout_cross_slash",
+    "name": "Cross-Fang Flurry (● Double Melee Strike)",
+    "starterAbility": false,
+    "minLevel": 5,
+    "costType": "action",
+    "cooldown": 2,
+    "usesWeapon": true,
+    "multiShot": 2,
+    "bonusDamageDice": "1d4",
+    "vfxStyle": "slash",
+    "description": "Lv 5 Mastery (● • CD 2 turns): Executes 2 lightning-fast melee slashes in a single Action (+1d4 bonus on each)!"
+   },
+   {
+    "id": "scout_throat_slit",
+    "name": "Phantom Coup de Grâce (● Blink Execution)",
+    "starterAbility": false,
+    "minLevel": 7,
+    "costType": "action",
+    "chargesPerArena": 1,
+    "range": 4,
+    "targetType": "enemy",
+    "effect": {
+     "type": "leap_strike",
+     "bonusDice": "4d6",
+     "forceAdvantage": true
+    },
+    "vfxStyle": "slash_bleed",
+    "description": "Lv 7 Masterpiece (● • 1×/Battle • Range 4): Flashes behind a target up to 4 hexes away and strikes with Advantage for Weapon + 4d6 lethal damage!"
+   },
+   {
+    "id": "scout_blinding_gouge",
+    "name": "Dirty Trick: Blinding Cut (● Disorient)",
+    "starterAbility": false,
+    "minLevel": 99,
+    "costType": "action",
+    "cooldown": 2,
+    "usesWeapon": true,
+    "bonusDamageDice": "1d8",
+    "saveStat": "reflex",
+    "onFailCondition": {
+     "id": "frightened",
+     "duration": 2
+    },
+    "vfxStyle": "slash_bleed",
+    "description": "Lv 3 Skirmish (● • CD 2 turns): Slices across the brow (Weapon + 1d8), imposing Disadvantage on the foe's attacks on Reflex fail!",
+    "treeUnlockOnly": true
+   },
+   {
+    "id": "scout_duelist_poise",
+    "name": "Blade-Dancer's Poise (▲ +2 AC & Crit)",
+    "starterAbility": false,
+    "minLevel": 99,
+    "costType": "bonus",
+    "cooldown": 3,
+    "targetType": "self",
+    "applyBuff": {
+     "id": "shield_of_faith",
+     "duration": 2
+    },
+    "vfxStyle": "buff_gold",
+    "description": "Lv 5 Stance (▲ • CD 3 turns): Raises twin blades in a weaving guard (+2 AC and +6 Temp Shield for 2 turns)!",
+    "treeUnlockOnly": true,
+    "effect": {
+     "type": "grant_shield",
+     "shieldFlat": 6
+    }
+   }
+  ],
+  "mechanic": {
+   "id": "scout_slipstream",
+   "name": "Slipstream",
+   "description": "After you hit an enemy, you may move 1 hex for free (once per turn). Enemies you are flanking cannot make Opportunity Attacks against you.",
+   "hook": "on_hit"
+  },
+  "slotUnlock": {
+   "raceSlot2Level": 4,
+   "classSlot3Level": 6
+  },
+  "talentTree": {
+   "branches": [
+    {
+     "id": "tree_scout_shadowblade",
+     "name": "Shadowblade",
+     "description": "Unseen and untouchable: smoke, ghosts and perfect ambushes.",
+     "nodes": [
+      {
+       "id": "tree_scout_shadowblade_1",
+       "name": "Smoke Vanish",
+       "level": 2,
+       "description": "Unlock Smoke Pellet Vanish: become Disengaged, Hidden and gain +4 Temp Shield.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "scout_smoke_pellet"
+       }
+      },
+      {
+       "id": "tree_scout_shadowblade_2",
+       "name": "Ghost Step",
+       "level": 3,
+       "description": "Moving through enemies' threatened hexes never provokes Opportunity Attacks.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "move_through_threatened_no_opportunity"
+       }
+      },
+      {
+       "id": "tree_scout_shadowblade_3",
+       "name": "Phantom Strike",
+       "level": 4,
+       "description": "Attacks made while Hidden deal +1d6 damage and push the target 1 hex.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "hidden_attacks_plus_1d6_and_push_1"
+       }
+      },
+      {
+       "id": "tree_scout_shadowblade_4",
+       "name": "Unseen",
+       "level": 5,
+       "description": "After you slay an enemy you immediately become Hidden.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "become_hidden_on_kill"
+       }
+      },
+      {
+       "id": "tree_scout_shadowblade_5",
+       "name": "Perfect Ambush",
+       "level": 6,
+       "description": "Your first attack from Hidden each arena automatically Crits.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "first_hidden_attack_per_arena_auto_crit"
+       }
+      },
+      {
+       "id": "tree_scout_shadowblade_6",
+       "name": "Executioner",
+       "level": 7,
+       "description": "Phantom Coup de Grace recharges when you drop an enemy to 0 HP.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "throat_slit_recharges_on_kill"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tree_scout_blade_dancer",
+     "name": "Blade-Dancer",
+     "description": "Twin steel and dirty tricks: gaps, flurries and duelist poise.",
+     "nodes": [
+      {
+       "id": "tree_scout_blade_dancer_1",
+       "name": "Blinding Cut",
+       "level": 2,
+       "description": "Unlock Dirty Trick: Blinding Cut — Weapon + 1d8 and Disadvantage on the foe's attacks on Reflex fail.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "scout_blinding_gouge"
+       }
+      },
+      {
+       "id": "tree_scout_blade_dancer_2",
+       "name": "Blade-Dancer's Poise",
+       "level": 3,
+       "description": "Unlock Blade-Dancer's Poise: +2 AC and +6 Temp Shield for 2 turns.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "scout_duelist_poise"
+       }
+      },
+      {
+       "id": "tree_scout_blade_dancer_3",
+       "name": "Gap Finder",
+       "level": 4,
+       "description": "Unlock Gap-Finder Thrust: +1 Attack, Weapon + 1d8, inflicts -2 AC Sundered.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "scout_armor_gap"
+       }
+      },
+      {
+       "id": "tree_scout_blade_dancer_4",
+       "name": "Twin Fang",
+       "level": 5,
+       "description": "Your off-hand bonus attacks deal +1d4 damage.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "offhand_attacks_plus_1d4"
+       }
+      },
+      {
+       "id": "tree_scout_blade_dancer_5",
+       "name": "Cross-Fang Mastery",
+       "level": 6,
+       "description": "Cross-Fang Flurry strikes 3 times instead of 2.",
+       "effect": {
+        "type": "ability_upgrade",
+        "abilityId": "scout_cross_slash",
+        "extraStrikes": 1
+       }
+      },
+      {
+       "id": "tree_scout_blade_dancer_6",
+       "name": "Flurry Mastery",
+       "level": 7,
+       "description": "Cross-Fang Flurry also inflicts Bleeding on a hit.",
+       "effect": {
+        "type": "ability_upgrade",
+        "abilityId": "scout_cross_slash",
+        "onHitCondition": {
+         "id": "bleeding",
+         "duration": 2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "ritualist",
+  "name": "Ritualist",
+  "factionId": null,
+  "combatRole": "Standard Class • Light Armor Ranged Occult Hexer & Drainer",
+  "tagline": "Standard Class (All Races) • +1d6 vs Hexed/Debuffed & +5 HP when YOU slay a Hexed enemy • -50% Shadow & Will Save Advantage • Malediction Web (Hexed take +1d6 from allies, cannot heal) • Soul-Rending Bolt & Malediction Hex.",
+  "color": "#c084fc",
+  "standee": "assets/standees/rc_human_ritualist.png",
+  "baseHp": 12,
+  "hpPerLevel": 7,
+  "armorProficiency": "light",
+  "agilityAC": 3,
+  "baseAttack": 3,
+  "basePower": 4,
+  "baseDC": 14,
+  "speedBonus": 0,
+  "startingWeapon": "bg_ritual_rod",
+  "startingOffhand": "bg_totem_offhand",
+  "startingArmor": "bg_robe_ritualist",
+  "mechanicId": "ritualist_malediction_web",
+  "saveAdvantages": [
+   "will"
+  ],
+  "resistTypes": [
+   "shadow"
+  ],
+  "passives": [
+   {
+    "level": 1,
+    "name": "Malediction Harvest (+1d6 vs Hexed & Soul Siphon)",
+    "description": "Deals +1d6 bonus Shadow damage against Hexed or debuffed targets, and recovers +5 HP (+5 Shield if full) when YOU slay a Hexed enemy (land the killing blow)!",
+    "effect": {
+     "type": "compound",
+     "effects": [
+      {
+       "type": "bonus_damage_vs_condition",
+       "dice": "1d6",
+       "damageType": "shadow",
+       "conditions": [
+        "hexed",
+        "debuffed"
+       ]
+      },
+      {
+       "type": "heal_on_hexed_death",
+       "healFlat": 5,
+       "shieldIfFull": 5
+      }
+     ]
+    }
+   },
+   {
+    "level": 1,
+    "name": "Occult Ward (-50% Shadow & Will Adv.)",
+    "description": "Warded by bone talismans: takes -50% Shadow damage and rolls with Advantage on Will saves!",
+    "effect": {
+     "type": "stat_modifiers",
+     "resistTypes": [
+      "shadow"
+     ],
+     "saveAdvantages": [
+      "will"
+     ]
+    }
+   }
+  ],
+  "reactions": [
+   {
+    "id": "react_ritual_ward",
+    "name": "Bone-Sigil Barrier (↺ +4 AC)",
+    "cooldown": 2,
+    "trigger": "on_hit_by_attack",
+    "acBonus": 4,
+    "description": "Ritualist Reaction (↺ • CD 2 turns): Flashes an etched ward-fetish for +4 AC against an incoming strike!",
+    "prompted": true
+   }
+  ],
+  "abilities": [
+   {
+    "id": "rit_soul_bolt",
+    "name": "Soul-Rending Bolt (● Range 6 • Push 1)",
+    "starterAbility": true,
+    "costType": "action",
+    "range": 6,
+    "targetType": "enemy",
+    "isSpellAttack": true,
+    "damageDice": "1d10",
+    "addSpellModToDamage": true,
+    "damageType": "shadow",
+    "pushTarget": 1,
+    "vfxStyle": "aoe_void",
+    "description": "Starter Active (● • CD 2 turns • Range 6): Blasts a foe with condensed occult force (1d10+Power shadow) and shoves them 1 hex back!",
+    "cooldown": 2
+   },
+   {
+    "id": "rit_wither_hex",
+    "name": "Malediction Hex (▲ 🧠 +1d6 Damage & -1 Save)",
+    "starterAbility": true,
+    "costType": "bonus",
+    "cooldown": 1,
+    "range": 7,
+    "targetType": "enemy",
+    "applyCondition": {
+     "id": "hexed",
+     "duration": 3
+    },
+    "vfxStyle": "aoe_void",
+    "description": "Starter Bonus (▲ • Concentration 🧠 • CD 1 turn • Range 7): Binds an enemy in a dark Hex—causing them to suffer +1d6 extra damage from any ally’s hit and -1 to Saves! You may maintain Hexes on 2 enemies at once with the Hex Lord talent.",
+    "isConcentration": true
+   },
+   {
+    "id": "rit_bone_chill",
+    "name": "Grave-Chill Grasp (● Slow & Weaken)",
+    "starterAbility": false,
+    "costType": "action",
+    "cooldown": 2,
+    "range": 6,
+    "targetType": "enemy",
+    "defenseSave": "fortitude",
+    "damageDice": "2d8",
+    "damageType": "cold",
+    "halfOnSave": true,
+    "applyCondition": {
+     "id": "slowed",
+     "duration": 2
+    },
+    "vfxStyle": "aoe_void",
+    "description": "Lv 3 Technique (● • CD 2 turns • Range 6): Clutches the foe's heart in spectral frost (2d8 cold, Fortitude half; failure inflicts Slowed)!",
+    "minLevel": 3
+   },
+   {
+    "id": "rit_life_tether",
+    "name": "Siphon Life-Thread (● Range 5 • Lifesteal)",
+    "starterAbility": false,
+    "minLevel": 3,
+    "costType": "action",
+    "cooldown": 2,
+    "range": 5,
+    "targetType": "enemy",
+    "isSpellAttack": true,
+    "damageDice": "2d8",
+    "addSpellModToDamage": true,
+    "damageType": "shadow",
+    "lifeLeechHalf": true,
+    "vfxStyle": "aoe_void",
+    "description": "Lv 3 Occultism (● • CD 2 turns • Range 5): Drains 2d8+Power shadow damage and heals yourself for 50% of the damage inflicted!"
+   },
+   {
+    "id": "rit_mind_shatter",
+    "name": "Nightmare Spike (● Fear & Sunder)",
+    "starterAbility": false,
+    "minLevel": 5,
+    "costType": "action",
+    "cooldown": 3,
+    "range": 6,
+    "targetType": "enemy",
+    "defenseSave": "will",
+    "damageDice": "3d8",
+    "damageType": "shadow",
+    "halfOnSave": true,
+    "applyCondition": {
+     "id": "frightened",
+     "duration": 2
+    },
+    "secondaryApplyCondition": {
+     "id": "sundered",
+     "duration": 2
+    },
+    "vfxStyle": "aoe_void",
+    "description": "Lv 5 Hexcraft (● • CD 3 turns • Range 6): Drives a spike of terror into the mind (3d8 shadow, Will half; failure inflicts Frightened & -2 AC)!"
+   },
+   {
+    "id": "rit_abyssal_doom",
+    "name": "Ruin of the Hollow (● Massive Curse)",
+    "starterAbility": false,
+    "minLevel": 7,
+    "costType": "action",
+    "chargesPerArena": 1,
+    "range": 6,
+    "targetType": "enemy",
+    "defenseSave": "will",
+    "damageDice": "4d10",
+    "damageType": "shadow",
+    "halfOnSave": true,
+    "applyCondition": {
+     "id": "paralyzed",
+     "duration": 1
+    },
+    "vfxStyle": "aoe_void",
+    "description": "Lv 7 Masterpiece (● • 1×/Battle • Range 6): Collapses all curses on a single victim for 4d10 shadow damage (Will half; failure Paralyzes 1t)!"
+   },
+   {
+    "id": "rit_shadow_hound",
+    "name": "Bind Briar-Hound (▲ Summon Beast)",
+    "starterAbility": false,
+    "minLevel": 99,
+    "costType": "bonus",
+    "chargesPerArena": 1,
+    "range": 4,
+    "targetType": "empty",
+    "effect": {
+     "type": "summon",
+     "summonId": "briar_hound"
+    },
+    "vfxStyle": "buff_shadow",
+    "description": "Lv 3 Ritual (▲ • 1×/Battle • Max 1 Summon): Calls an occult Briar-Hound from the veil to hunt down cursed prey!",
+    "treeUnlockOnly": true
+   },
+   {
+    "id": "rit_pact_mend",
+    "name": "Blood-Pact Stitching (▲ Heal & Revive)",
+    "starterAbility": false,
+    "minLevel": 99,
+    "costType": "bonus",
+    "cooldown": 2,
+    "range": 5,
+    "targetType": "ally_or_self",
+    "canTargetDowned": true,
+    "effect": {
+     "type": "heal",
+     "healDice": "2d6",
+     "addSpellMod": true
+    },
+    "vfxStyle": "heal_water",
+    "description": "Lv 5 Pact (▲ • CD 2 turns • Range 5): Channels bound essence to heal an ally or yourself for 2d6+Power HP (and revives downed allies)!",
+    "treeUnlockOnly": true
+   }
+  ],
+  "isSpellcaster": true,
+  "mechanic": {
+   "id": "ritualist_malediction_web",
+   "name": "Malediction Web",
+   "description": "Enemies Hexed by you take +1d6 damage from any ally's hit, and cannot regain HP while Hexed. Your curses are a web, not a single thread.",
+   "hook": "on_hexed_damaged"
+  },
+  "slotUnlock": {
+   "raceSlot2Level": 4,
+   "classSlot3Level": 6
+  },
+  "talentTree": {
+   "branches": [
+    {
+     "id": "tree_ritualist_hexmaster",
+     "name": "Hexmaster",
+     "description": "Curses that spread, deepen and refuse to lift.",
+     "nodes": [
+      {
+       "id": "tree_ritualist_hexmaster_1",
+       "name": "Hex Mastery",
+       "level": 2,
+       "description": "Wither Hex also Slows the target for 1 turn.",
+       "effect": {
+        "type": "ability_upgrade",
+        "abilityId": "rit_wither_hex",
+        "applyCondition": {
+         "id": "slowed",
+         "duration": 1
+        }
+       }
+      },
+      {
+       "id": "tree_ritualist_hexmaster_2",
+       "name": "Nightmare Spike",
+       "level": 3,
+       "description": "Unlock Nightmare Spike: 3d8 shadow, Will failure inflicts Frightened & -2 AC Sundered.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "rit_mind_shatter"
+       }
+      },
+      {
+       "id": "tree_ritualist_hexmaster_3",
+       "name": "Curse Spread",
+       "level": 4,
+       "description": "When a Hexed enemy dies, your Hex jumps to the nearest enemy within 5 hexes.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "hex_jumps_to_nearest_on_death"
+       }
+      },
+      {
+       "id": "tree_ritualist_hexmaster_4",
+       "name": "Doom Mastery",
+       "level": 5,
+       "description": "Ruin of the Hollow also Paralyzes the target for 1 turn on a failed save.",
+       "effect": {
+        "type": "ability_upgrade",
+        "abilityId": "rit_abyssal_doom",
+        "onFailCondition": {
+         "id": "paralyzed",
+         "duration": 1
+        }
+       }
+      },
+      {
+       "id": "tree_ritualist_hexmaster_5",
+       "name": "Hex Lord",
+       "level": 6,
+       "description": "You may maintain Hexes on 2 enemies at once.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "maintain_2_hexes"
+       }
+      },
+      {
+       "id": "tree_ritualist_hexmaster_6",
+       "name": "Undying Hex",
+       "level": 7,
+       "description": "Hexed enemies cannot regain HP.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "hexed_enemies_cannot_heal"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tree_ritualist_soul_reaper",
+     "name": "Soul Reaper",
+     "description": "Every death feeds you: harvests, leeches and dark bargains.",
+     "nodes": [
+      {
+       "id": "tree_ritualist_soul_reaper_1",
+       "name": "Blood Pact",
+       "level": 2,
+       "description": "Unlock Blood-Pact Stitching: heal an ally or yourself for 2d6+Power HP and revive the downed.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "rit_pact_mend"
+       }
+      },
+      {
+       "id": "tree_ritualist_soul_reaper_2",
+       "name": "Siphon Thread",
+       "level": 3,
+       "description": "Unlock Siphon Life-Thread: drain 2d8+Power shadow and heal yourself for 50% of it.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "rit_life_tether"
+       }
+      },
+      {
+       "id": "tree_ritualist_soul_reaper_3",
+       "name": "Soul Harvest",
+       "level": 4,
+       "description": "Slaying a Hexed enemy heals you for 5 HP.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "heal_5_on_hexed_kill"
+       }
+      },
+      {
+       "id": "tree_ritualist_soul_reaper_4",
+       "name": "Shadow Hound",
+       "level": 5,
+       "description": "Unlock Bind Briar-Hound: summon an occult hound to hunt cursed prey.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "rit_shadow_hound"
+       }
+      },
+      {
+       "id": "tree_ritualist_soul_reaper_5",
+       "name": "Life Leech",
+       "level": 6,
+       "description": "Your spell attacks heal you for 25% of the damage dealt.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "spell_attacks_heal_25_percent"
+       }
+      },
+      {
+       "id": "tree_ritualist_soul_reaper_6",
+       "name": "Abyssal Pact",
+       "level": 7,
+       "description": "Once per arena, when you drop to 0 HP, drain 2d8 HP from the nearest enemy and revive with that much HP. It fires only if no other refuse-death effect (such as Healing Device) saved you from this drop.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "once_per_arena_drain_revive"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "battle_engineer",
+  "name": "Battle Engineer",
+  "factionId": "order",
+  "combatRole": "Order Class • Medium Armor Firearms, Gadgets & Clockwork Turret",
+  "tagline": "Order Class • +1d6 vs Sundered/Slowed/Bleeding/Exposed • Clockwork Turret: the Engineer gains +1 AC & +1 Attack within 4 hexes of it & -50% Fire • Modular Loadout (choose a gadget mod each arena) • Armor-Piercing Shot & Shrapnel Grenade.",
+  "color": "#38bdf8",
+  "standee": "assets/standees/rc_human_battle_engineer.png",
+  "baseHp": 14,
+  "hpPerLevel": 8,
+  "armorProficiency": "medium",
+  "agilityAC": 2,
+  "baseAttack": 3,
+  "basePower": 4,
+  "baseDC": 13,
+  "speedBonus": 0,
+  "startingWeapon": "bg_flintlock_carbine",
+  "startingOffhand": "bg_engineer_hammer",
+  "startingArmor": "bg_coat_engineer",
+  "mechanicId": "engineer_modular_loadout",
+  "saveAdvantages": [
+   "reflex"
+  ],
+  "resistTypes": [
+   "fire"
+  ],
+  "passives": [
+   {
+    "level": 1,
+    "name": "Blackpowder Calibration (+1d6 vs Debilitated)",
+    "description": "Firearm shots and gadgets deal +1d6 bonus piercing/shrapnel damage (+2d6 at Lv 8) against targets that are Sundered, Slowed, Bleeding, or Exposed!",
+    "effect": {
+     "type": "bonus_damage_vs_condition",
+     "dice": "1d6",
+     "diceAtLevel8": "2d6",
+     "damageType": "piercing",
+     "conditions": [
+      "sundered",
+      "slowed",
+      "bleeding",
+      "illuminated"
+     ],
+     "appliesTo": [
+      "firearm",
+      "gadget"
+     ]
+    }
+   },
+   {
+    "level": 1,
+    "name": "Master Artificer (Clockwork Link)",
+    "description": "Can deploy and command 1 Clockwork Repeating Turret. The Engineer gains +1 AC and +1 Attack while within 4 hexes of his own turret, and takes -50% Fire damage.",
+    "effect": {
+     "type": "compound",
+     "effects": [
+      {
+       "type": "summon_command",
+       "summonId": "clockwork_turret",
+       "maxSummons": 1
+      },
+      {
+       "type": "summon_aura_bonus",
+       "summonId": "clockwork_turret",
+       "radius": 4,
+       "acBonus": 1,
+       "attackBonus": 1
+      },
+      {
+       "type": "stat_modifiers",
+       "resistTypes": [
+        "fire"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "reactions": [
+   {
+    "id": "react_flashbang_fuse",
+    "name": "Flash-Powder Counter (↺ Disadvantage)",
+    "cooldown": 2,
+    "trigger": "on_attacked",
+    "imposeDisadvantage": true,
+    "description": "Engineer Reaction (↺ • CD 2 turns): Ignites a blinding magnesium flash when targeted, imposing Disadvantage on the attacker!",
+    "prompted": true
+   }
+  ],
+  "abilities": [
+   {
+    "id": "eng_armor_piercing_shot",
+    "name": "Armor-Piercing Shot (● Sunder -2 AC)",
+    "starterAbility": true,
+    "costType": "action",
+    "usesWeapon": true,
+    "attackBonus": 1,
+    "bonusDamageDice": "1d4",
+    "saveStat": "fortitude",
+    "onFailCondition": {
+     "id": "sundered",
+     "duration": 2
+    },
+    "vfxStyle": "arrow_shot",
+    "description": "Starter Active (● • CD 2 turns): Fires a rifled lead slug (+1 Attack, Weapon + 1d4) that cracks enemy plating (-2 AC Sundered on Fortitude fail)!",
+    "cooldown": 2
+   },
+   {
+    "id": "eng_shrapnel_grenade",
+    "name": "Shrapnel Frag Grenade (● Burst 1 • Bleed)",
+    "starterAbility": true,
+    "costType": "action",
+    "cooldown": 3,
+    "range": 5,
+    "targetType": "any_hex",
+    "aoeType": "burst",
+    "aoeRadius": 1,
+    "defenseSave": "reflex",
+    "damageDice": "2d6",
+    "damageType": "piercing",
+    "halfOnSave": true,
+    "applyCondition": {
+     "id": "bleeding",
+     "duration": 2
+    },
+    "vfxStyle": "smash",
+    "description": "Starter Active (● • CD 3 turns • Range 5): Hurls an iron fragmentation grenade (2d6 piercing in 1-hex burst, half on Reflex save; failure inflicts Bleeding)!"
+   },
+   {
+    "id": "eng_deploy_turret",
+    "name": "Deploy Clockwork Turret (▲ Summon)",
+    "starterAbility": false,
+    "costType": "bonus",
+    "chargesPerArena": 1,
+    "range": 3,
+    "targetType": "empty",
+    "effect": {
+     "type": "summon",
+     "summonId": "clockwork_turret"
+    },
+    "vfxStyle": "buff_gold",
+    "description": "Lv 3 Gadget (▲ • 1×/Battle • Max 1 Summon): Assembles an armored Clockwork Repeating Turret that fires twin culverin volleys on your side! (Twin Turrets node: 2×/Battle, Max 2 Summons.)",
+    "minLevel": 3
+   },
+   {
+    "id": "eng_field_patch",
+    "name": "Field Triage & Rivet Patch (▲ Heal & Shield)",
+    "starterAbility": false,
+    "minLevel": 3,
+    "costType": "bonus",
+    "cooldown": 2,
+    "range": 4,
+    "targetType": "ally_or_self",
+    "canTargetDowned": true,
+    "effect": {
+     "type": "heal",
+     "healDice": "2d4",
+     "addSpellMod": true,
+     "grantTempHp": 4
+    },
+    "vfxStyle": "heal_water",
+    "description": "Lv 3 Gadget (▲ • CD 2 turns • Range 4): Restores 2d4+Power HP + 4 Temp Shield to an ally, Forged, or Clockwork Turret (and revives downed allies)!"
+   },
+   {
+    "id": "eng_concussion_shell",
+    "name": "Concussion Mortar Shot (● Knockback & Prone)",
+    "starterAbility": false,
+    "minLevel": 5,
+    "costType": "action",
+    "cooldown": 3,
+    "range": 6,
+    "targetType": "enemy",
+    "isSpellAttack": true,
+    "damageDice": "2d8",
+    "addSpellModToDamage": true,
+    "damageType": "bludgeoning",
+    "pushTarget": 2,
+    "onHitCondition": {
+     "id": "prone",
+     "duration": 1
+    },
+    "vfxStyle": "smash",
+    "description": "Lv 5 Ordnance (● • CD 3 turns • Range 6): Fires a heavy concussion slug dealing 2d8+Power bludgeoning damage, blasting the target 2 hexes back and Prone!"
+   },
+   {
+    "id": "eng_culverin_barrage",
+    "name": "Culverin Grapeshot Salvo (● Burst 1 • 1×/Battle)",
+    "starterAbility": false,
+    "minLevel": 7,
+    "costType": "action",
+    "chargesPerArena": 1,
+    "aoeType": "burst",
+    "aoeRadius": 1,
+    "defenseSave": "reflex",
+    "damageDice": "3d8",
+    "damageType": "piercing",
+    "halfOnSave": true,
+    "applyCondition": {
+     "id": "sundered",
+     "duration": 2
+    },
+    "vfxStyle": "smash",
+    "description": "Lv 7 Masterpiece (● • 1×/Battle • 3-Hex Cone): Unloads a devastating blackpowder grapeshot blast (3d8 piercing, Reflex half) sundering enemy armor!"
+   },
+   {
+    "id": "eng_molotov",
+    "name": "Molotov Incendiary (● 1×/Battle Fire)",
+    "starterAbility": false,
+    "minLevel": 99,
+    "costType": "action",
+    "chargesPerArena": 1,
+    "range": 5,
+    "targetType": "any_hex",
+    "aoeType": "burst",
+    "aoeRadius": 1,
+    "defenseSave": "reflex",
+    "damageDice": "2d6",
+    "damageType": "fire",
+    "halfOnSave": true,
+    "createSurface": "fire",
+    "vfxStyle": "aoe_fire",
+    "description": "Lv 3 Ordnance (● • 1×/Battle • Range 5): Shatters a pitched oil bottle (2d6 fire, Reflex half) leaving a localized 1-hex burning zone!",
+    "treeUnlockOnly": true
+   },
+   {
+    "id": "eng_overclock",
+    "name": "Overclock Gearwork (▲ Haste & Shield)",
+    "starterAbility": false,
+    "minLevel": 99,
+    "costType": "bonus",
+    "cooldown": 3,
+    "range": 4,
+    "targetType": "ally_or_self",
+    "applyBuff": {
+     "id": "blessed",
+     "duration": 2
+    },
+    "vfxStyle": "buff_gold",
+    "description": "Lv 5 Gadget (▲ • CD 3 turns • Range 4): Injects pressurized steam—target gains +6 Temp Shield and +1d4 Blessed Attack & Save rolls for 2 turns!",
+    "treeUnlockOnly": true,
+    "effect": {
+     "type": "grant_shield",
+     "shieldFlat": 6
+    }
+   }
+  ],
+  "mechanic": {
+   "id": "engineer_modular_loadout",
+   "name": "Modular Loadout",
+   "description": "At the start of each arena choose one gadget mod for the whole arena — Long Barrels (+1 firearm range), Shrapnel Mix (+1d4 grenade damage), or Reinforced Turret (+5 turret HP, +1 turret AC). Order technology is prepared, never improvised.",
+   "hook": "on_arena_start_choice"
+  },
+  "slotUnlock": {
+   "raceSlot2Level": 4,
+   "classSlot3Level": 6
+  },
+  "talentTree": {
+   "branches": [
+    {
+     "id": "tree_battle_engineer_demolitions",
+     "name": "Demolitions",
+     "description": "Bigger booms: molotovs, mortars, grapeshot and overclocked gadgets.",
+     "nodes": [
+      {
+       "id": "tree_battle_engineer_demolitions_1",
+       "name": "Molotov Kit",
+       "level": 2,
+       "description": "Unlock Molotov Incendiary: 2d6 fire in a burst, leaving a 1-hex burning zone.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "eng_molotov"
+       }
+      },
+      {
+       "id": "tree_battle_engineer_demolitions_2",
+       "name": "Concussion Mortar",
+       "level": 3,
+       "description": "Unlock Concussion Mortar Shot: 2d8+Power bludgeoning, blasts the target 2 hexes back and Prone.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "eng_concussion_shell"
+       }
+      },
+      {
+       "id": "tree_battle_engineer_demolitions_3",
+       "name": "Shrapnel Mastery",
+       "level": 4,
+       "description": "Your Shrapnel Grenade burst grows to 2 hexes.",
+       "effect": {
+        "type": "ability_upgrade",
+        "abilityId": "eng_shrapnel_grenade",
+        "aoeRadius": 2
+       }
+      },
+      {
+       "id": "tree_battle_engineer_demolitions_4",
+       "name": "Culverin Barrage",
+       "level": 5,
+       "description": "Unlock Culverin Grapeshot Salvo: 3d8 piercing in a 3-hex cone, Sundering armor.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "eng_culverin_barrage"
+       }
+      },
+      {
+       "id": "tree_battle_engineer_demolitions_5",
+       "name": "Overclock Gears",
+       "level": 6,
+       "description": "Unlock Overclock Gearwork: target gains +6 Temp Shield and +1d4 Blessed Attack & Save rolls.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "eng_overclock"
+       }
+      },
+      {
+       "id": "tree_battle_engineer_demolitions_6",
+       "name": "Big Guns",
+       "level": 7,
+       "description": "Once per arena, your next firearm shot deals double damage dice.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "once_per_arena_double_firearm_dice"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tree_battle_engineer_siegecraft",
+     "name": "Siegecraft",
+     "description": "The turret is the third arm: deploy, upgrade, multiply — and keep the war machine patched.",
+     "nodes": [
+      {
+       "id": "tree_battle_engineer_siegecraft_1",
+       "name": "Deploy Turret",
+       "level": 2,
+       "description": "Unlock Deploy Repeating Turret: assemble a Repeating Turret that fires on your side.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "eng_deploy_turret"
+       }
+      },
+      {
+       "id": "tree_battle_engineer_siegecraft_2",
+       "name": "Field Patch",
+       "level": 3,
+       "description": "Unlock Field Triage & Rivet Patch: restore 2d4+Power HP + 4 Temp Shield to an ally.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "eng_field_patch"
+       }
+      },
+      {
+       "id": "tree_battle_engineer_siegecraft_3",
+       "name": "Turret Mastery",
+       "level": 4,
+       "description": "Your Repeating Turret gains +10 Max HP and +1 Attack.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "turret_plus10_hp_plus1_attack"
+       }
+      },
+      {
+       "id": "tree_battle_engineer_siegecraft_4",
+       "name": "Mass Triage",
+       "level": 5,
+       "description": "Field Triage affects 2 allies instead of 1.",
+       "effect": {
+        "type": "ability_upgrade",
+        "abilityId": "eng_field_patch",
+        "extraTargets": 1
+       }
+      },
+      {
+       "id": "tree_battle_engineer_siegecraft_5",
+       "name": "Twin Turrets",
+       "level": 6,
+       "description": "You may deploy and command a second Repeating Turret.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "second_turret_allowed"
+       }
+      },
+      {
+       "id": "tree_battle_engineer_siegecraft_6",
+       "name": "Autonomous Arsenal",
+       "level": 7,
+       "description": "Your turret acts twice per round instead of once.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "turret_acts_twice_per_round"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "sparkbearer",
+  "name": "Sparkbearer",
+  "factionId": "order",
+  "combatRole": "Order Class • Heavy Armor Ore-Memory Support & Magnetism",
+  "tagline": "Order Class • +1d6 vs Armored (AC 15+) or Sundered/Slowed • +1 AC aura for you & allies within 3 hexes • Magnetic Polarity (Attract/Repel each turn) • Resonant Fault Pulse & Lodestone Attraction.",
+  "color": "#94a3b8",
+  "standee": "assets/standees/rc_forged_sparkbearer.png",
+  "baseHp": 15,
+  "hpPerLevel": 8,
+  "armorProficiency": "heavy",
+  "agilityAC": 1,
+  "baseAttack": 3,
+  "basePower": 4,
+  "baseDC": 13,
+  "speedBonus": 0,
+  "startingWeapon": "bg_resonance_mace",
+  "startingOffhand": "bg_buckler_iron",
+  "startingArmor": "bg_plate_forged",
+  "mechanicId": "sparkbearer_magnetic_polarity",
+  "saveAdvantages": [
+   "fortitude",
+   "will"
+  ],
+  "resistTypes": [
+   "arcane"
+  ],
+  "passives": [
+   {
+    "level": 1,
+    "name": "Structural Harmonics (+1d6 vs Armored/Sundered)",
+    "description": "Hears micro-fractures in matter: deals +1d6 resonant force damage (+2d6 at Lv 8) against targets with AC >= 15 or afflicted by Sundered/Slowed!",
+    "effect": {
+     "type": "bonus_damage_vs_condition",
+     "dice": "1d6",
+     "diceAtLevel8": "2d6",
+     "damageType": "arcane",
+     "conditions": [
+      "sundered",
+      "slowed"
+     ],
+     "targetAcMin": 15
+    }
+   },
+   {
+    "level": 1,
+    "name": "Vibrational Lattice (+1 AC Aura)",
+    "description": "Communicates via subtle metallic vibrations: you and allies within 3 hexes gain +1 AC against all attacks!",
+    "effect": {
+     "type": "aura_stat_bonus",
+     "radius": 3,
+     "acBonus": 1,
+     "target": "self_and_allies"
+    }
+   }
+  ],
+  "reactions": [
+   {
+    "id": "react_magnetic_repulse",
+    "name": "Magnetic Deflection Pulse (↺ +4 AC)",
+    "cooldown": 2,
+    "trigger": "on_hit_by_attack",
+    "acBonus": 4,
+    "description": "Sparkbearer Reaction (↺ • CD 2 turns): Emits a sharp electromagnetic pulse that adds +4 AC to turn aside an incoming hit!",
+    "prompted": true
+   }
+  ],
+  "abilities": [
+   {
+    "id": "spark_fault_strike",
+    "name": "Resonant Fault Pulse (● Sunder -2 AC)",
+    "starterAbility": true,
+    "costType": "action",
+    "range": 5,
+    "targetType": "enemy",
+    "isSpellAttack": true,
+    "damageDice": "1d8",
+    "addSpellModToDamage": true,
+    "damageType": "arcane",
+    "onHitCondition": {
+     "id": "sundered",
+     "duration": 2
+    },
+    "vfxStyle": "arcane_bolt",
+    "description": "Starter Active (● • CD 2 turns • Range 5): Sends a metallic shockwave through an enemy's gear for 1d8+Power arcane damage, inflicting -2 AC Sundered!",
+    "cooldown": 2
+   },
+   {
+    "id": "spark_lodestone_pull",
+    "name": "Lodestone Attraction (● Pull 2 Hexes)",
+    "starterAbility": true,
+    "costType": "action",
+    "cooldown": 2,
+    "range": 5,
+    "targetType": "enemy",
+    "isSpellAttack": true,
+    "damageDice": "2d6",
+    "addSpellModToDamage": true,
+    "damageType": "arcane",
+    "pullTarget": 2,
+    "vfxStyle": "arcane_bolt",
+    "description": "Starter Active (● • CD 2 turns • Range 5): Magnetizes the target's weapons/iron, dealing 2d6+Power arcane damage and dragging them 2 hexes toward you!"
+   },
+   {
+    "id": "spark_alloy_aegis",
+    "name": "Alloy Resonance Ward (▲ Shield & +1d4 Atk)",
+    "starterAbility": false,
+    "costType": "bonus",
+    "cooldown": 2,
+    "range": 5,
+    "targetType": "ally_or_self",
+    "applyBuff": {
+     "id": "blessed",
+     "duration": 2
+    },
+    "vfxStyle": "buff_gold",
+    "description": "Lv 3 Ward (▲ • CD 2 turns • Range 5): Harmonizes an ally's armor & weapon, granting +7 Temp Shield and +1d4 Blessed Attack/Save rolls!",
+    "minLevel": 3,
+    "effect": {
+     "type": "grant_shield",
+     "shieldFlat": 7
+    }
+   },
+   {
+    "id": "spark_gravitic_press",
+    "name": "Gravitic Crush (● Heavy Slow & Prone)",
+    "starterAbility": false,
+    "minLevel": 3,
+    "costType": "action",
+    "cooldown": 3,
+    "range": 5,
+    "targetType": "enemy",
+    "defenseSave": "fortitude",
+    "damageDice": "2d10",
+    "damageType": "arcane",
+    "halfOnSave": true,
+    "applyCondition": {
+     "id": "prone",
+     "duration": 1
+    },
+    "secondaryApplyCondition": {
+     "id": "slowed",
+     "duration": 2
+    },
+    "vfxStyle": "aoe_void",
+    "description": "Lv 3 Gravitic Arts (● • CD 3 turns • Range 5): Multiplies local gravity on an enemy (2d10 force/arcane, Fortitude half; failure knocks Prone & Slowed)!"
+   },
+   {
+    "id": "spark_polarity_shift",
+    "name": "Magnetic Reposition (▲ Teleport Ally/Self)",
+    "starterAbility": false,
+    "minLevel": 5,
+    "costType": "bonus",
+    "cooldown": 3,
+    "range": 4,
+    "targetType": "empty",
+    "effect": {
+     "type": "teleport",
+     "grantTempHp": 6
+    },
+    "vfxStyle": "teleport",
+    "description": "Lv 5 Magnetism (▲ • CD 3 turns • Range 4): Rides geomagnetic lines up to 4 hexes without Opportunity Attacks and gains +6 Temp Shield!"
+   },
+   {
+    "id": "spark_singularity",
+    "name": "Gravitic Collapse (● Burst 1 • Crush)",
+    "starterAbility": false,
+    "minLevel": 7,
+    "costType": "action",
+    "chargesPerArena": 1,
+    "range": 6,
+    "targetType": "any_hex",
+    "aoeType": "burst",
+    "aoeRadius": 1,
+    "defenseSave": "fortitude",
+    "damageDice": "3d10",
+    "damageType": "arcane",
+    "halfOnSave": true,
+    "applyCondition": {
+     "id": "slowed",
+     "duration": 2
+    },
+    "vfxStyle": "aoe_void",
+    "description": "Lv 7 Masterpiece (● • 1×/Battle • Range 6): Unleashes the primordial weight of the deep earth in a 1-hex implosion (3d10 force, Fortitude half)!"
+   },
+   {
+    "id": "spark_acoustic_mend",
+    "name": "Harmonic Reconstruction (▲ Heal & Revive)",
+    "starterAbility": false,
+    "minLevel": 99,
+    "costType": "bonus",
+    "cooldown": 2,
+    "range": 5,
+    "targetType": "ally_or_self",
+    "canTargetDowned": true,
+    "effect": {
+     "type": "heal",
+     "healDice": "2d6",
+     "addSpellMod": true
+    },
+    "vfxStyle": "heal_water",
+    "description": "Lv 3 Resonance (▲ • CD 2 turns • Range 5): Channels ore-memory vibrations to knit flesh or metal for 2d6+Power HP (and revives downed allies)!",
+    "treeUnlockOnly": true
+   },
+   {
+    "id": "spark_conduit_aura",
+    "name": "Singing Ore Overdrive (▲ 🧠 +2 AC & Retaliate)",
+    "starterAbility": false,
+    "minLevel": 99,
+    "costType": "bonus",
+    "cooldown": 3,
+    "isConcentration": true,
+    "range": 5,
+    "targetType": "ally_or_self",
+    "applyBuff": {
+     "id": "shield_of_faith",
+     "duration": 3
+    },
+    "vfxStyle": "buff_gold",
+    "description": "Lv 5 Resonance (▲ • Concentration 🧠 • CD 3 turns): Surrounds target in levitating ore shards (+2 AC & +8 Temp Shield)!",
+    "treeUnlockOnly": true,
+    "effect": {
+     "type": "grant_shield",
+     "shieldFlat": 8
+    }
+   }
+  ],
+  "mechanic": {
+   "id": "sparkbearer_magnetic_polarity",
+   "name": "Magnetic Polarity",
+   "description": "At the start of each of your turns choose a polarity — Attract: enemies that start their turn within 3 hexes of you are pulled 1 hex toward you; Repel: enemies that end their movement adjacent to you are pushed 1 hex away.",
+   "hook": "on_turn_start_choice"
+  },
+  "slotUnlock": {
+   "raceSlot2Level": 4,
+   "classSlot3Level": 6
+  },
+  "talentTree": {
+   "branches": [
+    {
+     "id": "tree_sparkbearer_magnetist",
+     "name": "Magnetist",
+     "description": "Iron obeys: pulls, storms and grips that never let go.",
+     "nodes": [
+      {
+       "id": "tree_sparkbearer_magnetist_1",
+       "name": "Lodestone Mastery",
+       "level": 2,
+       "description": "Lodestone Attraction also knocks the target Prone on a failed save.",
+       "effect": {
+        "type": "ability_upgrade",
+        "abilityId": "spark_lodestone_pull",
+        "onFailCondition": {
+         "id": "prone",
+         "duration": 1
+        }
+       }
+      },
+      {
+       "id": "tree_sparkbearer_magnetist_2",
+       "name": "Magnetic Reposition",
+       "level": 3,
+       "description": "Unlock Magnetic Reposition: ride geomagnetic lines up to 4 hexes and gain +6 Temp Shield.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "spark_polarity_shift"
+       }
+      },
+      {
+       "id": "tree_sparkbearer_magnetist_3",
+       "name": "Alloy Mastery",
+       "level": 4,
+       "description": "Alloy Resonance Ward also grants +1d4 Blessed Save rolls.",
+       "effect": {
+        "type": "ability_upgrade",
+        "abilityId": "spark_alloy_aegis",
+        "applyBuff": {
+         "id": "blessed",
+         "duration": 2
+        }
+       }
+      },
+      {
+       "id": "tree_sparkbearer_magnetist_4",
+       "name": "Magnetic Storm",
+       "level": 5,
+       "description": "Enemies pulled by your magnetism take 1d6 damage per hex they are moved.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "pulled_enemies_take_1d6_per_hex"
+       }
+      },
+      {
+       "id": "tree_sparkbearer_magnetist_5",
+       "name": "Iron Grip",
+       "level": 6,
+       "description": "Enemies you pull cannot move on their next turn.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "pulled_enemies_cannot_move_next_turn"
+       }
+      },
+      {
+       "id": "tree_sparkbearer_magnetist_6",
+       "name": "Magnetar",
+       "level": 7,
+       "description": "Once per arena, pull ALL enemies within 4 hexes 2 hexes toward you.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "once_per_arena_pull_all_within_4"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tree_sparkbearer_gravitic",
+     "name": "Gravitic",
+     "description": "Weight is a weapon: crush, slow and collapse.",
+     "nodes": [
+      {
+       "id": "tree_sparkbearer_gravitic_1",
+       "name": "Gravitic Press",
+       "level": 2,
+       "description": "Unlock Gravitic Crush: 2d10 force, Fortitude failure knocks Prone & Slowed.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "spark_gravitic_press"
+       }
+      },
+      {
+       "id": "tree_sparkbearer_gravitic_2",
+       "name": "Crush Mastery",
+       "level": 3,
+       "description": "Gravitic Crush also Sundered armor (-2 AC) on a failed save.",
+       "effect": {
+        "type": "ability_upgrade",
+        "abilityId": "spark_gravitic_press",
+        "onFailCondition": {
+         "id": "sundered",
+         "duration": 2
+        }
+       }
+      },
+      {
+       "id": "tree_sparkbearer_gravitic_3",
+       "name": "Singularity",
+       "level": 4,
+       "description": "Unlock Gravitic Collapse: a 1-hex implosion for 3d10 force damage.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "spark_singularity"
+       }
+      },
+      {
+       "id": "tree_sparkbearer_gravitic_4",
+       "name": "Conduit Aura",
+       "level": 5,
+       "description": "Unlock Singing Ore Overdrive: levitating ore shards grant +2 AC & +8 Temp Shield.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "spark_conduit_aura"
+       }
+      },
+      {
+       "id": "tree_sparkbearer_gravitic_5",
+       "name": "Event Horizon",
+       "level": 6,
+       "description": "Enemies within 2 hexes of you are Slowed.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "enemies_within_2_slowed"
+       }
+      },
+      {
+       "id": "tree_sparkbearer_gravitic_6",
+       "name": "Collapse Mastery",
+       "level": 7,
+       "description": "Gravitic Collapse recharges when you drop an enemy to 0 HP.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "singularity_recharges_on_kill"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "warlord",
+  "name": "Warlord",
+  "factionId": "impure",
+  "combatRole": "Impure Class • Heavy Armor Tactical Commander & Morale",
+  "tagline": "Impure Class • Allies within 3 hexes +1 Attack & +1 Damage • +3 Temp Shield when you or an ally hits an Exposed/Frightened enemy • War Doctrine (Assault/Bulwark/Hunt each arena) • Tactical Opening Slash & Command: Strike Now!",
+  "color": "#ef4444",
+  "standee": "assets/standees/rc_orckin_warlord.png",
+  "baseHp": 16,
+  "hpPerLevel": 8,
+  "armorProficiency": "heavy",
+  "agilityAC": 1,
+  "baseAttack": 3,
+  "basePower": 4,
+  "baseDC": 13,
+  "speedBonus": 0,
+  "startingWeapon": "bg_cleaver_warlord",
+  "startingOffhand": "bg_buckler_iron",
+  "startingArmor": "bg_plate_iron",
+  "mechanicId": "warlord_war_doctrine",
+  "saveAdvantages": [
+   "fortitude",
+   "will"
+  ],
+  "resistTypes": [
+   "shadow"
+  ],
+  "passives": [
+   {
+    "level": 1,
+    "name": "Warband Tactician (+1 Atk & +1 Dmg Aura)",
+    "description": "Commands with ruthless precision: all allies within 3 hexes gain +1 Attack and +1 Damage on every strike!",
+    "effect": {
+     "type": "aura_stat_bonus",
+     "radius": 3,
+     "attackBonus": 1,
+     "damageBonus": 1,
+     "target": "allies"
+    }
+   },
+   {
+    "level": 1,
+    "name": "Spoils of Dominance (+3 Morale Shield on Exposed Hit)",
+    "description": "Whenever you or an ally hits an Exposed/Illuminated or Frightened enemy, that attacker gains +3 Temp Morale Shield!",
+    "effect": {
+     "type": "shield_on_hit_vs_condition",
+     "shieldFlat": 3,
+     "conditions": [
+      "illuminated",
+      "frightened"
+     ],
+     "appliesTo": "attacker"
+    }
+   }
+  ],
+  "reactions": [
+   {
+    "id": "react_warlord_guard",
+    "name": "Iron Command Parry (↺ +4 AC)",
+    "cooldown": 2,
+    "trigger": "on_hit_by_attack",
+    "acBonus": 4,
+    "description": "Warlord Reaction (↺ • CD 2 turns): Deflects the blow with iron guard (+4 AC) while barking tactical orders!",
+    "prompted": true
+   }
+  ],
+  "abilities": [
+   {
+    "id": "warlord_opening_cut",
+    "name": "Tactical Opening Slash (● Expose Target)",
+    "starterAbility": true,
+    "costType": "action",
+    "usesWeapon": true,
+    "bonusDamageDice": "1d4",
+    "onHitCondition": {
+     "id": "illuminated",
+     "duration": 2
+    },
+    "vfxStyle": "slash",
+    "description": "Starter Active (● • CD 2 turns): Brutal calculated strike (Weapon + 1d4) that breaks the foe's guard—marking them Exposed (Advantage for allies)!",
+    "cooldown": 2
+   },
+   {
+    "id": "warlord_command_strike",
+    "name": "Command: Strike Now! (● Ally Free Attack)",
+    "starterAbility": true,
+    "costType": "action",
+    "cooldown": 2,
+    "range": 5,
+    "targetType": "ally_only",
+    "effect": {
+     "type": "commander_strike",
+     "bonusDice": "1d6"
+    },
+    "vfxStyle": "buff_gold",
+    "description": "Starter Active (● • CD 2 turns • Range 5): Orders an ally to immediately make a Free Weapon Attack against a nearby enemy with +1d6 bonus damage!"
+   },
+   {
+    "id": "warlord_rally_horn",
+    "name": "Rallying War-Horn (▲ Morale Heal & Revive)",
+    "starterAbility": false,
+    "costType": "bonus",
+    "cooldown": 2,
+    "range": 5,
+    "targetType": "ally_or_self",
+    "canTargetDowned": true,
+    "effect": {
+     "type": "heal",
+     "healDice": "2d4",
+     "addSpellMod": true,
+     "grantTempHp": 4
+    },
+    "vfxStyle": "buff_gold",
+    "description": "Lv 3 Rally (▲ • CD 2 turns • Range 5): Sounds the horn of war—restoring 2d4+Power HP + 4 Morale Shield (and bringing downed allies back into the fight)!",
+    "minLevel": 3
+   },
+   {
+    "id": "warlord_dread_glare",
+    "name": "Subjugating Roar (● Fear & Sunder)",
+    "starterAbility": false,
+    "minLevel": 3,
+    "costType": "action",
+    "cooldown": 2,
+    "range": 4,
+    "targetType": "enemy",
+    "defenseSave": "will",
+    "damageDice": "2d6",
+    "damageType": "shadow",
+    "halfOnSave": true,
+    "applyCondition": {
+     "id": "frightened",
+     "duration": 2
+    },
+    "secondaryApplyCondition": {
+     "id": "sundered",
+     "duration": 2
+    },
+    "vfxStyle": "aoe_void",
+    "description": "Lv 3 Intimidation (● • CD 2 turns • Range 4): Crushes an enemy's nerve (2d6 psychic dread; Will fail inflicts Frightened & -2 AC Sundered)!"
+   },
+   {
+    "id": "warlord_merciless_cleave",
+    "name": "Executioner's Decree (● Heavy Strike)",
+    "starterAbility": false,
+    "minLevel": 5,
+    "costType": "action",
+    "cooldown": 2,
+    "usesWeapon": true,
+    "bonusDamageDice": "2d6",
+    "onHitCondition": {
+     "id": "bleeding",
+     "duration": 2
+    },
+    "vfxStyle": "slash_bleed",
+    "description": "Lv 5 Martial (● • CD 2 turns): Delivers a brutal command-cleave for Weapon + 2d6 damage and heavy Bleeding (rolls Advantage vs Frightened/Bloodied foes)!"
+   },
+   {
+    "id": "warlord_total_assault",
+    "name": "Total War Blitz (● Party Heal & Haste)",
+    "starterAbility": false,
+    "minLevel": 7,
+    "costType": "action",
+    "chargesPerArena": 1,
+    "targetType": "self",
+    "effect": {
+     "type": "mass_heal_and_haste",
+     "healDice": "2d6"
+    },
+    "vfxStyle": "buff_gold",
+    "description": "Lv 7 Masterpiece (● • 1×/Battle): Rallies the entire party for 2d6+Power HP and grants yourself Haste (+1 Extra Attack & +2 AC for 2 turns)!"
+   },
+   {
+    "id": "warlord_press_advance",
+    "name": "Command: Press the Advance! (▲ +6 Shield & Rush)",
+    "starterAbility": false,
+    "minLevel": 99,
+    "costType": "bonus",
+    "cooldown": 3,
+    "range": 5,
+    "targetType": "ally_or_self",
+    "applyBuff": {
+     "id": "disengaged",
+     "duration": 1
+    },
+    "vfxStyle": "buff_gold",
+    "description": "Lv 3 Strategy (▲ • CD 3 turns • Range 5): Grants an ally (or yourself) +6 Temp Shield and Disengage to reposition freely through enemy lines!",
+    "treeUnlockOnly": true,
+    "effect": {
+     "type": "grant_shield",
+     "shieldFlat": 6
+    }
+   },
+   {
+    "id": "warlord_conquest_banner",
+    "name": "Standard of the Crater (▲ 🧠 Blessed Aura)",
+    "starterAbility": false,
+    "minLevel": 99,
+    "costType": "bonus",
+    "cooldown": 3,
+    "isConcentration": true,
+    "targetType": "self",
+    "applyBuff": {
+     "id": "blessed",
+     "duration": 3
+    },
+    "vfxStyle": "buff_gold",
+    "description": "Lv 5 Banner (▲ • Concentration 🧠 • CD 3 turns): Plants the Impure war-banner—granting +8 Shield and +1d4 Blessed Attack/Saves!",
+    "treeUnlockOnly": true,
+    "effect": {
+     "type": "grant_shield",
+     "shieldFlat": 8
+    }
+   }
+  ],
+  "mechanic": {
+   "id": "warlord_war_doctrine",
+   "name": "War Doctrine",
+   "description": "At the start of each arena choose a doctrine for the whole arena — Assault (allies that moved 3+ hexes deal +1 damage), Bulwark (allies adjacent to you gain +1 AC), or Hunt (allies deal +1d4 damage to Exposed enemies). The Impure adapt their war to the field.",
+   "hook": "on_arena_start_choice"
+  },
+  "slotUnlock": {
+   "raceSlot2Level": 4,
+   "classSlot3Level": 6
+  },
+  "talentTree": {
+   "branches": [
+    {
+     "id": "tree_warlord_warmaster",
+     "name": "Warmaster",
+     "description": "Orders are weapons: strikes, advances, banners and total war.",
+     "nodes": [
+      {
+       "id": "tree_warlord_warmaster_1",
+       "name": "Press the Advance",
+       "level": 2,
+       "description": "Unlock Command: Press the Advance! Grant an ally +6 Temp Shield and free Disengage to reposition.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "warlord_press_advance"
+       }
+      },
+      {
+       "id": "tree_warlord_warmaster_2",
+       "name": "Command Mastery",
+       "level": 3,
+       "description": "Allies ordered to strike by Command: Strike Now! attack with Advantage.",
+       "effect": {
+        "type": "ability_upgrade",
+        "abilityId": "warlord_command_strike",
+        "forceAdvantage": true
+       }
+      },
+      {
+       "id": "tree_warlord_warmaster_3",
+       "name": "Iron Chieftain",
+       "level": 4,
+       "description": "Your Attack action strikes twice per turn, and your Warband Tactician aura expands to 5 hexes.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "extra_attack_and_aura_5_hexes"
+       }
+      },
+      {
+       "id": "tree_warlord_warmaster_4",
+       "name": "Conquest Banner",
+       "level": 5,
+       "description": "Unlock Standard of the Crater: plant a war-banner granting +8 Shield and +1d4 Blessed rolls.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "warlord_conquest_banner"
+       }
+      },
+      {
+       "id": "tree_warlord_warmaster_5",
+       "name": "Total War",
+       "level": 6,
+       "description": "Your commands affect 2 allies instead of 1.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "commands_affect_2_allies"
+       }
+      },
+      {
+       "id": "tree_warlord_warmaster_6",
+       "name": "Warmaster",
+       "level": 7,
+       "description": "Once per arena, grant every ally a free weapon attack.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "once_per_arena_grant_all_allies_free_attack"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tree_warlord_executioner",
+     "name": "Executioner",
+     "description": "Fear is a tactic: dread, cleaves and death sentences.",
+     "nodes": [
+      {
+       "id": "tree_warlord_executioner_1",
+       "name": "Dread Glare",
+       "level": 2,
+       "description": "Unlock Subjugating Roar: 2d6 psychic dread; Will failure inflicts Frightened & -2 AC Sundered.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "warlord_dread_glare"
+       }
+      },
+      {
+       "id": "tree_warlord_executioner_2",
+       "name": "Merciless Cleave",
+       "level": 3,
+       "description": "Unlock Executioner's Decree: Weapon + 2d6, heavy Bleeding, Advantage vs Frightened or Bloodied foes.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "warlord_merciless_cleave"
+       }
+      },
+      {
+       "id": "tree_warlord_executioner_3",
+       "name": "Morale Surge",
+       "level": 4,
+       "description": "Allies within your aura deal +2 damage while the War Doctrine is Assault.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "aura_allies_plus2_damage_on_assault"
+       }
+      },
+      {
+       "id": "tree_warlord_executioner_4",
+       "name": "Executioner",
+       "level": 5,
+       "description": "Your attacks against Frightened or Bloodied enemies score Critical Hits on 19-20.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "crit_19_20_vs_frightened_or_bloodied"
+       }
+      },
+      {
+       "id": "tree_warlord_executioner_5",
+       "name": "Decree Mastery",
+       "level": 6,
+       "description": "Total War Blitz also grants Haste to one ally of your choice.",
+       "effect": {
+        "type": "ability_upgrade",
+        "abilityId": "warlord_total_assault",
+        "grantAllyHaste": true
+       }
+      },
+      {
+       "id": "tree_warlord_executioner_6",
+       "name": "Death Sentence",
+       "level": 7,
+       "description": "Once per arena, mark an enemy — all attacks against it automatically Crit until your next turn.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "once_per_arena_mark_auto_crit"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "fleshweaver",
+  "name": "Fleshweaver",
+  "factionId": "impure",
+  "combatRole": "Impure Class • Medium Armor Visceral Lifesteal & Mutation",
+  "tagline": "Impure Class • Heal +2 HP per hit (+4 vs Bleeding/Poisoned/Hexed) • +1 AC above 50% HP, +1d6 damage below 50% HP • Adaptive Organs (Mutation charges from unresisted damage) • Bone-Scythe Rend & Consume Essence.",
+  "color": "#a855f7",
+  "standee": "assets/standees/rc_ghoulkin_fleshweaver.png",
+  "baseHp": 15,
+  "hpPerLevel": 8,
+  "armorProficiency": "medium",
+  "agilityAC": 2,
+  "baseAttack": 3,
+  "basePower": 4,
+  "baseDC": 13,
+  "speedBonus": 1,
+  "startingWeapon": "bg_bone_blade",
+  "startingOffhand": "bg_offhand_dagger",
+  "startingArmor": "bg_carapace_vest",
+  "mechanicId": "fleshweaver_adaptive_organs",
+  "saveAdvantages": [
+   "fortitude",
+   "reflex"
+  ],
+  "resistTypes": [
+   "shadow",
+   "poison"
+  ],
+  "passives": [
+   {
+    "level": 1,
+    "name": "Sanguine Consumption (Heals on Every Hit)",
+    "description": "Every offensive strike drains +2 HP (+4 HP if the victim is Bleeding, Poisoned, or Hexed) directly into your mutating frame!",
+    "effect": {
+     "type": "lifesteal_on_hit",
+     "healFlat": 2,
+     "healFlatVsAfflicted": 4,
+     "afflictedConditions": [
+      "bleeding",
+      "poisoned",
+      "hexed"
+     ]
+    }
+   },
+   {
+    "level": 1,
+    "name": "Biomorphic Adaptation (Carapace / Bone-Scythe)",
+    "description": "At >= 50% HP your hardened carapace grants +1 AC; below 50% HP your bone-claws elongate for +1d6 bonus damage on all attacks!",
+    "effect": {
+     "type": "compound",
+     "effects": [
+      {
+       "type": "conditional_ac_bonus",
+       "acBonus": 1,
+       "condition": "hp_at_or_above_half"
+      },
+      {
+       "type": "conditional_bonus_damage",
+       "dice": "1d6",
+       "condition": "hp_below_half"
+      }
+     ]
+    }
+   }
+  ],
+  "reactions": [
+   {
+    "id": "react_ossified_plate",
+    "name": "Ossify Carapace (↺ -50% Damage)",
+    "cooldown": 2,
+    "trigger": "on_damaged",
+    "halveDamage": true,
+    "description": "Fleshweaver Reaction (↺ • CD 2 turns): Rapidly calcifies dense bone plates over the impact site, halving incoming damage!",
+    "prompted": true
+   }
+  ],
+  "abilities": [
+   {
+    "id": "flesh_boneclaw_rend",
+    "name": "Bone-Scythe Rend (● Bleed & Drain)",
+    "starterAbility": true,
+    "costType": "action",
+    "usesWeapon": true,
+    "bonusDamageDice": "1d4",
+    "onHitCondition": {
+     "id": "bleeding",
+     "duration": 2
+    },
+    "lifeLeechHalf": true,
+    "vfxStyle": "slash_bleed",
+    "description": "Starter Active (● • CD 2 turns): Visceral bone-blade slash (Weapon + 1d4) that inflicts Bleeding and heals you for 50% of damage dealt!",
+    "cooldown": 2
+   },
+   {
+    "id": "flesh_siphon_essence",
+    "name": "Consume Essence (● Range 5 • Lifesteal)",
+    "starterAbility": true,
+    "costType": "action",
+    "cooldown": 2,
+    "range": 5,
+    "targetType": "enemy",
+    "isSpellAttack": true,
+    "damageDice": "2d8",
+    "addSpellModToDamage": true,
+    "damageType": "shadow",
+    "lifeLeechHalf": true,
+    "vfxStyle": "aoe_void",
+    "description": "Starter Active (● • CD 2 turns • Range 5): Rips vital blood & arcane essence from an enemy (2d8+Power shadow) and heals yourself for 50% of damage dealt!"
+   },
+   {
+    "id": "flesh_mutate_carapace",
+    "name": "Mutate: Spiked Carapace (▲ Heal & Shield)",
+    "starterAbility": false,
+    "costType": "bonus",
+    "cooldown": 3,
+    "targetType": "self",
+    "effect": {
+     "type": "heal",
+     "healDice": "1d6",
+     "addSpellMod": true,
+     "grantTempHp": 6
+    },
+    "vfxStyle": "buff_shadow",
+    "description": "Lv 3 Mutation (▲ • CD 3 turns): Stabilizes mutations—regenerating 1d6+Power HP and growing +6 Temp Bone-Shield!",
+    "minLevel": 3
+   },
+   {
+    "id": "flesh_tendril_hook",
+    "name": "Sinew Harpoon (● Pull 2 & Bleed)",
+    "starterAbility": false,
+    "minLevel": 3,
+    "costType": "action",
+    "cooldown": 2,
+    "range": 4,
+    "targetType": "enemy",
+    "isSpellAttack": true,
+    "damageDice": "2d6",
+    "addSpellModToDamage": true,
+    "damageType": "piercing",
+    "pullTarget": 2,
+    "onHitCondition": {
+     "id": "bleeding",
+     "duration": 2
+    },
+    "vfxStyle": "slash_bleed",
+    "description": "Lv 3 Mutation (● • CD 2 turns • Range 4): Launches a barbed flesh-tendril (2d6+Power piercing) that drags prey 2 hexes toward your claws and bleeds them!"
+   },
+   {
+    "id": "flesh_gorge_anomaly",
+    "name": "Gorge on the Fallen (● 100% Lifesteal)",
+    "starterAbility": false,
+    "minLevel": 5,
+    "costType": "action",
+    "cooldown": 3,
+    "range": 1,
+    "targetType": "enemy",
+    "isSpellAttack": true,
+    "damageDice": "3d8",
+    "addSpellModToDamage": true,
+    "damageType": "piercing",
+    "lifeLeechFull": true,
+    "vfxStyle": "slash_bleed",
+    "description": "Lv 5 Feast (● • CD 3 turns • Melee): Devours flesh & essence for 3d8+Power piercing damage and heals yourself for 100% of damage dealt!"
+   },
+   {
+    "id": "flesh_apex_metamorphosis",
+    "name": "Apex Metamorphosis (● Action Surge & Feast)",
+    "starterAbility": false,
+    "minLevel": 7,
+    "costType": "action",
+    "chargesPerArena": 1,
+    "targetType": "self",
+    "effect": {
+     "type": "heal_and_action_surge",
+     "healFlat": 14
+    },
+    "vfxStyle": "buff_shadow",
+    "description": "Lv 7 Masterpiece (● • 1×/Battle): Instant evolution—restores 14 HP, grants +8 Carapace Shield, and immediately refunds 1 Full Action (●)!"
+   },
+   {
+    "id": "flesh_vitae_graft",
+    "name": "Crimson Vitae Graft (▲ Heal Ally)",
+    "starterAbility": false,
+    "minLevel": 99,
+    "costType": "bonus",
+    "cooldown": 2,
+    "range": 4,
+    "targetType": "ally_or_self",
+    "canTargetDowned": true,
+    "effect": {
+     "type": "heal",
+     "healDice": "2d6",
+     "addSpellMod": true
+    },
+    "vfxStyle": "heal_water",
+    "description": "Lv 3 Symbiosis (▲ • CD 2 turns • Range 4): Transfers harvested vitality to knit an ally's wounds for 2d6+Power HP (and revives downed allies)!",
+    "treeUnlockOnly": true
+   },
+   {
+    "id": "flesh_adrenal_surge",
+    "name": "Hyper-Mutation Surge (▲ 🧠 +1d8 Strike)",
+    "starterAbility": false,
+    "minLevel": 99,
+    "costType": "bonus",
+    "cooldown": 3,
+    "isConcentration": true,
+    "targetType": "self",
+    "applyBuff": {
+     "id": "hasted",
+     "duration": 2
+    },
+    "vfxStyle": "buff_shadow",
+    "description": "Lv 5 Evolution (▲ • Concentration 🧠 • CD 3 turns): Sprouts extra predatory limbs—granting +2 AC and +1 Extra Attack for 2 turns!",
+    "treeUnlockOnly": true
+   }
+  ],
+  "mechanic": {
+   "id": "fleshweaver_adaptive_organs",
+   "name": "Adaptive Organs",
+   "description": "Whenever you take damage of a type you have no resistance to, grow a Mutation charge (max 3). Each charge adds +1 damage to your next attack; charges reset when you kill an enemy.",
+   "hook": "on_damaged"
+  },
+  "slotUnlock": {
+   "raceSlot2Level": 4,
+   "classSlot3Level": 6
+  },
+  "talentTree": {
+   "branches": [
+    {
+     "id": "tree_fleshweaver_mutant",
+     "name": "Mutant",
+     "description": "Grow what the fight demands: hooks, surges, spikes and apex forms.",
+     "nodes": [
+      {
+       "id": "tree_fleshweaver_mutant_1",
+       "name": "Tendril Hook",
+       "level": 2,
+       "description": "Unlock Sinew Harpoon: 2d6+Power piercing, drags prey 2 hexes toward you and Bleeds them.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "flesh_tendril_hook"
+       }
+      },
+      {
+       "id": "tree_fleshweaver_mutant_2",
+       "name": "Adrenal Surge",
+       "level": 3,
+       "description": "Unlock Hyper-Mutation Surge: sprout extra limbs — +2 AC and +1 Extra Attack for 2 turns.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "flesh_adrenal_surge"
+       }
+      },
+      {
+       "id": "tree_fleshweaver_mutant_3",
+       "name": "Spiked Carapace",
+       "level": 4,
+       "description": "Mutate: Spiked Carapace also reflects 1d4 piercing damage to melee attackers.",
+       "effect": {
+        "type": "ability_upgrade",
+        "abilityId": "flesh_mutate_carapace",
+        "reflectMeleeDice": "1d4"
+       }
+      },
+      {
+       "id": "tree_fleshweaver_mutant_4",
+       "name": "Hyper-Adaptation",
+       "level": 5,
+       "description": "Your Biomorphic Adaptation grants BOTH bonuses (+1 AC and +1d6 damage) while above 50% HP.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "adaptation_both_bonuses_above_half_hp"
+       }
+      },
+      {
+       "id": "tree_fleshweaver_mutant_5",
+       "name": "Apex Form",
+       "level": 6,
+       "description": "Below 25% HP, your Biomorphic Adaptation bonuses double.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "adaptation_bonuses_double_below_quarter_hp"
+       }
+      },
+      {
+       "id": "tree_fleshweaver_mutant_6",
+       "name": "Perfect Organism",
+       "level": 7,
+       "description": "You regenerate +4 HP at the start of every turn.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "regen_4_hp_per_turn"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tree_fleshweaver_devourer",
+     "name": "Devourer",
+     "description": "Eat the fallen: grafts, gorges, frenzy and refusing to die.",
+     "nodes": [
+      {
+       "id": "tree_fleshweaver_devourer_1",
+       "name": "Vitae Graft",
+       "level": 2,
+       "description": "Unlock Crimson Vitae Graft: transfer harvested vitality to heal an ally for 2d6+Power HP and revive the downed.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "flesh_vitae_graft"
+       }
+      },
+      {
+       "id": "tree_fleshweaver_devourer_2",
+       "name": "Gorge",
+       "level": 3,
+       "description": "Unlock Gorge on the Fallen: 3d8+Power piercing damage, heal yourself for 100% of the damage dealt.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "flesh_gorge_anomaly"
+       }
+      },
+      {
+       "id": "tree_fleshweaver_devourer_3",
+       "name": "Blood Frenzy",
+       "level": 4,
+       "description": "After you kill an enemy, you immediately gain an extra weapon attack.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "extra_attack_on_kill"
+       }
+      },
+      {
+       "id": "tree_fleshweaver_devourer_4",
+       "name": "Soul Devourer",
+       "level": 5,
+       "description": "Killing an enemy restores one spent reaction charge.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "kill_restores_reaction_charge"
+       }
+      },
+      {
+       "id": "tree_fleshweaver_devourer_5",
+       "name": "Undying Flesh",
+       "level": 6,
+       "description": "Once per arena, refuse death: when you would drop to 0 HP, revive at half HP instead.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "once_per_arena_refuse_death_half_hp"
+       }
+      },
+      {
+       "id": "tree_fleshweaver_devourer_6",
+       "name": "Apex Mastery",
+       "level": 7,
+       "description": "Apex Metamorphosis also grants you Haste for 2 turns.",
+       "effect": {
+        "type": "ability_upgrade",
+        "abilityId": "flesh_apex_metamorphosis",
+        "applyBuff": {
+         "id": "hasted",
+         "duration": 2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "oracle",
+  "name": "Oracle",
+  "factionId": "ascended",
+  "combatRole": "Ascended Class • Light Armor Astral Seer, Fate & Healing",
+  "tagline": "Ascended Class • Allies within 4 hexes +1 to Saves & +3 Temp Shield when you cast • +1d6 vs Illuminated/Debuffed • Foreseen Paths (2 rerolls per arena) • Astral Lance & Soul-Light Mend.",
+  "color": "#60a5fa",
+  "standee": "assets/standees/rc_elf_oracle.png",
+  "baseHp": 12,
+  "hpPerLevel": 7,
+  "armorProficiency": "light",
+  "agilityAC": 3,
+  "baseAttack": 3,
+  "basePower": 4,
+  "baseDC": 14,
+  "speedBonus": 0,
+  "startingWeapon": "bg_seer_staff",
+  "startingOffhand": "bg_crystal_orb",
+  "startingArmor": "bg_robe_oracle",
+  "mechanicId": "oracle_foreseen_paths",
+  "saveAdvantages": [
+   "will"
+  ],
+  "resistTypes": [
+   "arcane",
+   "radiant"
+  ],
+  "passives": [
+   {
+    "level": 1,
+    "name": "Weaver of Fate (+1 Ally Saves & Astral Self-Ward)",
+    "description": "Allies within 4 hexes gain +1 to all Saving Throws, and whenever you cast a skill, you weave +3 Temp Astral Shield around yourself!",
+    "effect": {
+     "type": "compound",
+     "effects": [
+      {
+       "type": "aura_save_bonus",
+       "radius": 4,
+       "saveBonus": 1,
+       "target": "allies"
+      },
+      {
+       "type": "shield_on_cast",
+       "shieldFlat": 3,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   {
+    "level": 1,
+    "name": "Mark of Starlight (+1d6 vs Illuminated/Debuffed)",
+    "description": "Your astral spells deal +1d6 bonus arcane damage (+2d6 at Lv 8) against Illuminated, Slowed, Sundered, or Paralyzed foes!",
+    "effect": {
+     "type": "bonus_damage_vs_condition",
+     "dice": "1d6",
+     "diceAtLevel8": "2d6",
+     "damageType": "arcane",
+     "conditions": [
+      "illuminated",
+      "slowed",
+      "sundered",
+      "paralyzed"
+     ]
+    }
+   }
+  ],
+  "reactions": [
+   {
+    "id": "react_oracle_prophecy",
+    "name": "Glimpse the Future (↺ Disadvantage)",
+    "cooldown": 2,
+    "trigger": "on_attacked",
+    "imposeDisadvantage": true,
+    "description": "Oracle Reaction (↺ • CD 2 turns): Steps aside before the strike even begins, imposing Disadvantage on the attacker!",
+    "prompted": true
+   }
+  ],
+  "abilities": [
+   {
+    "id": "oracle_astral_lance",
+    "name": "Astral Lance (● Range 7 • Expose)",
+    "starterAbility": true,
+    "costType": "action",
+    "range": 7,
+    "targetType": "enemy",
+    "isSpellAttack": true,
+    "damageDice": "1d10",
+    "addSpellModToDamage": true,
+    "damageType": "arcane",
+    "onHitCondition": {
+     "id": "illuminated",
+     "duration": 2
+    },
+    "vfxStyle": "arcane_bolt",
+    "description": "Starter Active (● • CD 2 turns • Range 7): Pierces a distant enemy with focused starlight (1d10+Power arcane) and marks them Illuminated!",
+    "cooldown": 2
+   },
+   {
+    "id": "oracle_mending_light",
+    "name": "Soul-Light Mend (▲ Heal & Revive)",
+    "starterAbility": true,
+    "costType": "bonus",
+    "cooldown": 2,
+    "range": 6,
+    "targetType": "ally_or_self",
+    "canTargetDowned": true,
+    "effect": {
+     "type": "heal",
+     "healDice": "2d6",
+     "addSpellMod": true
+    },
+    "vfxStyle": "heal_water",
+    "description": "Starter Bonus (▲ • CD 2 turns • Range 6): Restores 2d6+Power HP to an ally or yourself from afar and revives downed allies!"
+   },
+   {
+    "id": "oracle_sever_fate",
+    "name": "Doom Prophecy (● Sunder & Dread)",
+    "starterAbility": false,
+    "costType": "action",
+    "cooldown": 2,
+    "range": 6,
+    "targetType": "enemy",
+    "defenseSave": "will",
+    "damageDice": "2d8",
+    "damageType": "arcane",
+    "halfOnSave": true,
+    "applyCondition": {
+     "id": "sundered",
+     "duration": 2
+    },
+    "secondaryApplyCondition": {
+     "id": "frightened",
+     "duration": 1
+    },
+    "vfxStyle": "arcane_bolt",
+    "description": "Lv 3 Divination (● • CD 2 turns • Range 6): Reveals an enemy's imminent ruin (2d8 arcane, Will half; failure inflicts -2 AC Sundered & Frightened)!",
+    "minLevel": 3
+   },
+   {
+    "id": "oracle_blessing_threads",
+    "name": "Threads of Clarity (▲ Bless & Shield)",
+    "starterAbility": false,
+    "minLevel": 3,
+    "costType": "bonus",
+    "cooldown": 2,
+    "range": 6,
+    "targetType": "ally_or_self",
+    "applyBuff": {
+     "id": "blessed",
+     "duration": 2
+    },
+    "vfxStyle": "buff_gold",
+    "description": "Lv 3 Divination (▲ • CD 2 turns • Range 6): Guides an ally's strikes—granting +6 Astral Shield and +1d4 Blessed Attack & Save rolls!",
+    "effect": {
+     "type": "grant_shield",
+     "shieldFlat": 6
+    }
+   },
+   {
+    "id": "oracle_time_shackle",
+    "name": "Chrono-Stasis Bind (● 🧠 Paralyze)",
+    "starterAbility": false,
+    "minLevel": 5,
+    "costType": "action",
+    "cooldown": 3,
+    "isConcentration": true,
+    "range": 6,
+    "targetType": "enemy",
+    "defenseSave": "will",
+    "damageDice": "2d6",
+    "damageType": "arcane",
+    "halfOnSave": true,
+    "applyCondition": {
+     "id": "paralyzed",
+     "duration": 1
+    },
+    "vfxStyle": "arcane_bolt",
+    "description": "Lv 5 Chronomancy (● • Concentration 🧠 • CD 3 turns • Range 6): Freezes one foe in temporal stasis (2d6 arcane + Paralyzed on Will fail—melee hits auto-Crit)!"
+   },
+   {
+    "id": "oracle_decree_renewal",
+    "name": "Grand Prophecy of Renewal (● Mass Heal)",
+    "starterAbility": false,
+    "minLevel": 7,
+    "costType": "action",
+    "chargesPerArena": 1,
+    "targetType": "self",
+    "effect": {
+     "type": "party_mass_heal",
+     "healDice": "2d8",
+     "grantTempHp": 6
+    },
+    "vfxStyle": "heal_water",
+    "description": "Lv 7 Masterpiece (● • 1×/Battle): Restores 2d8+Power HP + 6 Astral Shield to EVERY ally on the battlefield (and revives downed heroes)!"
+   },
+   {
+    "id": "oracle_spirit_raven",
+    "name": "Call Astral Raven (▲ Summon Familiar)",
+    "starterAbility": false,
+    "minLevel": 99,
+    "costType": "bonus",
+    "chargesPerArena": 1,
+    "range": 5,
+    "targetType": "empty",
+    "effect": {
+     "type": "summon",
+     "summonId": "spirit_raven"
+    },
+    "vfxStyle": "buff_gold",
+    "description": "Lv 3 Summon (▲ • 1×/Battle • Max 1 Summon): Conjures a swift Spirit Raven that flies across obstacles and blinds enemies!",
+    "treeUnlockOnly": true
+   },
+   {
+    "id": "oracle_starfall_spear",
+    "name": "Celestial Convergence (● Heavy Beam)",
+    "starterAbility": false,
+    "minLevel": 99,
+    "costType": "action",
+    "cooldown": 3,
+    "range": 7,
+    "targetType": "enemy",
+    "defenseSave": "reflex",
+    "damageDice": "3d10",
+    "damageType": "radiant",
+    "halfOnSave": true,
+    "vfxStyle": "smite_gold",
+    "description": "Lv 5 Destruction (● • CD 3 turns • Range 7): Calls a focused pillar of pure starlight onto a single target for 3d10 radiant/arcane damage (Reflex half)!",
+    "treeUnlockOnly": true
+   }
+  ],
+  "isSpellcaster": true,
+  "mechanic": {
+   "id": "oracle_foreseen_paths",
+   "name": "Foreseen Paths",
+   "description": "At the start of each arena you foresee 2 outcomes. Twice per arena, when an ally within 6 hexes would miss an attack or fail a saving throw, you may force a reroll — fate bends, it does not break.",
+   "hook": "on_ally_miss_or_failed_save"
+  },
+  "slotUnlock": {
+   "raceSlot2Level": 4,
+   "classSlot3Level": 6
+  },
+  "talentTree": {
+   "branches": [
+    {
+     "id": "tree_oracle_fatemaster",
+     "name": "Fatemaster",
+     "description": "Destiny is a tool: threads, prophecies and rewritten outcomes.",
+     "nodes": [
+      {
+       "id": "tree_oracle_fatemaster_1",
+       "name": "Threads of Clarity",
+       "level": 2,
+       "description": "Unlock Threads of Clarity: grant an ally +6 Astral Shield and +1d4 Blessed Attack & Save rolls.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "oracle_blessing_threads"
+       }
+      },
+      {
+       "id": "tree_oracle_fatemaster_2",
+       "name": "Fate Mastery",
+       "level": 3,
+       "description": "Your Foreseen Paths rerolls may be used on 2 allies per arena use instead of 1.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "foreseen_reroll_affects_2_allies"
+       }
+      },
+      {
+       "id": "tree_oracle_fatemaster_3",
+       "name": "Doom Mastery",
+       "level": 4,
+       "description": "Doom Prophecy also applies a Hex to the target.",
+       "effect": {
+        "type": "ability_upgrade",
+        "abilityId": "oracle_sever_fate",
+        "applyCondition": {
+         "id": "hexed",
+         "duration": 2
+        }
+       }
+      },
+      {
+       "id": "tree_oracle_fatemaster_4",
+       "name": "Grand Prophecy",
+       "level": 5,
+       "description": "Once per arena, force an enemy to reroll a successful saving throw.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "once_per_arena_force_enemy_save_reroll"
+       }
+      },
+      {
+       "id": "tree_oracle_fatemaster_5",
+       "name": "Time Lord",
+       "level": 6,
+       "description": "Once per arena, immediately take an additional full turn.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "once_per_arena_extra_full_turn"
+       }
+      },
+      {
+       "id": "tree_oracle_fatemaster_6",
+       "name": "Weaver of Destiny",
+       "level": 7,
+       "description": "Allies within 4 hexes of you score Critical Hits on 19-20.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "allies_within_4_crit_19_20"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tree_oracle_starlight",
+     "name": "Starlight",
+     "description": "The stars answer: ravens, lances, beams and supernovas.",
+     "nodes": [
+      {
+       "id": "tree_oracle_starlight_1",
+       "name": "Astral Raven",
+       "level": 2,
+       "description": "Unlock Call Astral Raven: conjure a swift Spirit Raven that flies over obstacles and blinds enemies.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "oracle_spirit_raven"
+       }
+      },
+      {
+       "id": "tree_oracle_starlight_2",
+       "name": "Starfall Spear",
+       "level": 3,
+       "description": "Unlock Celestial Convergence: a pillar of starlight for 3d10 radiant/arcane damage.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "oracle_starfall_spear"
+       }
+      },
+      {
+       "id": "tree_oracle_starlight_3",
+       "name": "Astral Lance Mastery",
+       "level": 4,
+       "description": "Astral Lance chains to a second enemy within 3 hexes for half damage.",
+       "effect": {
+        "type": "ability_upgrade",
+        "abilityId": "oracle_astral_lance",
+        "chainTarget": true
+       }
+      },
+      {
+       "id": "tree_oracle_starlight_4",
+       "name": "Convergence Mastery",
+       "level": 5,
+       "description": "Celestial Convergence leaves a 1-hex radiant zone that burns enemies for 1d6 per turn.",
+       "effect": {
+        "type": "ability_upgrade",
+        "abilityId": "oracle_starfall_spear",
+        "createZoneDice": "1d6"
+       }
+      },
+      {
+       "id": "tree_oracle_starlight_5",
+       "name": "Mark Mastery",
+       "level": 6,
+       "description": "Mark of Starlight rises to +2d6 bonus damage against Illuminated or debuffed foes.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "mark_of_starlight_plus_2d6"
+       }
+      },
+      {
+       "id": "tree_oracle_starlight_6",
+       "name": "Supernova",
+       "level": 7,
+       "description": "Once per arena, Astral Lance becomes a 2-hex burst hitting every enemy inside.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "once_per_arena_astral_lance_burst_2"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "stalker",
+  "name": "Stalker",
+  "factionId": "ascended",
+  "combatRole": "Ascended Class • Light Armor Longbow Infiltrator & Venoms",
+  "tagline": "Ascended Class • +1d6 Ambush from Stealth/Brush/Advantage & +2 Poison damage per weapon hit • +1 Ranged Reach, ignores partial Cover • Ghost Trail (move 3+ → Hidden) • Neurotoxin Arrow & Briar-Snare Shot.",
+  "color": "#22c55e",
+  "standee": "assets/standees/rc_woodfolk_stalker.png",
+  "baseHp": 13,
+  "hpPerLevel": 7,
+  "armorProficiency": "light",
+  "agilityAC": 3,
+  "baseAttack": 4,
+  "basePower": 4,
+  "baseDC": 13,
+  "speedBonus": 0,
+  "startingWeapon": "bg_longbow",
+  "startingOffhand": null,
+  "startingArmor": "bg_leather_armor",
+  "mechanicId": "stalker_ghost_trail",
+  "saveAdvantages": [
+   "reflex"
+  ],
+  "resistTypes": [
+   "poison"
+  ],
+  "passives": [
+   {
+    "level": 1,
+    "name": "Canopy Ambush (+1d6 Stealth/Advantage & +2 Venom)",
+    "description": "Deals +1d6 Ambush damage (+2d6 at Lv 5!) when attacking from Stealth, Brush Cover, or with Advantage, plus +2 Poison damage on every weapon hit!",
+    "effect": {
+     "type": "compound",
+     "effects": [
+      {
+       "type": "bonus_damage_vs_condition",
+       "dice": "1d6",
+       "diceAtLevel5": "2d6",
+       "conditions": [
+        "hidden",
+        "brush_cover",
+        "advantage"
+       ]
+      },
+      {
+       "type": "bonus_damage_flat",
+       "value": 2,
+       "damageType": "poison",
+       "appliesTo": [
+        "weapon"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "level": 1,
+    "name": "Eagle-Eye Sniper (+1 Range & Pierces Cover)",
+    "description": "Gains +1 Ranged Weapon Reach and ignores partial Cover penalties on enemy targets!",
+    "effect": {
+     "type": "compound",
+     "effects": [
+      {
+       "type": "range_bonus",
+       "value": 1,
+       "appliesTo": [
+        "ranged_weapon"
+       ]
+      },
+      {
+       "type": "ignore_cover",
+       "cover": "partial"
+      }
+     ]
+    }
+   }
+  ],
+  "reactions": [
+   {
+    "id": "react_stalker_evade",
+    "name": "Sylvan Blur (↺ -50% Damage)",
+    "cooldown": 2,
+    "trigger": "on_damaged",
+    "halveDamage": true,
+    "description": "Stalker Reaction (↺ • CD 2 turns): Dissolves into drifting leaves at the moment of impact, halving incoming damage!",
+    "prompted": true
+   }
+  ],
+  "abilities": [
+   {
+    "id": "stalker_venom_shot",
+    "name": "Neurotoxin Arrow (● Poison Target)",
+    "starterAbility": true,
+    "costType": "action",
+    "usesWeapon": true,
+    "bonusDamageDice": "1d4",
+    "saveStat": "fortitude",
+    "onFailCondition": {
+     "id": "poisoned",
+     "duration": 2
+    },
+    "vfxStyle": "arrow_shot",
+    "description": "Starter Active (● • CD 2 turns): Fires a sap-poisoned shaft (Weapon + 1d4) that inflicts Poisoned (Disadvantage on attacks) on Fortitude fail!",
+    "cooldown": 2
+   },
+   {
+    "id": "stalker_snare_shot",
+    "name": "Briar-Snare Shot (● Pin 0 Mov)",
+    "starterAbility": true,
+    "costType": "action",
+    "cooldown": 2,
+    "usesWeapon": true,
+    "bonusDamageDice": "1d6",
+    "saveStat": "reflex",
+    "onFailCondition": {
+     "id": "ensnared",
+     "duration": 1
+    },
+    "vfxStyle": "arrow_shot",
+    "description": "Starter Active (● • CD 2 turns): Launches a personal living-root snare arrow (Weapon + 1d6) that pins the enemy to the ground (0 Mov on Reflex fail)!"
+   },
+   {
+    "id": "stalker_prey_mark",
+    "name": "Stalker's Quarry Mark (▲ +1d6 & Expose)",
+    "starterAbility": false,
+    "costType": "bonus",
+    "cooldown": 2,
+    "range": 8,
+    "targetType": "enemy",
+    "applyCondition": {
+     "id": "hunters_mark",
+     "duration": 3
+    },
+    "vfxStyle": "buff_shadow",
+    "description": "Lv 3 Hunt (▲ • CD 2 turns • Range 8): Marks an enemy as your Quarry—adding +1d6 damage to every hit you land on them for 3 turns!",
+    "minLevel": 3
+   },
+   {
+    "id": "stalker_deadeye_piercer",
+    "name": "Deadeye Heart-Seeker (● Advantage Sniper)",
+    "starterAbility": false,
+    "minLevel": 3,
+    "costType": "action",
+    "cooldown": 2,
+    "usesWeapon": true,
+    "forceAdvantage": true,
+    "bonusDamageDice": "1d8",
+    "vfxStyle": "arrow_shot",
+    "description": "Lv 3 Marksmanship (● • CD 2 turns): Draws to the ear for a guaranteed-Advantage (2d20↑) shot dealing Weapon + 1d8 piercing damage!"
+   },
+   {
+    "id": "stalker_twin_fangs",
+    "name": "Twin Viper Arrows (● Double Shot)",
+    "starterAbility": false,
+    "minLevel": 5,
+    "costType": "action",
+    "cooldown": 3,
+    "usesWeapon": true,
+    "multiShot": 2,
+    "bonusDamageDice": "1d4",
+    "vfxStyle": "arrow_shot",
+    "description": "Lv 5 Archery (● • CD 3 turns): Looses 2 rapid venom-tipped arrows in a single Action (+1d4 bonus on each arrow)!"
+   },
+   {
+    "id": "stalker_hemlock_execution",
+    "name": "Black-Lotus Assassination (● Lethal Shot)",
+    "starterAbility": false,
+    "minLevel": 7,
+    "costType": "action",
+    "chargesPerArena": 1,
+    "usesWeapon": true,
+    "forceAdvantage": true,
+    "bonusDamageDice": "4d8",
+    "onHitCondition": {
+     "id": "poisoned",
+     "duration": 3
+    },
+    "vfxStyle": "arrow_shot",
+    "description": "Lv 7 Masterpiece (● • 1×/Battle): Fires a concentrated black-lotus arrow with Advantage for Weapon + 4d8 lethal damage!"
+   },
+   {
+    "id": "stalker_caltrop_pods",
+    "name": "Razor-Seed Volley (▲ Slow & Bleed)",
+    "starterAbility": false,
+    "minLevel": 99,
+    "costType": "bonus",
+    "cooldown": 3,
+    "range": 5,
+    "targetType": "enemy",
+    "defenseSave": "reflex",
+    "damageDice": "1d8",
+    "damageType": "piercing",
+    "halfOnSave": true,
+    "applyCondition": {
+     "id": "slowed",
+     "duration": 2
+    },
+    "secondaryApplyCondition": {
+     "id": "bleeding",
+     "duration": 2
+    },
+    "vfxStyle": "slash_bleed",
+    "description": "Lv 3 Snare (▲ • CD 3 turns • Range 5): Scatters thorn-caltrops under an enemy's feet (1d8 piercing; Reflex fail inflicts Slowed & Bleeding)!",
+    "treeUnlockOnly": true
+   },
+   {
+    "id": "stalker_canopy_step",
+    "name": "Shadow-Bough Slip (▲ Blink & Stealth)",
+    "starterAbility": false,
+    "minLevel": 99,
+    "costType": "bonus",
+    "cooldown": 3,
+    "range": 3,
+    "targetType": "empty",
+    "effect": {
+     "type": "teleport_and_hide"
+    },
+    "vfxStyle": "teleport",
+    "description": "Lv 5 Infiltration (▲ • CD 3 turns • Range 3): Slips 3 hexes into cover and immediately enters Stealth (Hidden—next shot gains Ambush +2d6)!",
+    "treeUnlockOnly": true
+   }
+  ],
+  "mechanic": {
+   "id": "stalker_ghost_trail",
+   "name": "Ghost Trail",
+   "description": "After you move 3 or more hexes in a turn you become Hidden until you attack. While Hidden, enemies cannot target you with ranged attacks from beyond 4 hexes.",
+   "hook": "on_move"
+  },
+  "slotUnlock": {
+   "raceSlot2Level": 4,
+   "classSlot3Level": 6
+  },
+  "talentTree": {
+   "branches": [
+    {
+     "id": "tree_stalker_venom",
+     "name": "Venom",
+     "description": "Botanical death: poisons that spread, bite and bloom.",
+     "nodes": [
+      {
+       "id": "tree_stalker_venom_1",
+       "name": "Caltrop Pods",
+       "level": 2,
+       "description": "Unlock Razor-Seed Volley: scatter thorn-caltrops (1d8 piercing; Reflex failure Slows & Bleeds).",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "stalker_caltrop_pods"
+       }
+      },
+      {
+       "id": "tree_stalker_venom_2",
+       "name": "Toxic Mastery",
+       "level": 3,
+       "description": "Poisoned enemies take 1d4 poison damage at the start of their turn.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "poisoned_enemies_take_1d4_per_turn"
+       }
+      },
+      {
+       "id": "tree_stalker_venom_3",
+       "name": "Deadeye",
+       "level": 4,
+       "description": "Unlock Deadeye Heart-Seeker: a guaranteed-Advantage shot for Weapon + 1d8 piercing.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "stalker_deadeye_piercer"
+       }
+      },
+      {
+       "id": "tree_stalker_venom_4",
+       "name": "Hemlock Mastery",
+       "level": 5,
+       "description": "Black-Lotus Assassination also Poisons every enemy adjacent to the target.",
+       "effect": {
+        "type": "ability_upgrade",
+        "abilityId": "stalker_hemlock_execution",
+        "poisonAdjacent": true
+       }
+      },
+      {
+       "id": "tree_stalker_venom_5",
+       "name": "Master Toxicologist",
+       "level": 6,
+       "description": "Your poisons ignore Poison resistance.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "poison_ignores_resistance"
+       }
+      },
+      {
+       "id": "tree_stalker_venom_6",
+       "name": "Plague Arrow",
+       "level": 7,
+       "description": "Once per arena, your next arrow Poisons all enemies within 2 hexes of the target.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "once_per_arena_poison_burst_2"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tree_stalker_hunter",
+     "name": "Hunter",
+     "description": "One quarry, no escape: steps, ghosts, marks and twin fangs.",
+     "nodes": [
+      {
+       "id": "tree_stalker_hunter_1",
+       "name": "Canopy Step",
+       "level": 2,
+       "description": "Unlock Shadow-Bough Slip: blink 3 hexes into cover and enter Stealth (Hidden).",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "stalker_canopy_step"
+       }
+      },
+      {
+       "id": "tree_stalker_hunter_2",
+       "name": "Ghost",
+       "level": 3,
+       "description": "After you move 3 or more hexes in a turn you become Hidden until you attack.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "become_hidden_after_moving_3"
+       }
+      },
+      {
+       "id": "tree_stalker_hunter_3",
+       "name": "Quarry Mark",
+       "level": 4,
+       "description": "Unlock Stalker's Quarry Mark: +1d6 damage on every hit you land on the marked enemy for 3 turns.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "stalker_prey_mark"
+       }
+      },
+      {
+       "id": "tree_stalker_hunter_4",
+       "name": "Twin Fangs",
+       "level": 5,
+       "description": "Unlock Twin Viper Arrows: loose 2 rapid venom-tipped arrows in a single action.",
+       "effect": {
+        "type": "ability_unlock",
+        "abilityId": "stalker_twin_fangs"
+       }
+      },
+      {
+       "id": "tree_stalker_hunter_5",
+       "name": "Quarry Mastery",
+       "level": 6,
+       "description": "Your marked Quarry cannot Hide or Disengage.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "quarry_cannot_hide_or_disengage"
+       }
+      },
+      {
+       "id": "tree_stalker_hunter_6",
+       "name": "Perfect Hunt",
+       "level": 7,
+       "description": "Your marked Quarry takes +1d8 damage from ALL allies' hits.",
+       "effect": {
+        "type": "new_rule",
+        "rule": "quarry_takes_plus_1d8_from_all_allies"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

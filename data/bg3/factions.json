@@ -1,0 +1,64 @@
+[
+  {
+    "id": "order",
+    "name": "The Order",
+    "tagline": "Discipline, Blackpowder Industry & Unyielding Law",
+    "color": "#38bdf8",
+    "emblemClass": "warrior",
+    "races": [
+      "human",
+      "dwarf",
+      "forged"
+    ],
+    "description": "An ironclad coalition of disciplined Humans, resource-hungry Dwarves, and awakened Forged constructs. The Order wins through TECHNOLOGY: blackpowder, clockwork turrets, modular gadgets and battlefield engineering — every problem has a device for it.",
+    "identity": "technology"
+  },
+  {
+    "id": "impure",
+    "name": "The Impure",
+    "tagline": "The Fallen Star, Mutation & Relentless Evolution",
+    "color": "#ef4444",
+    "emblemClass": "warlord",
+    "races": [
+      "orckin",
+      "beastkin",
+      "ghoulkin"
+    ],
+    "description": "Survivors of an ancient cataclysmic meteor strike that twisted land and flesh alike. Grey-skinned Orckin, feral Beastkin, and flesh-consuming Ghoulkin win through ADAPTATION: their bodies learn from every wound, every kill and every battlefield — mutation is their technology.",
+    "identity": "adaptation"
+  },
+  {
+    "id": "ascended",
+    "name": "The Ascended",
+    "tagline": "Arcane Mastery, Living Nature & Soul Transcendence",
+    "color": "#22c55e",
+    "emblemClass": "oracle",
+    "races": [
+      "elf",
+      "woodfolk",
+      "aetherborn"
+    ],
+    "description": "Spiritual orders who spurn crude machinery and view the Impure as carriers of an alien plague. Elves, sylvan Woodfolk, and winged Aetherborn win through FIELD CONTROL AND MOVEMENT: they bend the ground itself, blink across the board, swap places and decide where every fight happens.",
+    "identity": "field control and movement"
+  },
+  {
+    "id": "mercenaries",
+    "name": "Mercenaries",
+    "tagline": "Random Cross-Faction Trio • Instant Deployment!",
+    "color": "#facc15",
+    "emblemClass": "scout",
+    "isRandomMercenary": true,
+    "races": [
+      "human",
+      "dwarf",
+      "forged",
+      "orckin",
+      "beastkin",
+      "ghoulkin",
+      "elf",
+      "woodfolk",
+      "aetherborn"
+    ],
+    "description": "Outcasts, fortune-hunters, and pragmatists from any Faction, Race, and Class bound by coin or survival. Generates a random party of 3 Mercenaries and launches straight into Battle 1! No gear upgrades — progression is the class talent tree."
+  }
+]

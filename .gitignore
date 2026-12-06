@@ -1,0 +1,28 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Archives and backups (never commit zips of the project)
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.bak
+*.orig
+*.tmp
+
+# Test harnesses and scratch scripts kept outside the game
+*_test.js
+*_test.html
+test_*.js
+harness*.js
+
+# Logs
+*.log

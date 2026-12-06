@@ -1,0 +1,151 @@
+CHRONICLES v3 — STANDEE TRANSPARENCY CHECK
+Method: corner pixels must have alpha 0; subject center must be opaque (opaque fraction > 5% in the central quarter of the subject bbox; a single center pixel can fall in a gap between legs/arms, so a region test is used).
+All standees are PNG with an alpha channel. Background removal method used for
+v2 standees (inherited): flood-fill from corners + luminance/chroma-key of the
+near-black background with 1-2px feathered edge cleanup, saved as RGBA PNG.
+Re-audit on 2026-12-05 found every standee already alpha-transparent; no
+re-keying was needed (re-keying dark artwork would risk eroding shadows).
+
+standees/arcanista.png                                  mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/atirador_cinzas.png                            mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/bg_aranha_caverna.png                          mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/bg_berserker_colinas.png                       mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/bg_boss_rei_feiticeiro.png                     mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/bg_corvo_agouro.png                            mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/bg_goblin.png                                  mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/bg_harad_archer.png                            mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/bg_healer.png                                  mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/bg_mastim_guerra.png                           mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/bg_miniboss_castelao.png                       mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/bg_stygian.png                                 mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/bg_troll.png                                   mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/bg_urso.png                                    mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/bg_uruk.png                                    mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/bg_warg.png                                    mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/boss_arconte.png                               mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/colosso_pedra.png                              mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/combatente.png                                 mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/en_ascended_zealot.png                         mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/en_boss_fallen_star.png                        mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/en_crater_brute.png                            mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/en_ghoul_scavenger.png                         mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/en_order_fusilier.png                          mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/en_rogue_automaton.png                         mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/espectro_silvestre.png                         mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/executor_eclipse.png                           mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/forjado_alt.png                                mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/guardiao_solar.png                             mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/juramentado.png                                mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/miniboss_carrasco.png                          mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/patrulheiro.png                                mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_aetherborn_alchemist.png                    mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_aetherborn_barbarian.png                    mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_aetherborn_paladin.png                      mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_aetherborn_ritualist.png                    mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_aetherborn_scout.png                        mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_aetherborn_warrior.png                      mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_anao_barbaro.png                            mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_anao_batedor.png                            mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_anao_bruxo.png                              mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_anao_capitao.png                            mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_anao_combatente.png                         mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_anao_senhor_conhecimento.png                mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_beastkin_alchemist.png                      mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_beastkin_barbarian.png                      mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_beastkin_druid.png                          mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_beastkin_ritualist.png                      mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_beastkin_scout.png                          mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_beastkin_warrior.png                        mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_dwarf_alchemist.png                         mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_dwarf_barbarian.png                         mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_dwarf_deepdelver.png                        mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_dwarf_ritualist.png                         mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_dwarf_scout.png                             mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_dwarf_warrior.png                           mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_elf_alchemist.png                           mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_elf_barbarian.png                           mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_elf_oracle.png                              mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_elf_ritualist.png                           mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_elf_scout.png                               mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_elf_warrior.png                             mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_elfo_barbaro.png                            mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_elfo_batedor.png                            mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_elfo_bruxo.png                              mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_elfo_capitao.png                            mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_elfo_combatente.png                         mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_elfo_senhor_conhecimento.png                mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_forged_alchemist.png                        mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_forged_barbarian.png                        mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_forged_ritualist.png                        mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_forged_scout.png                            mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_forged_sparkbearer.png                      mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_forged_warrior.png                          mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_ghoulkin_alchemist.png                      mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_ghoulkin_barbarian.png                      mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_ghoulkin_fleshweaver.png                    mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_ghoulkin_ritualist.png                      mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_ghoulkin_scout.png                          mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_ghoulkin_warrior.png                        mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_human_alchemist.png                         mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_human_barbarian.png                         mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_human_battle_engineer.png                   mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_human_ritualist.png                         mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_human_scout.png                             mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_human_warrior.png                           mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_humano_barbaro.png                          mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_humano_batedor.png                          mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_humano_bruxo.png                            mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_humano_capitao.png                          mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_humano_combatente.png                       mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_humano_senhor_conhecimento.png              mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_orckin_alchemist.png                        mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_orckin_barbarian.png                        mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_orckin_ritualist.png                        mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_orckin_scout.png                            mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_orckin_warlord.png                          mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_orckin_warrior.png                          mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_orconoide_barbaro.png                       mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_orconoide_batedor.png                       mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_orconoide_bruxo.png                         mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_orconoide_capitao.png                       mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_orconoide_combatente.png                    mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_orconoide_senhor_conhecimento.png           mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_povo_bestial_barbaro.png                    mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_povo_bestial_batedor.png                    mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_povo_bestial_bruxo.png                      mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_povo_bestial_capitao.png                    mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_povo_bestial_combatente.png                 mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_povo_bestial_senhor_conhecimento.png        mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_woodfolk_alchemist.png                      mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_woodfolk_barbarian.png                      mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_woodfolk_ritualist.png                      mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_woodfolk_scout.png                          mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_woodfolk_stalker.png                        mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/rc_woodfolk_warrior.png                        mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/saqueador_ferro.png                            mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/summon_turret.png                              mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/tecelao_mental.png                             mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/terrador_alt.png                               mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+standees/xama.png                                       mode_alpha=True  corner_alpha=[0, 0, 0, 0] center_alpha=255 PASS
+
+TOTAL STANDEES: 121
+TRANSPARENT (PASS): 121
+FAILED: 0
+
+FILE EXISTENCE CHECK (referenced art)
+race portraits            84 files
+enemy portraits           6 files
+enemy portraits (bg)      15 files
+icons                     144 files
+maps                      9 files
+map props                 12 files
+
+race portraits: 9/9 present
+class standees: 9/9 present
+enemy standees: 12/12 present
+enemy portraits: 12/12 present
+maps: 9/9 present
+rune icons: 24/24 present
+class ability icons: 9/9 present
+
+OVERALL: ALL CHECKS PASSED

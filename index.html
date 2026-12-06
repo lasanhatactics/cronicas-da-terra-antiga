@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronicles of the Arena — Hex Tactical Roguelike</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ==================== SCREEN 0: MAIN MENU ==================== -->
+  <section id="main-menu-screen" class="screen active">
+    <div class="main-menu-card ornate-window ornate-corners">
+      <div class="main-menu-header">
+        <div id="menu-crest" class="menu-crest"></div>
+        <h1>CHRONICLES OF THE ANCIENT LAND</h1>
+        <p class="menu-subtitle">Low-Magic Hex Tactical RPG • Caves, Forests &amp; Hills</p>
+      </div>
+
+      <div class="rpg-divider">Game Modes</div>
+
+      <div class="main-menu-buttons">
+        <button id="btn-menu-normal" class="menu-option-btn primary" type="button">
+          <div class="menu-opt-title">⚔️ Normal Game <span class="menu-tag">Low-Magic • Tactical</span></div>
+          <div class="menu-opt-desc">9 Races (Human, Dwarf, Forged, Orckin, Beastkin, Ghoulkin, Elf, Woodfolk, Aetherborn) &amp; 9 Classes • ● Action + ▲ Bonus + ↺ Reaction • Level Progression</div>
+        </button>
+
+        <button id="btn-menu-arena" class="menu-option-btn decorative" type="button" title="Mode reserved for future expansion">
+          <div class="menu-opt-title">🏟️ Arena <span class="menu-tag soon">Coming Soon</span></div>
+          <div class="menu-opt-desc">Dedicated Arena mode (reserved for future implementation)</div>
+        </button>
+
+        <button id="btn-menu-quit" class="menu-option-btn quit" type="button">
+          <div class="menu-opt-title">🚪 QUIT</div>
+          <div class="menu-opt-desc">Quit and exit the game</div>
+        </button>
+      </div>
+
+      <div class="rpg-divider">Guides</div>
+      <div class="main-menu-buttons">
+        <a href="MANUAL.md" target="_blank" rel="noopener" class="menu-option-btn" type="button" style="text-decoration:none">
+          <div class="menu-opt-title">📖 Mechanics Manual</div>
+          <div class="menu-opt-desc">Factions, races &amp; classes, fixed modifiers, talents, and the full equipment guide (opens in a new tab)</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EXIT SCREEN ==================== -->
+  <section id="quit-screen" class="screen">
+    <div class="main-menu-card ornate-window ornate-corners" style="text-align:center;max-width:460px">
+      <h2 style="color:var(--gold-bright);font-size:1.5rem">Session Ended</h2>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin:12px 0 18px">
+        You left the Arena. You can safely close this tab or return to the Main Menu.
+      </p>
+      <button id="btn-reopen-menu" class="btn btn-primary" style="align-self:center">Back to Main Menu</button>
+    </div>
+  </section>
+
+  <!-- ==================== FACTION SELECTION ==================== -->
+  <section id="faction-screen" class="screen">
+    <header class="top-header ornate-window ornate-corners">
+      <div class="brand-title">
+        <button id="btn-back-to-menu" class="btn" style="padding:7px 12px;font-size:0.8rem" title="Back to Main Menu">⬅ Menu</button>
+        <div>
+          <h1>Choose Your Faction</h1>
+          <p id="faction-subtitle">Choose a faction to begin your run. Each faction has 3 races and 2 faction classes, plus 3 standard classes shared by all factions.</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="MANUAL.md" target="_blank" rel="noopener" class="btn" title="Open the Mechanics Manual">📖 Manual</a>
+      </div>
+    </header>
+
+    <div id="faction-grid" class="faction-grid"></div>
+  </section>
+
+  <!-- ==================== SCREEN 1: PARTY BUILDING (3 HEROES) ==================== -->
+  <section id="party-screen" class="screen">
+    <header class="top-header ornate-window ornate-corners">
+      <div class="brand-title">
+        <button id="btn-back-main-menu" class="btn" style="padding:7px 12px;font-size:0.8rem" title="Back to Main Menu">⬅ Menu</button>
+        <div id="brand-crest"></div>
+        <div>
+          <h1 id="party-header-title">Chronicles of the Arena — Hex Tactics</h1>
+          <p id="party-header-subtitle">Build your trio • 3 Actions per turn • Dice + Modifiers (XdY+Mod) • 10 Shadow Arenas</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="meta-progress-label" style="font-size:0.78rem;color:var(--text-muted)"></span>
+        <button id="btn-back-to-faction" class="btn" title="Change faction">⬅ Faction</button>
+        <a href="MANUAL.md" target="_blank" rel="noopener" class="btn" title="Open the Mechanics Manual">📖 Manual</a>
+        <button id="btn-toggle-sfx-party" class="btn" title="Toggle sound effects">🔊 Sound: On</button>
+        <button id="btn-toggle-music-party" class="btn" title="Toggle music">🎵 Music: On</button>
+        <button id="btn-toggle-unit-style-party" class="btn" title="Toggle the visual style of units on the board"></button>
+        <button id="btn-toggle-sandbox" class="btn" title="Unlock all options">🔓 Unlock All</button>
+      </div>
+    </header>
+
+    <div id="party-grid" class="party-grid"></div>
+
+    <footer class="party-footer ornate-window">
+      <div id="party-footer-hint" style="font-size:0.82rem;color:var(--text-muted)">
+        💡 Hover any <strong>Skill, Item or Condition icon</strong> to inspect its data and rules!
+      </div>
+      <button id="btn-start-run" class="btn btn-primary">Enter Arena 1 ⚔️</button>
+    </footer>
+  </section>
+
+  <!-- ==================== SCREEN 2: HEX COMBAT ARENA ==================== -->
+  <section id="arena-screen" class="screen">
+    <div class="initiative-bar ornate-window">
+      <div class="arena-badge">
+        <strong id="arena-title">Arena 1/10</strong>
+        <span id="arena-subtitle">Round 1</span>
+      </div>
+      <div id="turn-track" class="turn-track"></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="btn-toggle-sfx-arena" class="btn" style="font-size:0.76rem;padding:6px 11px">🔊 Sound</button>
+        <button id="btn-toggle-music-arena" class="btn" style="font-size:0.76rem;padding:6px 11px" title="Toggle music">🎵 Music</button>
+        <button id="btn-toggle-unit-style-arena" class="btn" style="font-size:0.76rem;padding:6px 11px"></button>
+        <button id="btn-retreat-run" class="btn" style="font-size:0.76rem;padding:6px 11px">Retreat</button>
+      </div>
+    </div>
+
+    <div class="arena-main">
+      <!-- Ornate Left Panel: Active Unit -->
+      <aside id="left-unit-panel" class="side-panel ornate-window ornate-corners"></aside>
+
+      <!-- Center: Illustrated Hex Board -->
+      <main class="canvas-wrap">
+        <canvas id="board-canvas"></canvas>
+        <div id="board-hint-banner" class="board-hint-banner">Prepare for battle!</div>
+      </main>
+
+      <!-- Ornate Right Panel: Targets & Log -->
+      <aside class="side-panel right ornate-window ornate-corners">
+        <div class="rpg-divider">Targets &amp; Odds</div>
+        <div id="target-inspector" style="min-height:110px;background:rgba(12,10,20,0.72);border:1px solid rgba(234,179,8,0.24);border-radius:8px;padding:9px"></div>
+        <div class="rpg-divider">Dice Chronicles</div>
+        <div id="combat-log" class="combat-log"></div>
+      </aside>
+    </div>
+
+    <!-- Bottom Tactical Bar -->
+    <footer class="action-bar ornate-window">
+      <div class="mmo-hud-dock ornate-corners">
+        <div id="resource-cluster-wrap" class="ap-cluster">
+          <span style="font-size:0.66rem;color:var(--gold-bright);text-transform:uppercase;font-weight:800;letter-spacing:0.6px">Actions</span>
+          <div id="ap-diamonds" class="ap-diamonds"></div>
+        </div>
+        <div id="skills-row" class="skills-row"></div>
+        <div style="padding-left:12px;border-left:1px solid rgba(234,179,8,0.3)">
+          <button id="btn-end-turn" class="btn btn-primary" style="padding:11px 18px;font-size:0.88rem;white-space:nowrap">
+            End Turn<br><span style="font-size:0.68rem;opacity:0.85">[Space]</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ==================== ORNATE MODAL: LEVEL UP & SKILLS ==================== -->
+  <div id="reaction-modal" class="modal-backdrop">
+    <div id="reaction-modal-body" class="modal-card ornate-window ornate-corners" style="max-width:520px"></div>
+  </div>
+
+  <div id="choice-modal" class="modal-backdrop">
+    <div id="choice-modal-body" class="modal-card ornate-window ornate-corners" style="max-width:520px"></div>
+  </div>
+
+  <div id="reward-modal" class="modal-backdrop">
+    <div id="reward-modal-body" class="modal-card ornate-window ornate-corners"></div>
+  </div>
+
+  <!-- Rich Floating Tooltip -->
+  <div id="equip-compare-tooltip"></div>
+
+  <!-- Data and Modules (Normal Game Low-Magic) -->
+  <script defer src="data/data_bundle.js"></script>
+  <script defer src="src/audio/sfx.js"></script>
+  <script defer src="src/core/hex.js"></script>
+  <script defer src="src/core/bg3Combat.js"></script>
+  <script defer src="src/ui/icons.js"></script>
+  <script defer src="src/render/boardRenderer.js"></script>
+  <script defer src="src/ui/app.js"></script>
+</body>
+</html>

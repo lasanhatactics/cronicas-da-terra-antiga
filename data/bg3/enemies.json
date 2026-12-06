@@ -1,0 +1,1132 @@
+[
+ {
+  "id": "briar_warg",
+  "name": "Mutated Crater-Warg",
+  "role": "skirmisher",
+  "minArena": 1,
+  "maxArena": 10,
+  "portrait": "assets/portraits/bg_warg.jpg",
+  "standee": "assets/standees/bg_warg.png",
+  "color": "#f97316",
+  "baseHp": 20,
+  "hpPerLevel": 3,
+  "ac": 14,
+  "speed": 6,
+  "attackBonus": 3,
+  "powerBonus": 1,
+  "saveDC": 13,
+  "saveAdvantages": [
+   "reflex"
+  ],
+  "resistTypes": [
+   "cold"
+  ],
+  "range": 1,
+  "damageDice": "1d6",
+  "vfxStyle": "slash_bleed",
+  "passives": [],
+  "reactions": [
+   {
+    "id": "react_warg_snarl",
+    "name": "Lupine Sidestep (↺ Disadvantage)",
+    "cooldown": 2,
+    "trigger": "on_attacked",
+    "imposeDisadvantage": true,
+    "description": "Warg Reaction (↺ • CD 2 turns): Snarls and darts low, imposing Disadvantage on the attacker!"
+   }
+  ],
+  "abilities": [
+   {
+    "id": "en_warg_tendon_bite",
+    "name": "Tendon-Snap Jaws (● Knockdown)",
+    "costType": "action",
+    "cooldown": 2,
+    "usesWeapon": true,
+    "bonusDamageDice": "1d4",
+    "saveStat": "fortitude",
+    "onFailCondition": {
+     "id": "prone",
+     "duration": 1
+    },
+    "vfxStyle": "slash_bleed",
+    "description": "Bite (+1d4) — target makes a Fortitude save or is knocked Prone for 1 turn. Cooldown 2."
+   },
+   {
+    "id": "en_warg_hamstring",
+    "name": "Hamstring Snap (● Slow)",
+    "costType": "action",
+    "cooldown": 2,
+    "usesWeapon": true,
+    "bonusDamageDice": "1d4",
+    "saveStat": "fortitude",
+    "onFailCondition": {
+     "id": "slowed",
+     "duration": 2
+    },
+    "vfxStyle": "slash_bleed",
+    "description": "Snaps at the tendons (Weapon + 1d4; Fortitude failure Slows the target for 2 turns)!"
+   }
+  ],
+  "enemyFaction": {
+   "id": "natural_beasts",
+   "name": "Natural Beasts",
+   "mechanic": {
+    "id": "natural_beasts_pack_hunt",
+    "name": "Pack Hunt",
+    "description": "They hunt as one: attacks against a hero adjacent to another Natural Beast roll with Advantage, and after moving 4 or more hexes in a turn their next attack deals +1d4 damage.",
+    "hook": "on_attack"
+   }
+  },
+  "encounterRole": "front"
+ },
+ {
+  "id": "cavern_spider",
+  "name": "Deep-Vein Giant Spider",
+  "role": "skirmisher",
+  "minArena": 1,
+  "maxArena": 9,
+  "portrait": "assets/portraits/bg_aranha_caverna.jpg",
+  "standee": "assets/standees/bg_aranha_caverna.png",
+  "color": "#10b981",
+  "baseHp": 19,
+  "hpPerLevel": 3,
+  "ac": 14,
+  "speed": 6,
+  "attackBonus": 3,
+  "powerBonus": 1,
+  "saveDC": 13,
+  "ignoreDifficultTerrain": true,
+  "saveAdvantages": [
+   "reflex"
+  ],
+  "resistTypes": [
+   "poison"
+  ],
+  "range": 1,
+  "damageDice": "1d6",
+  "vfxStyle": "slash_bleed",
+  "passives": [
+   {
+    "name": "Cavern Stalker (Ignores Terrain & Poison Resist)",
+    "description": "Skittering chitin legs ignore all Difficult Terrain and take -50% Poison damage."
+   }
+  ],
+  "reactions": [],
+  "abilities": [
+   {
+    "id": "en_spider_web",
+    "name": "Spit Binding Silk (● Range 5 • Ensnare)",
+    "costType": "action",
+    "cooldown": 3,
+    "range": 5,
+    "targetType": "enemy",
+    "defenseSave": "reflex",
+    "damageDice": "1d6",
+    "damageType": "poison",
+    "halfOnSave": true,
+    "applyCondition": {
+     "id": "ensnared",
+     "duration": 1
+    },
+    "vfxStyle": "arcane_bolt",
+    "description": "Spit binding silk at range 5 (1d6 poison, Reflex save for half) — Ensnares the target for 1 turn. Cooldown 3."
+   },
+   {
+    "id": "en_spider_venom_bite",
+    "name": "Paralytic Fang (● Poison)",
+    "costType": "action",
+    "cooldown": 2,
+    "usesWeapon": true,
+    "bonusDamageDice": "1d6",
+    "saveStat": "fortitude",
+    "onFailCondition": {
+     "id": "poisoned",
+     "duration": 2
+    },
+    "vfxStyle": "slash_bleed",
+    "description": "Venomous bite (+1d6) — target makes a Fortitude save or is Poisoned for 2 turns. Cooldown 2."
+   }
+  ],
+  "enemyFaction": {
+   "id": "natural_beasts",
+   "name": "Natural Beasts",
+   "mechanic": {
+    "id": "natural_beasts_pack_hunt",
+    "name": "Pack Hunt",
+    "description": "They hunt as one: attacks against a hero adjacent to another Natural Beast roll with Advantage, and after moving 4 or more hexes in a turn their next attack deals +1d4 damage.",
+    "hook": "on_attack"
+   }
+  },
+  "encounterRole": "front"
+ },
+ {
+  "id": "ghoul_scavenger",
+  "name": "Feral Ghoul Scavenger",
+  "role": "minion",
+  "minArena": 1,
+  "maxArena": 10,
+  "portrait": "assets/portraits/en_ghoul_scavenger.jpg",
+  "standee": "assets/standees/en_ghoul_scavenger.png",
+  "color": "#a855f7",
+  "baseHp": 16,
+  "hpPerLevel": 3,
+  "ac": 13,
+  "speed": 6,
+  "attackBonus": 3,
+  "powerBonus": 1,
+  "saveDC": 12,
+  "sneakAttack": true,
+  "saveAdvantages": [
+   "fortitude"
+  ],
+  "resistTypes": [
+   "shadow",
+   "poison"
+  ],
+  "range": 1,
+  "damageDice": "1d6",
+  "vfxStyle": "slash_bleed",
+  "passives": [
+   {
+    "name": "Carrion Pack Hunger (+1d6 Flank & Blood Leech)",
+    "description": "Deals +1d6 bonus damage when flanking a hero, heals +2 HP on Bleeding hits, and resists 50% Shadow & Poison!",
+    "effect": {
+     "type": "compound",
+     "effects": [
+      {
+       "type": "bonus_damage_vs_flanked",
+       "dice": "1d6"
+      },
+      {
+       "type": "leech_on_hit_vs_condition",
+       "healFlat": 2,
+       "conditions": [
+        "bleeding"
+       ]
+      },
+      {
+       "type": "stat_modifiers",
+       "resistTypes": [
+        "shadow",
+        "poison"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "reactions": [
+   {
+    "id": "react_ghoul_lurch",
+    "name": "Spasmodic Lurch (↺ -50% Damage)",
+    "cooldown": 3,
+    "trigger": "on_damaged",
+    "halveDamage": true,
+    "description": "Ghoul Reaction (↺ • CD 3 turns): Twists unnaturally to halve incoming damage!"
+   }
+  ],
+  "abilities": [
+   {
+    "id": "en_ghoul_rend",
+    "name": "Infected Claw Rend (● Bleed)",
+    "costType": "action",
+    "cooldown": 2,
+    "usesWeapon": true,
+    "bonusDamageDice": "1d4",
+    "saveStat": "fortitude",
+    "onFailCondition": {
+     "id": "bleeding",
+     "duration": 2
+    },
+    "vfxStyle": "slash_bleed",
+    "description": "Infected claws (+1d4) — target makes a Fortitude save or Bleeds for 2 turns. Cooldown 2."
+   },
+   {
+    "id": "en_ghoul_scurry",
+    "name": "Starving Crawl (▲ Disengage +2 Mov)",
+    "costType": "bonus",
+    "cooldown": 2,
+    "onlyWhenThreatened": true,
+    "targetType": "self",
+    "effect": {
+     "type": "cunning_dash_disengage"
+    },
+    "vfxStyle": "buff_shadow",
+    "description": "Disengage without provoking Opportunity Attacks and gain +2 hexes of movement. Cooldown 2."
+   }
+  ],
+  "enemyFaction": {
+   "id": "undead",
+   "name": "Undead",
+   "mechanic": {
+    "id": "undead_deathless_hunger",
+    "name": "Deathless Hunger",
+    "description": "They do not stay down: the first time each arena an Undead enemy is reduced to 0 HP, it rises again at half HP. Only radiant or fire damage dealt as the killing blow keeps it down.",
+    "hook": "on_drop_to_zero",
+    "preventedByDamageTypes": [
+     "radiant",
+     "fire"
+    ]
+   }
+  },
+  "encounterRole": "front"
+ },
+ {
+  "id": "order_fusilier",
+  "name": "Order Flintlock Fusilier",
+  "role": "ranged",
+  "minArena": 1,
+  "maxArena": 10,
+  "portrait": "assets/portraits/en_order_fusilier.jpg",
+  "standee": "assets/standees/en_order_fusilier.png",
+  "color": "#38bdf8",
+  "baseHp": 18,
+  "hpPerLevel": 3,
+  "ac": 14,
+  "speed": 5,
+  "attackBonus": 3,
+  "powerBonus": 1,
+  "saveDC": 13,
+  "saveAdvantages": [
+   "will"
+  ],
+  "resistTypes": [],
+  "range": 7,
+  "ranged": true,
+  "damageDice": "1d6",
+  "vfxStyle": "arrow_shot",
+  "passives": [
+   {
+    "name": "Regimental Volley Discipline (Long-Range Marksman)",
+    "description": "Trained marksman of The Order: fires accurate blackpowder lead slugs from 7 hexes away!"
+   }
+  ],
+  "reactions": [
+   {
+    "id": "react_fusilier_bayonet",
+    "name": "Bayonet Guard (↺ +3 AC)",
+    "cooldown": 2,
+    "trigger": "on_hit_by_attack",
+    "acBonus": 3,
+    "description": "Fusilier Reaction (↺ • CD 2 turns): Parries with steel rifle barrel (+3 AC)!"
+   }
+  ],
+  "abilities": [
+   {
+    "id": "en_fusilier_piercer",
+    "name": "Rifled Armor-Breaker Shot (● Sunder -2 AC)",
+    "costType": "action",
+    "cooldown": 2,
+    "usesWeapon": true,
+    "bonusDamageDice": "1d4",
+    "saveStat": "fortitude",
+    "onFailCondition": {
+     "id": "sundered",
+     "duration": 2
+    },
+    "vfxStyle": "arrow_shot",
+    "description": "Armor-breaking shot (+1d4) — target makes a Fortitude save or is Sundered (-2 AC) for 2 turns. Cooldown 2."
+   },
+   {
+    "id": "en_fusilier_step",
+    "name": "Tactical Backstep (▲ Disengage)",
+    "costType": "bonus",
+    "cooldown": 2,
+    "onlyWhenThreatened": true,
+    "targetType": "self",
+    "effect": {
+     "type": "cunning_dash_disengage"
+    },
+    "vfxStyle": "buff_gold",
+    "description": "Disengage without provoking Opportunity Attacks. Cooldown 2."
+   }
+  ],
+  "enemyFaction": {
+   "id": "order_bandits",
+   "name": "Order Bandits",
+   "mechanic": {
+    "id": "order_bandits_salvage_discipline",
+    "name": "Salvage Discipline",
+    "description": "Order deserters fight in formation: they gain +1 Attack while adjacent to another Order Bandit, and when one is slain the survivor immediately moves up to 3 hexes for free.",
+    "hook": "formation"
+   }
+  },
+  "encounterRole": "archer"
+ },
+ {
+  "id": "sylvan_ambusher",
+  "name": "Ascended Thorn-Archer",
+  "role": "ranged",
+  "minArena": 1,
+  "maxArena": 10,
+  "portrait": "assets/portraits/bg_harad_archer.jpg",
+  "standee": "assets/standees/bg_harad_archer.png",
+  "color": "#22c55e",
+  "baseHp": 17,
+  "hpPerLevel": 3,
+  "ac": 14,
+  "speed": 5,
+  "attackBonus": 3,
+  "powerBonus": 1,
+  "saveDC": 13,
+  "ignoreDifficultTerrain": true,
+  "saveAdvantages": [
+   "reflex"
+  ],
+  "resistTypes": [
+   "poison"
+  ],
+  "range": 7,
+  "ranged": true,
+  "damageDice": "1d6",
+  "vfxStyle": "arrow_shot",
+  "passives": [
+   {
+    "name": "Sylvan Poisoner (No Fire Spam — Venom & Snares)",
+    "description": "Uses botanical toxins and briar-arrows to pin intruders who trespass in Ascended groves. It fights from the brush: while standing in bush or rubble it gains +2 AC (Brush Cover).",
+    "effect": {
+     "type": "compound",
+     "effects": [
+      {
+       "type": "stat_modifiers",
+       "brushCoverAC": 2
+      }
+     ]
+    }
+   }
+  ],
+  "reactions": [],
+  "abilities": [
+   {
+    "id": "en_sylvan_poison_arrow",
+    "name": "Hemlock Shaft (● Poison)",
+    "costType": "action",
+    "cooldown": 2,
+    "usesWeapon": true,
+    "bonusDamageDice": "1d4",
+    "saveStat": "fortitude",
+    "onFailCondition": {
+     "id": "poisoned",
+     "duration": 2
+    },
+    "vfxStyle": "arrow_shot",
+    "description": "Poisoned arrow (+1d4) — target makes a Fortitude save or is Poisoned for 2 turns. Cooldown 2."
+   },
+   {
+    "id": "en_sylvan_pin_arrow",
+    "name": "Root-Bind Arrow (● Slow)",
+    "costType": "action",
+    "cooldown": 3,
+    "usesWeapon": true,
+    "bonusDamageDice": "1d4",
+    "saveStat": "reflex",
+    "onFailCondition": {
+     "id": "slowed",
+     "duration": 2
+    },
+    "vfxStyle": "arrow_shot",
+    "description": "Root-binding arrow (+1d4) — target makes a Reflex save or is Slowed for 2 turns. Cooldown 3."
+   }
+  ],
+  "enemyFaction": {
+   "id": "ascended_extremists",
+   "name": "Ascended Extremists",
+   "mechanic": {
+    "id": "ascended_extremists_purifying_light",
+    "name": "Purifying Light",
+    "description": "Their strikes mark the unworthy: heroes they damage become Illuminated, take +1d4 damage from Ascended Extremists, and cannot benefit from Stealth while Illuminated.",
+    "hook": "on_hit"
+   }
+  },
+  "encounterRole": "archer"
+ },
+ {
+  "id": "blight_shaman",
+  "name": "Impure Blight-Caller",
+  "role": "caster",
+  "minArena": 2,
+  "maxArena": 10,
+  "portrait": "assets/portraits/bg_healer.jpg",
+  "standee": "assets/standees/bg_healer.png",
+  "color": "#c084fc",
+  "baseHp": 18,
+  "hpPerLevel": 3,
+  "ac": 13,
+  "speed": 5,
+  "attackBonus": 3,
+  "powerBonus": 1,
+  "saveDC": 13,
+  "saveAdvantages": [
+   "will"
+  ],
+  "resistTypes": [
+   "shadow",
+   "acid"
+  ],
+  "range": 6,
+  "ranged": true,
+  "damageDice": "1d6",
+  "vfxStyle": "aoe_void",
+  "passives": [
+   {
+    "name": "Mutagenic Rite-Weaver",
+    "description": "Mends wounded Impure warriors with mutated spores and curses heroes from the backline."
+   }
+  ],
+  "reactions": [],
+  "abilities": [
+   {
+    "id": "en_shaman_mend",
+    "name": "Mutagenic Flesh-Knit (▲ Ally Heal)",
+    "costType": "bonus",
+    "cooldown": 2,
+    "range": 5,
+    "targetType": "ally_or_self",
+    "effect": {
+     "type": "heal",
+     "healDice": "1d6",
+     "addSpellMod": true
+    },
+    "vfxStyle": "heal_water",
+    "description": "Heal an ally within 5 hexes for 1d6 + spell modifier. Cooldown 2."
+   },
+   {
+    "id": "en_shaman_curse",
+    "name": "Meteor-Blight Bolt (● Slow)",
+    "costType": "action",
+    "cooldown": 2,
+    "range": 6,
+    "targetType": "enemy",
+    "defenseSave": "will",
+    "damageDice": "2d6",
+    "damageType": "shadow",
+    "halfOnSave": true,
+    "applyCondition": {
+     "id": "slowed",
+     "duration": 2
+    },
+    "vfxStyle": "aoe_void",
+    "description": "Bolt of meteor-blight at range 6 (2d6 shadow, Will save for half) — Slows the target for 2 turns. Cooldown 2."
+   }
+  ],
+  "enemyFaction": {
+   "id": "wild_impure",
+   "name": "Wild Impure",
+   "mechanic": {
+    "id": "wild_impure_feral_adaptation",
+    "name": "Feral Adaptation",
+    "description": "When a Wild Impure ally falls, the survivors adapt on the spot: each gains +1 damage and heals 4 HP. The pack only gets hungrier.",
+    "hook": "on_ally_death"
+   }
+  },
+  "encounterRole": "healer"
+ },
+ {
+  "id": "crater_brute",
+  "name": "Meteor Crater Brute",
+  "role": "brute",
+  "minArena": 2,
+  "maxArena": 10,
+  "portrait": "assets/portraits/en_crater_brute.jpg",
+  "standee": "assets/standees/en_crater_brute.png",
+  "color": "#a855f7",
+  "baseHp": 30,
+  "hpPerLevel": 4,
+  "ac": 15,
+  "speed": 5,
+  "attackBonus": 4,
+  "powerBonus": 2,
+  "saveDC": 14,
+  "damageReduction": 0,
+  "knockbackImmune": true,
+  "saveAdvantages": [
+   "fortitude"
+  ],
+  "resistTypes": [
+   "arcane"
+  ],
+  "range": 1,
+  "damageDice": "1d8",
+  "vfxStyle": "smash",
+  "passives": [
+   {
+    "name": "Crystal-Mutated Behemoth (DR 1 & Unmovable)",
+    "description": "Towering giant fused with purple meteor shards: DR 1 and cannot be pushed or knocked Prone!"
+   }
+  ],
+  "reactions": [
+   {
+    "id": "react_brute_counter",
+    "name": "Furious Backhand (↺ Counter-Attack)",
+    "cooldown": 2,
+    "trigger": "on_damaged_melee",
+    "counterAttack": true,
+    "description": "Brute Reaction (↺ • CD 2 turns): Swings back immediately against an adjacent melee attacker!"
+   }
+  ],
+  "abilities": [
+   {
+    "id": "en_brute_boulder",
+    "name": "Hurl Meteoric Boulder (● Range 5 • Knockdown)",
+    "costType": "action",
+    "cooldown": 3,
+    "range": 5,
+    "targetType": "enemy",
+    "defenseSave": "reflex",
+    "damageDice": "2d8",
+    "damageType": "bludgeoning",
+    "halfOnSave": true,
+    "applyCondition": {
+     "id": "prone",
+     "duration": 1
+    },
+    "vfxStyle": "smash",
+    "description": "Hurl a meteoric boulder at range 5 (2d8 bludgeoning) — target makes a Reflex save or is knocked Prone for 1 turn. Cooldown 3."
+   },
+   {
+    "id": "en_brute_club",
+    "name": "Shard-Club Pulverize (● Heavy Hit)",
+    "costType": "action",
+    "cooldown": 2,
+    "usesWeapon": true,
+    "bonusDamageDice": "1d6",
+    "vfxStyle": "smash",
+    "description": "Heavy club strike (+1d6). Cooldown 2."
+   }
+  ],
+  "enemyFaction": {
+   "id": "unnatural_beasts",
+   "name": "Unnatural Beasts",
+   "mechanic": {
+    "id": "unnatural_beasts_meteor_corruption",
+    "name": "Meteor Corruption",
+    "description": "The meteor lives in them: every hex they leave behind turns blighted for 2 turns — heroes entering a blighted hex take 1d4 shadow damage.",
+    "hook": "on_move"
+   }
+  },
+  "encounterRole": "front"
+ },
+ {
+  "id": "orckin_reaver",
+  "name": "Orckin Iron-Vanguard",
+  "role": "elite",
+  "minArena": 2,
+  "maxArena": 10,
+  "portrait": "assets/portraits/bg_uruk.jpg",
+  "standee": "assets/standees/bg_uruk.png",
+  "color": "#ef4444",
+  "baseHp": 24,
+  "hpPerLevel": 4,
+  "ac": 16,
+  "speed": 5,
+  "attackBonus": 3,
+  "powerBonus": 1,
+  "saveDC": 13,
+  "damageReduction": 0,
+  "saveAdvantages": [
+   "fortitude"
+  ],
+  "resistTypes": [],
+  "range": 1,
+  "damageDice": "1d6",
+  "vfxStyle": "slash",
+  "passives": [
+   {
+    "name": "Crater-Forged Plate (DR 1 & Heavy Guard)",
+    "description": "Armored Orckin shock-trooper who shrugs off 1 damage from every hit."
+   }
+  ],
+  "reactions": [
+   {
+    "id": "react_orckin_shield",
+    "name": "Iron Shield Block (↺ +3 AC)",
+    "cooldown": 2,
+    "trigger": "on_hit_by_attack",
+    "acBonus": 3,
+    "description": "Orckin Reaction (↺ • CD 2 turns): Raises heavy iron shield (+3 AC)!"
+   }
+  ],
+  "abilities": [
+   {
+    "id": "en_orckin_bash",
+    "name": "Shield Slam (● Prone)",
+    "costType": "action",
+    "cooldown": 2,
+    "usesWeapon": true,
+    "bonusDamageDice": "1d4",
+    "saveStat": "fortitude",
+    "onFailCondition": {
+     "id": "prone",
+     "duration": 1
+    },
+    "vfxStyle": "smash",
+    "description": "Shield slam (+1d4) — target makes a Fortitude save or is knocked Prone for 1 turn. Cooldown 2."
+   },
+   {
+    "id": "en_orckin_warcry",
+    "name": "Iron War-Cry (▲ Fear)",
+    "costType": "bonus",
+    "cooldown": 3,
+    "range": 4,
+    "targetType": "enemy",
+    "defenseSave": "will",
+    "applyCondition": {
+     "id": "frightened",
+     "duration": 1
+    },
+    "vfxStyle": "aoe_void",
+    "description": "Bellows a war-cry (Will save: failure Frightens enemies within 4 hexes for 1 turn)!"
+   }
+  ],
+  "enemyFaction": {
+   "id": "wild_impure",
+   "name": "Wild Impure",
+   "mechanic": {
+    "id": "wild_impure_feral_adaptation",
+    "name": "Feral Adaptation",
+    "description": "When a Wild Impure ally falls, the survivors adapt on the spot: each gains +1 damage and heals 4 HP. The pack only gets hungrier.",
+    "hook": "on_ally_death"
+   }
+  },
+  "encounterRole": "front"
+ },
+ {
+  "id": "pale_revenant",
+  "name": "Pale Revenant",
+  "role": "caster",
+  "minArena": 2,
+  "maxArena": 10,
+  "portrait": "assets/portraits/espectro.jpg",
+  "standee": "assets/standees/espectro_silvestre.png",
+  "color": "#c084fc",
+  "baseHp": 20,
+  "hpPerLevel": 3,
+  "ac": 14,
+  "speed": 5,
+  "attackBonus": 3,
+  "powerBonus": 1,
+  "saveDC": 13,
+  "saveAdvantages": [
+   "will"
+  ],
+  "resistTypes": [
+   "shadow",
+   "poison",
+   "cold"
+  ],
+  "range": 6,
+  "ranged": true,
+  "damageDice": "1d6",
+  "vfxStyle": "aoe_void",
+  "passives": [
+   {
+    "name": "Grave-Chill Aura (Cold & Shadow Resist)",
+    "description": "A spectre bound to the grave: takes -50% Cold, Shadow and Poison damage, and heroes adjacent to it feel the chill (-1 damage on their attacks).",
+    "effect": {
+     "type": "compound",
+     "effects": [
+      {
+       "type": "stat_modifiers",
+       "resistTypes": [
+        "shadow",
+        "poison",
+        "cold"
+       ]
+      },
+      {
+       "type": "aura_damage_penalty",
+       "radius": 1,
+       "damagePenalty": 1,
+       "target": "enemies"
+      }
+     ]
+    }
+   }
+  ],
+  "reactions": [
+   {
+    "id": "react_revenant_fade",
+    "name": "Spectral Fade (↺ -50% Damage)",
+    "cooldown": 3,
+    "trigger": "on_damaged",
+    "halveDamage": true,
+    "description": "Revenant Reaction (↺ • CD 3 turns): Fades half into the grave to halve incoming damage!"
+   }
+  ],
+  "abilities": [
+   {
+    "id": "en_revenant_chill_touch",
+    "name": "Grave-Chill Touch (● Slow)",
+    "costType": "action",
+    "cooldown": 2,
+    "range": 6,
+    "targetType": "enemy",
+    "isSpellAttack": true,
+    "damageDice": "2d6",
+    "addSpellModToDamage": true,
+    "damageType": "cold",
+    "saveStat": "fortitude",
+    "onFailCondition": {
+     "id": "slowed",
+     "duration": 2
+    },
+    "vfxStyle": "aoe_void",
+    "description": "Rakes the victim with freezing spectral claws (2d6+Power cold; Fortitude failure Slows for 2 turns)!"
+   },
+   {
+    "id": "en_revenant_soul_drain",
+    "name": "Soul Drain (● Lifesteal)",
+    "costType": "action",
+    "cooldown": 2,
+    "range": 5,
+    "targetType": "enemy",
+    "isSpellAttack": true,
+    "damageDice": "1d6",
+    "addSpellModToDamage": true,
+    "damageType": "shadow",
+    "lifeLeechHalf": true,
+    "vfxStyle": "aoe_void",
+    "description": "Tears at the victim's soul (1d6+Power shadow) and feeds on it, healing itself for 50% of the damage dealt!"
+   }
+  ],
+  "enemyFaction": {
+   "id": "undead",
+   "name": "Undead",
+   "mechanic": {
+    "id": "undead_deathless_hunger",
+    "name": "Deathless Hunger",
+    "description": "They do not stay down: the first time each arena an Undead enemy is reduced to 0 HP, it rises again at half HP. Only radiant or fire damage dealt as the killing blow keeps it down.",
+    "hook": "on_drop_to_zero",
+    "preventedByDamageTypes": [
+     "radiant",
+     "fire"
+    ]
+   }
+  },
+  "encounterRole": "back"
+ },
+ {
+  "id": "ascended_zealot",
+  "name": "Ascended Sun-Zealot",
+  "role": "elite",
+  "minArena": 3,
+  "maxArena": 10,
+  "portrait": "assets/portraits/en_ascended_zealot.jpg",
+  "standee": "assets/standees/en_ascended_zealot.png",
+  "color": "#facc15",
+  "baseHp": 24,
+  "hpPerLevel": 4,
+  "ac": 16,
+  "speed": 5,
+  "attackBonus": 4,
+  "powerBonus": 1,
+  "saveDC": 14,
+  "saveAdvantages": [
+   "will",
+   "fortitude"
+  ],
+  "resistTypes": [
+   "radiant"
+  ],
+  "range": 2,
+  "damageDice": "1d6",
+  "vfxStyle": "smite_gold",
+  "passives": [
+   {
+    "name": "Gilded Halberdier (2-Hex Reach & Radiant Smite)",
+    "description": "Strikes from 2 hexes away with a sanctified halberd and resists 50% Radiant damage."
+   }
+  ],
+  "reactions": [
+   {
+    "id": "react_zealot_parry",
+    "name": "Halberd Deflection (↺ +3 AC)",
+    "cooldown": 2,
+    "trigger": "on_hit_by_attack",
+    "acBonus": 3,
+    "description": "Zealot Reaction (↺ • CD 2 turns): Spins halberd shaft for +3 AC!"
+   }
+  ],
+  "abilities": [
+   {
+    "id": "en_zealot_smite",
+    "name": "Purging Halberd Smite (● Illuminate)",
+    "costType": "action",
+    "cooldown": 2,
+    "usesWeapon": true,
+    "bonusDamageDice": "1d6",
+    "onHitCondition": {
+     "id": "illuminated",
+     "duration": 2
+    },
+    "vfxStyle": "smite_gold",
+    "description": "Halberd smite (+1d6) — Illuminates the target on hit: attacks against them roll with Advantage for 2 turns. Cooldown 2."
+   },
+   {
+    "id": "en_zealot_radiant_burst",
+    "name": "Radiant Burst (● Range 5 • Expose)",
+    "costType": "action",
+    "cooldown": 3,
+    "range": 5,
+    "targetType": "enemy",
+    "defenseSave": "reflex",
+    "damageDice": "2d6",
+    "damageType": "radiant",
+    "halfOnSave": true,
+    "applyCondition": {
+     "id": "illuminated",
+     "duration": 2
+    },
+    "vfxStyle": "smite_gold",
+    "description": "Hurls a burst of purging light (2d6 radiant, half on Reflex save; failure marks the target Illuminated)!"
+   }
+  ],
+  "enemyFaction": {
+   "id": "ascended_extremists",
+   "name": "Ascended Extremists",
+   "mechanic": {
+    "id": "ascended_extremists_purifying_light",
+    "name": "Purifying Light",
+    "description": "Their strikes mark the unworthy: heroes they damage become Illuminated, take +1d4 damage from Ascended Extremists, and cannot benefit from Stealth while Illuminated.",
+    "hook": "on_hit"
+   }
+  },
+  "encounterRole": "front"
+ },
+ {
+  "id": "miniboss_inquisitor",
+  "name": "Grand Marshal Varn",
+  "role": "miniboss",
+  "minArena": 5,
+  "maxArena": 9,
+  "portrait": "assets/portraits/bg_miniboss_castelao.jpg",
+  "standee": "assets/standees/bg_miniboss_castelao.png",
+  "color": "#38bdf8",
+  "baseHp": 46,
+  "hpPerLevel": 5,
+  "ac": 17,
+  "speed": 5,
+  "attackBonus": 5,
+  "powerBonus": 1,
+  "saveDC": 15,
+  "damageReduction": 1,
+  "knockbackImmune": true,
+  "saveAdvantages": [
+   "fortitude",
+   "will"
+  ],
+  "resistTypes": [
+   "fire",
+   "shadow"
+  ],
+  "range": 1,
+  "damageDice": "1d8",
+  "vfxStyle": "slash",
+  "passives": [
+   {
+    "name": "Iron Marshal of The Order (Boss Action Economy)",
+    "description": "Elite Commander with DR 1, Knockback Immunity, and tactical command over nearby troops!"
+   }
+  ],
+  "reactions": [
+   {
+    "id": "react_varn_parry",
+    "name": "Marshal's Riposte Guard (↺ +4 AC)",
+    "cooldown": 2,
+    "trigger": "on_hit_by_attack",
+    "acBonus": 4,
+    "description": "Marshal Reaction (↺ • CD 2 turns): Deflects the attack with +4 AC!"
+   }
+  ],
+  "abilities": [
+   {
+    "id": "en_varn_pistol",
+    "name": "Masterwork Dragoon Shot (▲ Range 5 • Sunder)",
+    "costType": "bonus",
+    "cooldown": 2,
+    "range": 5,
+    "targetType": "enemy",
+    "isSpellAttack": true,
+    "damageDice": "1d8",
+    "addSpellModToDamage": true,
+    "damageType": "piercing",
+    "onHitCondition": {
+     "id": "sundered",
+     "duration": 2
+    },
+    "vfxStyle": "arrow_shot",
+    "description": "Masterwork shot at range 5 (1d8 piercing + spell modifier) — Sunders the target on hit (-2 AC for 2 turns). Cooldown 2."
+   },
+   {
+    "id": "en_varn_decree",
+    "name": "Judgment Cleave (● Cleave 2 Foes)",
+    "costType": "action",
+    "cooldown": 2,
+    "usesWeapon": true,
+    "cleaveTargets": 2,
+    "bonusDamageDice": "1d4",
+    "vfxStyle": "slash",
+    "description": "Cleave strike hitting up to 2 foes (+1d4). Cooldown 2."
+   },
+   {
+    "id": "en_varn_decree_command",
+    "name": "Marshal's Decree (▲ Ally Free Attack)",
+    "costType": "bonus",
+    "cooldown": 2,
+    "range": 6,
+    "targetType": "ally_or_self",
+    "effect": {
+     "type": "commander_strike"
+    },
+    "vfxStyle": "buff_gold",
+    "description": "Grand Marshal Varn barks a decree — an ally within 6 hexes immediately makes a free weapon attack!"
+   }
+  ],
+  "enemyFaction": {
+   "id": "order_bandits",
+   "name": "Order Bandits",
+   "mechanic": {
+    "id": "order_bandits_salvage_discipline",
+    "name": "Salvage Discipline",
+    "description": "Order deserters fight in formation: they gain +1 Attack while adjacent to another Order Bandit, and when one is slain the survivor immediately moves up to 3 hexes for free.",
+    "hook": "formation"
+   }
+  },
+  "encounterRole": "front",
+  "isMiniBoss": true
+ },
+ {
+  "id": "boss_fallen_star",
+  "name": "Herald of the Fallen Star",
+  "role": "boss",
+  "minArena": 10,
+  "maxArena": 10,
+  "portrait": "assets/portraits/en_boss_fallen_star.jpg",
+  "standee": "assets/standees/en_boss_fallen_star.png",
+  "color": "#c084fc",
+  "baseHp": 88,
+  "hpPerLevel": 5,
+  "ac": 15,
+  "speed": 6,
+  "attackBonus": 6,
+  "powerBonus": 1,
+  "saveDC": 16,
+  "damageReduction": 2,
+  "knockbackImmune": true,
+  "condImmunities": [
+   "paralyzed"
+  ],
+  "saveAdvantages": [
+   "fortitude",
+   "reflex",
+   "will"
+  ],
+  "resistTypes": [
+   "arcane",
+   "shadow",
+   "radiant"
+  ],
+  "range": 2,
+  "damageDice": "1d10",
+  "vfxStyle": "aoe_void",
+  "passives": [
+   {
+    "name": "Avatar of the Cataclysm (Final Boss • DR 2 • Legendary Resist)",
+    "description": "Ancient Ascended Seraph fused with the core of the Fallen Meteor—wields gravitic starlight, DR 2, and Advantage on all Saves!"
+   }
+  ],
+  "reactions": [
+   {
+    "id": "react_boss_starshield",
+    "name": "Event-Horizon Ward (↺ -50% Damage)",
+    "cooldown": 2,
+    "trigger": "on_damaged",
+    "halveDamage": true,
+    "description": "Herald Reaction (↺ • CD 2 turns): Warps gravity around its armor to halve incoming damage!"
+   }
+  ],
+  "abilities": [
+   {
+    "id": "en_boss_gravity_pull",
+    "name": "Singularity Grasp (▲ Range 6 • Pull 2)",
+    "costType": "bonus",
+    "cooldown": 2,
+    "range": 6,
+    "targetType": "enemy",
+    "isSpellAttack": true,
+    "damageDice": "2d6",
+    "addSpellModToDamage": true,
+    "damageType": "arcane",
+    "pullTarget": 2,
+    "vfxStyle": "aoe_void",
+    "description": "Singularity grasp at range 6 (2d6 arcane + spell modifier) — pulls the target 2 hexes closer. Cooldown 2."
+   },
+   {
+    "id": "en_boss_star_lance",
+    "name": "Meteoric Judgment Beam (● Range 7 • Sunder)",
+    "costType": "action",
+    "cooldown": 2,
+    "range": 7,
+    "targetType": "enemy",
+    "defenseSave": "reflex",
+    "damageDice": "2d8",
+    "damageType": "arcane",
+    "halfOnSave": true,
+    "applyCondition": {
+     "id": "sundered",
+     "duration": 2
+    },
+    "vfxStyle": "aoe_void",
+    "description": "Meteoric beam at range 7 (2d8 arcane) — target makes a Reflex save or is Sundered (-2 AC) for 2 turns. Cooldown 2."
+   },
+   {
+    "id": "en_boss_cataclysm_sweep",
+    "name": "Star-Mace Shockwave (● Cleave & Knockdown)",
+    "costType": "action",
+    "cooldown": 2,
+    "usesWeapon": true,
+    "cleaveTargets": 2,
+    "bonusDamageDice": "1d4",
+    "saveStat": "fortitude",
+    "onFailCondition": {
+     "id": "prone",
+     "duration": 1
+    },
+    "vfxStyle": "smash",
+    "description": "Shockwave cleave hitting up to 2 foes (+1d4) — targets make a Fortitude save or are knocked Prone for 1 turn. Cooldown 2."
+   },
+   {
+    "id": "en_boss_starfall",
+    "name": "Starfall Cataclysm (● Burst 1 • Slow)",
+    "costType": "action",
+    "cooldown": 3,
+    "range": 6,
+    "targetType": "enemy",
+    "aoeRadius": 1,
+    "aoeType": "burst",
+    "defenseSave": "reflex",
+    "damageDice": "2d8",
+    "damageType": "arcane",
+    "halfOnSave": true,
+    "applyCondition": {
+     "id": "slowed",
+     "duration": 2
+    },
+    "vfxStyle": "aoe_void",
+    "description": "Calls down a shard of the fallen star (2d8 arcane in a 1-hex burst, half on Reflex save; failure Slows survivors for 2 turns)!"
+   }
+  ],
+  "enemyFaction": {
+   "id": "unnatural_beasts",
+   "name": "Unnatural Beasts",
+   "mechanic": {
+    "id": "unnatural_beasts_meteor_corruption",
+    "name": "Meteor Corruption",
+    "description": "The meteor lives in them: every hex they leave behind turns blighted for 2 turns — heroes entering a blighted hex take 1d4 shadow damage.",
+    "hook": "on_move"
+   }
+  },
+  "encounterRole": "front",
+  "isBoss": true
+ }
+]
